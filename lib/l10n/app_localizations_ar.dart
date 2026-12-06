@@ -1,0 +1,670 @@
+// ignore: unused_import
+import 'package:intl/intl.dart' as intl;
+import 'app_localizations.dart';
+
+// ignore_for_file: type=lint
+
+/// The translations for Arabic (`ar`).
+class AppLocalizationsAr extends AppLocalizations {
+  AppLocalizationsAr([String locale = 'ar']) : super(locale);
+
+  @override
+  String get appName => 'يونيميت';
+
+  @override
+  String get welcomeToUniMate => 'مرحباً بك في UniMate';
+
+  @override
+  String get welcomeBilingual => 'أهلاً بك · Welcome';
+
+  @override
+  String deviceLanguageDetected(String language) {
+    return 'تم اكتشاف لغة جهازك: $language';
+  }
+
+  @override
+  String get arabicLabel => 'العربية';
+
+  @override
+  String get arabicSubtitle => 'واجهة من اليمين إلى اليسار (RTL)';
+
+  @override
+  String get englishLabel => 'English';
+
+  @override
+  String get englishSubtitle => 'Left-to-right interface (LTR)';
+
+  @override
+  String get continueBtn => 'متابعة · Continue';
+
+  @override
+  String get changeLanguageLaterHint => 'يمكنك تغيير اللغة لاحقاً من الإعدادات';
+
+  @override
+  String get rtlLabel => 'RTL';
+
+  @override
+  String get ltrLabel => 'LTR';
+
+  @override
+  String get currentLanguage => 'اللغة الحالية';
+
+  @override
+  String get savedLocally => 'محفوظ محلياً';
+
+  @override
+  String get syncedToAccount => 'متزامن مع الحساب';
+
+  @override
+  String get pendingSync => 'بانتظار المزامنة';
+
+  @override
+  String get offlineMode => 'وضع بدون إنترنت';
+
+  @override
+  String get onlineMode => 'متصل';
+
+  @override
+  String get syncNow => 'مزامنة الآن';
+
+  @override
+  String get syncCompleted => 'تمت المزامنة مع الحساب بنجاح';
+
+  @override
+  String get retry => 'إعادة المحاولة';
+
+  @override
+  String get cancel => 'إلغاء';
+
+  @override
+  String get save => 'حفظ';
+
+  @override
+  String get close => 'إغلاق';
+
+  @override
+  String get ok => 'حسناً';
+
+  @override
+  String get done => 'تم';
+
+  @override
+  String get navHome => 'الرئيسية';
+
+  @override
+  String get navLessons => 'الدروس';
+
+  @override
+  String get navDictionary => 'القاموس';
+
+  @override
+  String get navSettings => 'الإعدادات';
+
+  @override
+  String get signInTitle => 'تسجيل الدخول';
+
+  @override
+  String get signUpTitle => 'إنشاء حساب';
+
+  @override
+  String get emailLabel => 'البريد الإلكتروني';
+
+  @override
+  String get passwordLabel => 'كلمة المرور';
+
+  @override
+  String get displayNameLabel => 'اسم الطالب';
+
+  @override
+  String get signInBtn => 'دخول';
+
+  @override
+  String get signUpBtn => 'إنشاء حساب';
+
+  @override
+  String get switchToSignUp => 'مستخدم جديد؟ أنشئ حساباً';
+
+  @override
+  String get switchToSignIn => 'لديك حساب بالفعل؟ سجّل الدخول';
+
+  @override
+  String get continueAsGuest => 'دخول الضيف';
+
+  @override
+  String get signOutBtn => 'تسجيل الخروج';
+
+  @override
+  String get guestUser => 'طالب ضيف';
+
+  @override
+  String get invalidEmailError => 'يرجى إدخال بريد إلكتروني صحيح';
+
+  @override
+  String get passwordTooShortError =>
+      'كلمة المرور يجب أن تكون ٦ أحرف على الأقل';
+
+  @override
+  String get authRequiredFieldError => 'هذا الحقل مطلوب';
+
+  @override
+  String get authNetworkError =>
+      'لا يوجد اتصال بالإنترنت. يمكنك المتابعة بدون إنترنت أو كضيف.';
+
+  @override
+  String get authInvalidCredentialsError =>
+      'البريد الإلكتروني أو كلمة المرور غير صحيحة';
+
+  @override
+  String signedInAs(String name) {
+    return 'مسجل باسم $name';
+  }
+
+  @override
+  String get accountSyncedNotice => 'تم تحميل تفضيلات الحساب ومزامنتها';
+
+  @override
+  String dashboardGreeting(String name) {
+    return 'أهلاً، $name';
+  }
+
+  @override
+  String get dashboardSubtitle => 'رفيق الطالب الجامعي';
+
+  @override
+  String get dailyGoalTitle => 'نسبة الإنجاز اليومية';
+
+  @override
+  String dailyProgressLabel(String percent) {
+    return '$percent% من الهدف اليومي';
+  }
+
+  @override
+  String get studyScheduleTitle => 'الجداول الدراسية';
+
+  @override
+  String get weeklyStatsTitle => 'الإحصاءات والمخططات الأسبوعية';
+
+  @override
+  String get quickAccessLessons => 'الدروس المميزة';
+
+  @override
+  String get offlineReadyTitle => 'قاعدة بيانات Hive المحلية';
+
+  @override
+  String audioFilesCachedCount(String count) {
+    return '$count ملف صوتي محفوظ في Hive';
+  }
+
+  @override
+  String get downloadAllAudio => 'حفظ كل الصوتيات للعمل دون إنترنت';
+
+  @override
+  String get downloadingAudio => 'جارٍ حفظ الملفات الصوتية في Hive...';
+
+  @override
+  String get audioPreloadComplete =>
+      'تم حفظ جميع الملفات الصوتية في Hive للعمل دون إنترنت';
+
+  @override
+  String get notificationsTitle => 'الإشعارات';
+
+  @override
+  String get sampleNotificationReminderTitle => 'تذكير المذاكرة اليومي';
+
+  @override
+  String get sampleNotificationReminderBody =>
+      'تابع الدرس الثالث: الفواكه وتدرّب على النطق.';
+
+  @override
+  String get sampleNotificationStreakTitle => 'جاهز دون إنترنت';
+
+  @override
+  String get sampleNotificationStreakBody =>
+      'دروسك وملفاتك الصوتية محفوظة محلياً في قاعدة بيانات Hive.';
+
+  @override
+  String get completedLessonsCount => 'الدروس';
+
+  @override
+  String get wordsLearnedCount => 'الكلمات';
+
+  @override
+  String get quizzesPassedCount => 'الاختبارات';
+
+  @override
+  String get scheduleAlphabet => 'الحروف الإنجليزية (Aa - Zz)';
+
+  @override
+  String get scheduleTemplates => 'الكلمات الأساسية والأفعال والأسئلة';
+
+  @override
+  String get scheduleFruits => 'الفواكه والترجمة بالضغط';
+
+  @override
+  String get scheduleSilentLetters => 'الحروف التي لا تُنطق وقواعدها';
+
+  @override
+  String get daySat => 'السبت';
+
+  @override
+  String get daySun => 'الأحد';
+
+  @override
+  String get dayMon => 'الإثنين';
+
+  @override
+  String get dayTue => 'الثلاثاء';
+
+  @override
+  String get dayWed => 'الأربعاء';
+
+  @override
+  String get dayThu => 'الخميس';
+
+  @override
+  String get dayFri => 'الجمعة';
+
+  @override
+  String get lessonsTitle => 'الدروس';
+
+  @override
+  String lessonProgress(int current, int total) {
+    return 'الدرس $current من $total';
+  }
+
+  @override
+  String get explanationTitle => 'الشرح';
+
+  @override
+  String get arabicLangOption => 'العربية';
+
+  @override
+  String get englishLangOption => 'English';
+
+  @override
+  String get usAccentBtn => 'أمريكي US';
+
+  @override
+  String get ukAccentBtn => 'بريطاني UK';
+
+  @override
+  String get showTranslation => 'إظهار الترجمة';
+
+  @override
+  String get hideTranslation => 'إخفاء الترجمة';
+
+  @override
+  String get showPronunciation => 'إظهار النطق';
+
+  @override
+  String get hidePronunciation => 'إخفاء النطق';
+
+  @override
+  String get startExercise => 'ابدأ التمرين';
+
+  @override
+  String get practiceMode => 'وضع التدريب';
+
+  @override
+  String get practiceModeDesc =>
+      'إخفاء المعنى لاختبار نفسك واحتساب النتيجة في الإنجاز اليومي';
+
+  @override
+  String get tapWordHint => 'اضغط على أي كلمة لمعرفة معناها بالعربية.';
+
+  @override
+  String get wordMeaningTitle => 'معنى الكلمة';
+
+  @override
+  String get listenBtn => 'استماع';
+
+  @override
+  String get noTranslationFound => 'لا توجد ترجمة';
+
+  @override
+  String get readExplanationAloud => 'قراءة الشرح صوتياً';
+
+  @override
+  String get audioSavedInHive => 'تشغيل من ملف الصوت المحفوظ في Hive';
+
+  @override
+  String get audioSynthesizedOffline => 'تم توليد الصوت محلياً وحفظه في Hive';
+
+  @override
+  String get audioTtsFallback => 'تشغيل عبر محرك النطق في الجهاز';
+
+  @override
+  String get cacheAudioBtn => 'حفظ الصوت في Hive';
+
+  @override
+  String get lesson1Title => 'الدرس الأول: الحروف الإنجليزية';
+
+  @override
+  String get lesson1Subtitle => 'شكلان لكل حرف: كبير وصغير';
+
+  @override
+  String get tabTwoShapes => 'شكلان';
+
+  @override
+  String get tabLetters => 'الحروف';
+
+  @override
+  String get tabBP => 'B - P';
+
+  @override
+  String get tabCapital => 'كابيتال';
+
+  @override
+  String get tabReview => 'مراجعة';
+
+  @override
+  String get everyLetterTwoShapes => 'كل حرف إنجليزي له شكلان!';
+
+  @override
+  String get alphabetNoteZ => 'حرف Zz: زي (US) / زِد (UK)';
+
+  @override
+  String get bpComparisonTitle => 'المقارنة بين P و B';
+
+  @override
+  String get bpComparisonDesc =>
+      'العربية لا تحتوي على صوت P، لذا يُدرَّب المتعلم على التفريق بينه وبين B.';
+
+  @override
+  String get bpAirTestHint =>
+      'نصيحة: ضع ورقة أمام فمك — تتحرك مع P (مثل pen) وتبقى ثابتة مع B (مثل book).';
+
+  @override
+  String get capitalRulesTitle => 'متى يُستخدم الحرف الكبير (Capital)';
+
+  @override
+  String get capitalRuleStart => 'في بداية كل جملة (مثل: Today is sunny.)';
+
+  @override
+  String get capitalRuleProper =>
+      'مع أسماء الأعلام والمدن والأيام (مثل: Ali, Cairo, Monday)';
+
+  @override
+  String get capitalRulePronounI => 'الضمير I (أنا) يُكتب كبيراً دائماً';
+
+  @override
+  String get matchUpperLower => 'مطابقة الحرف الكبير بالصغير';
+
+  @override
+  String get chooseArabicName => 'اختيار اسم الحرف بالعربية';
+
+  @override
+  String get listenAndChoose => 'الاستماع واختيار الشكل الصحيح';
+
+  @override
+  String get lesson2Title => 'الدرس الثاني: قوالب المحتوى';
+
+  @override
+  String get lesson2Subtitle => 'الكلمات الأساسية، الأفعال، والأسئلة الشائعة';
+
+  @override
+  String get templateBasicWordsTitle => 'الكلمات الأساسية';
+
+  @override
+  String get templateVerbsTitle => 'الأفعال: المضارع والماضي';
+
+  @override
+  String get templatePhrasesTitle => 'أسئلة شائعة';
+
+  @override
+  String get filterAll => 'الكل';
+
+  @override
+  String get filterPronouns => 'ضمائر';
+
+  @override
+  String get filterVerbs => 'أفعال';
+
+  @override
+  String get filterPrepositions => 'حروف جر';
+
+  @override
+  String get presentColumn => 'Present · المضارع';
+
+  @override
+  String get pastColumn => 'Past · الماضي';
+
+  @override
+  String get revealMeaning => 'اضغط لإظهار المعنى';
+
+  @override
+  String get selfTestCompleted =>
+      'تم تسجيل نقطة تدريب ذاتي (+٥٪ للإنجاز اليومي)';
+
+  @override
+  String get lesson3Title => 'الدرس الثالث: الفواكه';
+
+  @override
+  String get lesson3Subtitle => 'أسماء الفواكه الشائعة مع النطق والأمثلة';
+
+  @override
+  String get inlineQuizTitle => 'اختبار';
+
+  @override
+  String get inlineQuizQuestion => 'ما معنى كلمة \"apple\" بالعربية؟';
+
+  @override
+  String get lesson4Title => 'الدرس الرابع: الحروف التي لا تُنطق';
+
+  @override
+  String get lesson4Subtitle => 'حروف تُكتب في الكلمة ولا يُلفظ صوتها';
+
+  @override
+  String get ruleLabel => 'القاعدة';
+
+  @override
+  String get conditionLabel => 'الشرط';
+
+  @override
+  String get reasonLabel => 'السبب';
+
+  @override
+  String get exceptionsLabel => 'الاستثناءات';
+
+  @override
+  String get examplesLabel => 'أمثلة';
+
+  @override
+  String get whySilentTitle => 'لماذا توجد الحروف الصامتة؟';
+
+  @override
+  String get rulesTableTitle => 'القواعد والشروط والاستثناءات';
+
+  @override
+  String get learnerNotesTitle => 'ملاحظات للمتعلم';
+
+  @override
+  String get learnerNote1 =>
+      'الاستثناءات كثيرة، فيُتعلَّم نطق الكلمة مع شكلها ولا يُكتفى بالقاعدة.';
+
+  @override
+  String get learnerNote2 =>
+      'في النطق البريطاني لا يُنطق حرف R بعد حرف العلة في معظم اللهجات (مثل car و teacher)، بخلاف الأمريكي.';
+
+  @override
+  String get learnerNote3 =>
+      'الحرف الصامت يُحدَّد في البيانات برقم موضعه داخل الكلمة، فلا يُعتمد على التخمين.';
+
+  @override
+  String get silentExerciseChooseLetter => 'اختيار الحرف الصامت في كلمة';
+
+  @override
+  String get silentExerciseClassifyRule =>
+      'تصنيف الكلمات بحسب القاعدة (kn و wr و mb)';
+
+  @override
+  String get silentExerciseListenTap =>
+      'الاستماع والضغط على الحرف الذي لم يُنطق';
+
+  @override
+  String get testYourselfTitle => 'اختبر نفسك';
+
+  @override
+  String get quizTitle => 'التمرين';
+
+  @override
+  String questionProgress(int current, int total) {
+    return 'سؤال $current من $total';
+  }
+
+  @override
+  String get correctAnswer => 'إجابة صحيحة!';
+
+  @override
+  String get wrongAnswer => 'إجابة غير صحيحة';
+
+  @override
+  String get explanationLabel => 'التوضيح';
+
+  @override
+  String get nextQuestion => 'السؤال التالي';
+
+  @override
+  String get finishQuiz => 'إنهاء التمرين';
+
+  @override
+  String get quizScoreTitle => 'انتهى التمرين';
+
+  @override
+  String quizScoreResult(int score, int total) {
+    return 'النتيجة: $score من $total';
+  }
+
+  @override
+  String get playAgain => 'أعد التدريب';
+
+  @override
+  String get dictionaryTitle => 'القاموس الإنجليزي-العربي';
+
+  @override
+  String get searchWordHint =>
+      'اكتب كلمة إنجليزية (مثل apple أو knife أو go)...';
+
+  @override
+  String get lookupPipelineTitle => 'مسار البحث';
+
+  @override
+  String lookupStepNormalized(String word) {
+    return 'الكلمة بعد التنظيف: $word';
+  }
+
+  @override
+  String get lookupStepHive => 'تم العثور عليها محلياً في Hive';
+
+  @override
+  String get lookupStepSupabase => 'تم الجلب من Supabase والحفظ في Hive';
+
+  @override
+  String get lookupStepNotFound => 'غير موجودة في Hive أو Supabase';
+
+  @override
+  String get offlineDictionaryReady =>
+      'يعمل دون إنترنت عبر قاعدة بيانات Hive المحلية';
+
+  @override
+  String get allVocabulary => 'المفردات المحفوظة';
+
+  @override
+  String get clearSearch => 'مسح';
+
+  @override
+  String get settingsTitle => 'الإعدادات';
+
+  @override
+  String get settingsLanguage => 'اللغة';
+
+  @override
+  String get settingsLanguagePath => 'الإعدادات › اللغة';
+
+  @override
+  String get settingsAudioPath => 'الإعدادات › الصوت واللغة';
+
+  @override
+  String get appLanguage => 'لغة التطبيق';
+
+  @override
+  String get instantSwitchTitle => 'تطبيق فوري';
+
+  @override
+  String get instantSwitchDesc =>
+      'تتغير اللغة والاتجاه فوراً دون إعادة تشغيل التطبيق، وتُحفظ محلياً في Hive وتُزامن مع حسابك.';
+
+  @override
+  String get explanationLanguage => 'لغة الشرح';
+
+  @override
+  String get audioLanguage => 'لغة الصوت التعليمي';
+
+  @override
+  String get englishAccent => 'لهجة النطق الإنجليزي';
+
+  @override
+  String get readArabicExplanationTitle => 'قراءة الشرح العربي صوتياً';
+
+  @override
+  String get readArabicExplanationDesc =>
+      'عند الحاجة، من زر الاستماع في كل درس.';
+
+  @override
+  String get enabledLabel => 'مفعّل';
+
+  @override
+  String get disabledLabel => 'معطّل';
+
+  @override
+  String get hiveOfflineStorageTitle =>
+      'قاعدة بيانات Hive المحلية وحفظ الصوتيات';
+
+  @override
+  String hiveCachedLessons(String count) {
+    return 'الدروس المحفوظة: $count';
+  }
+
+  @override
+  String hiveCachedVocab(String count) {
+    return 'المفردات المحفوظة: $count';
+  }
+
+  @override
+  String hiveCachedAudio(String count) {
+    return 'الملفات الصوتية في Hive: $count';
+  }
+
+  @override
+  String hiveStorageSize(String kb) {
+    return 'حجم الصوتيات المحفوظة: $kb كيلوبايت';
+  }
+
+  @override
+  String get simulateOfflineMode => 'تشغيل وضع انقطاع الإنترنت (اختبار محلي)';
+
+  @override
+  String get simulateOfflineDesc =>
+      'إجبار التطبيق على العمل من بيانات وملفات صوت Hive فقط دون إنترنت.';
+
+  @override
+  String get clearAudioCache => 'مسح ذاكرة الصوت في Hive';
+
+  @override
+  String get audioCacheCleared => 'تم مسح الملفات الصوتية من Hive';
+
+  @override
+  String get accountSectionTitle => 'الحساب';
+
+  @override
+  String get errorNetwork => 'لا يوجد اتصال بالإنترنت';
+
+  @override
+  String get errorAudioPlayback => 'تعذّر تشغيل الصوت على هذا الجهاز';
+
+  @override
+  String get errorStorage => 'حدث خطأ في التخزين المحلي';
+
+  @override
+  String get errorUnknown => 'حدث خطأ غير متوقع، يرجى المحاولة مرة أخرى.';
+}

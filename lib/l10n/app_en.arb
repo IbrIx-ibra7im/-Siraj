@@ -1,0 +1,288 @@
+{
+  "@@locale": "en",
+  "appName": "UniMate",
+  "welcomeToUniMate": "Welcome to UniMate",
+  "welcomeBilingual": "أهلاً بك · Welcome",
+  "deviceLanguageDetected": "Device language detected: {language}",
+  "@deviceLanguageDetected": {
+    "placeholders": {
+      "language": { "type": "String" }
+    }
+  },
+  "arabicLabel": "العربية",
+  "arabicSubtitle": "Right-to-left interface (RTL)",
+  "englishLabel": "English",
+  "englishSubtitle": "Left-to-right interface (LTR)",
+  "continueBtn": "Continue · متابعة",
+  "changeLanguageLaterHint": "You can change the language later from Settings",
+  "rtlLabel": "RTL",
+  "ltrLabel": "LTR",
+  "currentLanguage": "Current language",
+  "savedLocally": "Saved locally",
+  "syncedToAccount": "Synced to account",
+  "pendingSync": "Pending sync",
+  "offlineMode": "Offline Mode",
+  "onlineMode": "Online",
+  "syncNow": "Sync now",
+  "syncCompleted": "Synced with cloud account",
+  "retry": "Retry",
+  "cancel": "Cancel",
+  "save": "Save",
+  "close": "Close",
+  "ok": "OK",
+  "done": "Done",
+
+  "navHome": "Home",
+  "navLessons": "Lessons",
+  "navDictionary": "Dictionary",
+  "navSettings": "Settings",
+
+  "signInTitle": "Sign In",
+  "signUpTitle": "Create Account",
+  "emailLabel": "Email address",
+  "passwordLabel": "Password",
+  "displayNameLabel": "Student name",
+  "signInBtn": "Sign In",
+  "signUpBtn": "Create Account",
+  "switchToSignUp": "New to UniMate? Create an account",
+  "switchToSignIn": "Already have an account? Sign in",
+  "continueAsGuest": "Continue as Guest",
+  "signOutBtn": "Sign Out",
+  "guestUser": "Guest Student",
+  "invalidEmailError": "Please enter a valid email address",
+  "passwordTooShortError": "Password must be at least 6 characters",
+  "authRequiredFieldError": "This field is required",
+  "authNetworkError": "No internet connection. You can continue offline or as a guest.",
+  "authInvalidCredentialsError": "Invalid email or password",
+  "signedInAs": "Signed in as {name}",
+  "@signedInAs": {
+    "placeholders": {
+      "name": { "type": "String" }
+    }
+  },
+  "accountSyncedNotice": "Profile preferences loaded and synced",
+
+  "dashboardGreeting": "Hello, {name}",
+  "@dashboardGreeting": {
+    "placeholders": {
+      "name": { "type": "String" }
+    }
+  },
+  "dashboardSubtitle": "University Student Companion",
+  "dailyGoalTitle": "Daily Progress",
+  "dailyProgressLabel": "{percent}% of daily goal",
+  "@dailyProgressLabel": {
+    "placeholders": {
+      "percent": { "type": "String" }
+    }
+  },
+  "studyScheduleTitle": "Study Schedule",
+  "weeklyStatsTitle": "Weekly Activity",
+  "quickAccessLessons": "Featured Lessons",
+  "offlineReadyTitle": "Offline Hive Storage",
+  "audioFilesCachedCount": "{count} audio files cached in Hive",
+  "@audioFilesCachedCount": {
+    "placeholders": {
+      "count": { "type": "String" }
+    }
+  },
+  "downloadAllAudio": "Save All Audio Offline",
+  "downloadingAudio": "Caching audio files in Hive...",
+  "audioPreloadComplete": "All audio files saved to Hive for offline use",
+  "notificationsTitle": "Notifications",
+  "sampleNotificationReminderTitle": "Daily Study Reminder",
+  "sampleNotificationReminderBody": "Continue Lesson 3: Fruits and practice pronunciation.",
+  "sampleNotificationStreakTitle": "Offline Ready",
+  "sampleNotificationStreakBody": "Your lessons and audio files are stored locally in Hive.",
+  "completedLessonsCount": "Lessons",
+  "wordsLearnedCount": "Words",
+  "quizzesPassedCount": "Quizzes",
+
+  "scheduleAlphabet": "English Alphabet (Aa - Zz)",
+  "scheduleTemplates": "Core Words, Verbs & Phrases",
+  "scheduleFruits": "Fruits & Tap-to-Translate",
+  "scheduleSilentLetters": "Silent Letters & Rules",
+  "daySat": "Sat",
+  "daySun": "Sun",
+  "dayMon": "Mon",
+  "dayTue": "Tue",
+  "dayWed": "Wed",
+  "dayThu": "Thu",
+  "dayFri": "Fri",
+
+  "lessonsTitle": "Lessons",
+  "lessonProgress": "Lesson {current} of {total}",
+  "@lessonProgress": {
+    "placeholders": {
+      "current": { "type": "int" },
+      "total": { "type": "int" }
+    }
+  },
+  "explanationTitle": "Explanation",
+  "arabicLangOption": "العربية",
+  "englishLangOption": "English",
+  "usAccentBtn": "US",
+  "ukAccentBtn": "UK",
+  "showTranslation": "Show translation",
+  "hideTranslation": "Hide translation",
+  "showPronunciation": "Show pronunciation",
+  "hidePronunciation": "Hide pronunciation",
+  "startExercise": "Start exercise",
+  "practiceMode": "Practice Mode",
+  "practiceModeDesc": "Hide meanings to test yourself and count toward daily progress",
+  "tapWordHint": "Tap any word to see its Arabic meaning.",
+  "wordMeaningTitle": "Word Meaning",
+  "listenBtn": "Listen",
+  "noTranslationFound": "No translation found",
+  "readExplanationAloud": "Read explanation aloud",
+  "audioSavedInHive": "Playing from Hive local audio cache",
+  "audioSynthesizedOffline": "Offline audio generated & saved to Hive",
+  "audioTtsFallback": "Playing via device speech engine",
+  "cacheAudioBtn": "Save audio in Hive",
+
+  "lesson1Title": "Lesson 1 · English Alphabet",
+  "lesson1Subtitle": "Capital & small shapes for every letter",
+  "tabTwoShapes": "Shapes",
+  "tabLetters": "Letters",
+  "tabBP": "B - P",
+  "tabCapital": "Capital",
+  "tabReview": "Review",
+  "everyLetterTwoShapes": "Every English letter has two shapes!",
+  "alphabetNoteZ": "Letter Zz: \"zee\" (US) / \"zed\" (UK)",
+  "bpComparisonTitle": "Comparing P and B",
+  "bpComparisonDesc": "Arabic does not have the /p/ sound. Practice distinguishing P (strong puff of air) from B (voiced).",
+  "bpAirTestHint": "Tip: Hold a paper in front of your mouth — it moves with P (pen, park) and stays still with B (book, ball).",
+  "capitalRulesTitle": "When to use Capital Letters",
+  "capitalRuleStart": "At the beginning of every sentence (e.g., Today is sunny.)",
+  "capitalRuleProper": "For proper nouns: names, cities, days (e.g., Ali, Cairo, Monday)",
+  "capitalRulePronounI": "The pronoun \"I\" is always capitalized",
+  "matchUpperLower": "Match capital with small letter",
+  "chooseArabicName": "Choose the Arabic letter name",
+  "listenAndChoose": "Listen and choose the letter",
+
+  "lesson2Title": "Lesson 2 · Content Templates",
+  "lesson2Subtitle": "Basic words, present/past verbs & common questions",
+  "templateBasicWordsTitle": "Basic Words",
+  "templateVerbsTitle": "Verbs: Present & Past",
+  "templatePhrasesTitle": "Common Questions",
+  "filterAll": "All",
+  "filterPronouns": "Pronouns",
+  "filterVerbs": "Verbs",
+  "filterPrepositions": "Prepositions",
+  "presentColumn": "Present",
+  "pastColumn": "Past",
+  "revealMeaning": "Tap to reveal meaning",
+  "selfTestCompleted": "Self-test point recorded (+5% daily progress)",
+
+  "lesson3Title": "Lesson 3 · Fruits",
+  "lesson3Subtitle": "Common fruit names with pronunciation & examples",
+  "inlineQuizTitle": "Quiz",
+  "inlineQuizQuestion": "What is the Arabic for \"apple\"?",
+
+  "lesson4Title": "Lesson 4 · Silent Letters",
+  "lesson4Subtitle": "Letters written in words but not pronounced",
+  "ruleLabel": "Rule",
+  "conditionLabel": "Condition",
+  "reasonLabel": "Reason",
+  "exceptionsLabel": "Exceptions",
+  "examplesLabel": "Examples",
+  "whySilentTitle": "Why do silent letters exist?",
+  "rulesTableTitle": "Rules & Exceptions",
+  "learnerNotesTitle": "Learner Notes",
+  "learnerNote1": "Exceptions are common; always learn a word's pronunciation alongside its spelling.",
+  "learnerNote2": "In British English (UK), R after a vowel is usually silent (e.g., car, teacher), unlike American English (US).",
+  "learnerNote3": "Silent letters are defined by exact character index in data rather than guessing.",
+  "silentExerciseChooseLetter": "Choose the silent letter",
+  "silentExerciseClassifyRule": "Classify by rule (kn / wr / mb)",
+  "silentExerciseListenTap": "Listen and tap the silent letter",
+  "testYourselfTitle": "Test yourself",
+
+  "quizTitle": "Exercise",
+  "questionProgress": "Question {current} of {total}",
+  "@questionProgress": {
+    "placeholders": {
+      "current": { "type": "int" },
+      "total": { "type": "int" }
+    }
+  },
+  "correctAnswer": "Correct!",
+  "wrongAnswer": "Not quite right",
+  "explanationLabel": "Explanation",
+  "nextQuestion": "Next Question",
+  "finishQuiz": "Finish Exercise",
+  "quizScoreTitle": "Exercise Complete",
+  "quizScoreResult": "Score: {score} of {total}",
+  "@quizScoreResult": {
+    "placeholders": {
+      "score": { "type": "int" },
+      "total": { "type": "int" }
+    }
+  },
+  "playAgain": "Practice Again",
+
+  "dictionaryTitle": "English-Arabic Dictionary",
+  "searchWordHint": "Type an English word (e.g. apple, knife, go)...",
+  "lookupPipelineTitle": "Lookup Status",
+  "lookupStepNormalized": "Normalized query: {word}",
+  "@lookupStepNormalized": {
+    "placeholders": {
+      "word": { "type": "String" }
+    }
+  },
+  "lookupStepHive": "Found locally in Hive cache",
+  "lookupStepSupabase": "Fetched from Supabase & cached in Hive",
+  "lookupStepNotFound": "Not found in Hive or Supabase",
+  "offlineDictionaryReady": "Works offline using Hive local vocabulary storage",
+  "allVocabulary": "Stored Vocabulary",
+  "clearSearch": "Clear",
+
+  "settingsTitle": "Settings",
+  "settingsLanguage": "Language",
+  "settingsLanguagePath": "Settings › Language",
+  "settingsAudioPath": "Settings › Audio & Language",
+  "appLanguage": "App language",
+  "instantSwitchTitle": "Instant switch",
+  "instantSwitchDesc": "Language and direction change immediately without restarting the app. Saved locally in Hive and synced to your account.",
+  "explanationLanguage": "Explanation language",
+  "audioLanguage": "Educational audio language",
+  "englishAccent": "English pronunciation accent",
+  "readArabicExplanationTitle": "Read Arabic explanation aloud",
+  "readArabicExplanationDesc": "Available via listen button in each lesson when needed.",
+  "enabledLabel": "Enabled",
+  "disabledLabel": "Disabled",
+  "hiveOfflineStorageTitle": "Hive Local Database & Audio Cache",
+  "hiveCachedLessons": "Cached lessons: {count}",
+  "@hiveCachedLessons": {
+    "placeholders": {
+      "count": { "type": "String" }
+    }
+  },
+  "hiveCachedVocab": "Cached vocabulary items: {count}",
+  "@hiveCachedVocab": {
+    "placeholders": {
+      "count": { "type": "String" }
+    }
+  },
+  "hiveCachedAudio": "Audio files in Hive: {count}",
+  "@hiveCachedAudio": {
+    "placeholders": {
+      "count": { "type": "String" }
+    }
+  },
+  "hiveStorageSize": "Audio storage size: {kb} KB",
+  "@hiveStorageSize": {
+    "placeholders": {
+      "kb": { "type": "String" }
+    }
+  },
+  "simulateOfflineMode": "Offline mode toggle (test without internet)",
+  "simulateOfflineDesc": "Force offline operation using only local Hive data and Hive audio files.",
+  "clearAudioCache": "Clear Hive Audio Cache",
+  "audioCacheCleared": "Hive audio cache cleared",
+  "accountSectionTitle": "Account",
+
+  "errorNetwork": "No internet connection",
+  "errorAudioPlayback": "Unable to play audio on this device",
+  "errorStorage": "Local storage error occurred",
+  "errorUnknown": "Something went wrong. Please try again."
+}

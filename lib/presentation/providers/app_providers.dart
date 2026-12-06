@@ -1,0 +1,431 @@
+import 'dart:async';
+import 'dart:ui';
+
+import 'package:connectivity_plus/connectivity_plus.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:hive_flutter/hive_flutter.dart';
+import 'package:my_app/core/config/supabase_config.dart';
+import 'package:my_app/data/local/hive_audio_service.dart';
+import 'package:my_app/data/local/hive_boxes.dart';
+import 'package:my_app/data/models/user_profile_model.dart';
+import 'package:my_app/data/repositories/dictionary_repository.dart';
+import 'package:my_app/data/repositories/lesson_repository.dart';
+import 'package:my_app/data/repositories/profile_repository.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
+
+final settingsBoxProvider = Provider<Box<dynamic>>((ref) => HiveBoxes.settings);
+
+final supabaseClientProvider = Provider<SupabaseClient?>((ref) {
+  if (!SupabaseConfig.isConfigured) return null;
+  try {
+    return Supabase.instance.client;
+  } catch (_) {
+    return null;
+  }
+});
+
+final profileRepositoryProvider = Provider<ProfileRepository>((ref) {
+  return ProfileRepository(
+    settingsBox: ref.read(settingsBoxProvider),
+    accountsBox: HiveBoxes.accounts,
+    syncQueueBox: HiveBoxes.syncQueue,
+    supabaseClient: ref.read(supabaseClientProvider),
+  );
+});
+
+final lessonRepositoryProvider = Provider<LessonRepository>((ref) {
+  return LessonRepository(
+    lessonsBox: HiveBoxes.lessons,
+    vocabularyBox: HiveBoxes.vocabulary,
+    alphabetBox: HiveBoxes.alphabet,
+    silentRulesBox: HiveBoxes.silentRules,
+    questionsBox: HiveBoxes.questions,
+    supabaseClient: ref.read(supabaseClientProvider),
+  );
+});
+
+final dictionaryRepositoryProvider = Provider<DictionaryRepository>((ref) {
+  return DictionaryRepository(
+    vocabularyBox: HiveBoxes.vocabulary,
+    supabaseClient: ref.read(supabaseClientProvider),
+  );
+});
+
+final hiveAudioServiceProvider = Provider<HiveAudioService>((ref) {
+  return HiveAudioService(
+    audioFilesBox: HiveBoxes.audioFiles,
+    audioMetaBox: HiveBoxes.audioMeta,
+  );
+});
+
+/// Tracks device connectivity + user-controlled offline test toggle.
+class ConnectivityController extends StateNotifier<bool> {
+  ConnectivityController(this._box, {bool listenPlatform = true})
+      : super(_initialOnline(_box)) {
+    if (listenPlatform) {
+      _listenConnectivity();
+    }
+  }
+
+  final Box<dynamic> _box;
+  StreamSubscription<List<ConnectivityResult>>? _sub;
+  bool _deviceHasNetwork = true;
+
+  static bool _initialOnline(Box<dynamic> box) {
+    final simulatedOffline = (box.get('simulate_offline') as bool?) ?? false;
+    return !simulatedOffline;
+  }
+
+  bool get simulatedOffline =>
+      (_box.get('simulate_offline') as bool?) ?? false;
+
+  void _listenConnectivity() {
+    try {
+      _sub = Connectivity().onConnectivityChanged.listen((results) {
+        _deviceHasNetwork =
+            results.any((r) => r != ConnectivityResult.none);
+        state = _deviceHasNetwork && !simulatedOffline;
+      });
+    } catch (_) {
+      // Platform plugin may not be registered in widget tests.
+    }
+  }
+
+  Future<void> setSimulatedOffline(bool offline) async {
+    await _box.put('simulate_offline', offline);
+    state = _deviceHasNetwork && !offline;
+  }
+
+  @override
+  void dispose() {
+    _sub?.cancel();
+    super.dispose();
+  }
+}
+
+final isOnlineProvider =
+    StateNotifierProvider<ConnectivityController, bool>((ref) {
+  return ConnectivityController(ref.read(settingsBoxProvider));
+});
+
+/// Required LocaleController per Section 8.4 (Page 15):
+/// - First launch reads `PlatformDispatcher.instance.locale.languageCode`
+/// - `setLocale` updates state immediately, saves to Hive, and syncs to Supabase
+class LocaleController extends StateNotifier<Locale> {
+  LocaleController(this._box, this._repo, this._isOnline)
+      : super(_initial(_box));
+
+  final Box<dynamic> _box;
+  final ProfileRepository _repo;
+  final bool Function() _isOnline;
+
+  static Locale _initial(Box<dynamic> box) {
+    final saved = box.get('locale') as String?;
+    if (saved != null) return Locale(saved);
+    final device = PlatformDispatcher.instance.locale.languageCode;
+    return Locale(device == 'ar' ? 'ar' : 'en');
+  }
+
+  static String detectedDeviceLanguageCode() {
+    final device = PlatformDispatcher.instance.locale.languageCode;
+    return device == 'ar' ? 'ar' : 'en';
+  }
+
+  Future<void> setLocale(String code) async {
+    state = Locale(code); // 1) instant UI rebuild
+    await _box.put('locale', code); // 2) local Hive persistence
+    await _repo.updateLocale(code, isOnline: _isOnline()); // 3) sync to Supabase
+  }
+
+  void applyFromProfile(String code) {
+    state = Locale(code);
+    _box.put('locale', code);
+  }
+}
+
+final localeProvider =
+    StateNotifierProvider<LocaleController, Locale>((ref) {
+  return LocaleController(
+    ref.read(settingsBoxProvider),
+    ref.read(profileRepositoryProvider),
+    () => ref.read(isOnlineProvider),
+  );
+});
+
+class AudioAndLearningSettings {
+  const AudioAndLearningSettings({
+    required this.explanationLang,
+    required this.audioLang,
+    required this.accent,
+    required this.readArabicAloud,
+    required this.showPronunciation,
+    required this.showTranslation,
+  });
+
+  final String explanationLang; // 'ar' | 'en'
+  final String audioLang; // 'ar' | 'en'
+  final String accent; // 'us' | 'uk'
+  final bool readArabicAloud;
+  final bool showPronunciation;
+  final bool showTranslation;
+
+  bool get isBritish => accent == 'uk';
+
+  AudioAndLearningSettings copyWith({
+    String? explanationLang,
+    String? audioLang,
+    String? accent,
+    bool? readArabicAloud,
+    bool? showPronunciation,
+    bool? showTranslation,
+  }) {
+    return AudioAndLearningSettings(
+      explanationLang: explanationLang ?? this.explanationLang,
+      audioLang: audioLang ?? this.audioLang,
+      accent: accent ?? this.accent,
+      readArabicAloud: readArabicAloud ?? this.readArabicAloud,
+      showPronunciation: showPronunciation ?? this.showPronunciation,
+      showTranslation: showTranslation ?? this.showTranslation,
+    );
+  }
+}
+
+class LearningSettingsController
+    extends StateNotifier<AudioAndLearningSettings> {
+  LearningSettingsController(this._box, this._repo, this._isOnline)
+      : super(_load(_box));
+
+  final Box<dynamic> _box;
+  final ProfileRepository _repo;
+  final bool Function() _isOnline;
+
+  static AudioAndLearningSettings _load(Box<dynamic> box) {
+    final defaultLang = (box.get('locale') as String?) ??
+        LocaleController.detectedDeviceLanguageCode();
+    return AudioAndLearningSettings(
+      explanationLang:
+          (box.get('explanation_lang') as String?) ?? defaultLang,
+      audioLang: (box.get('audio_lang') as String?) ?? 'en',
+      accent: (box.get('accent') as String?) ?? 'us',
+      readArabicAloud: (box.get('read_arabic_aloud') as bool?) ?? true,
+      showPronunciation: (box.get('show_pronunciation') as bool?) ?? true,
+      showTranslation: (box.get('show_translation') as bool?) ?? true,
+    );
+  }
+
+  Future<void> setExplanationLang(String lang) async {
+    state = state.copyWith(explanationLang: lang);
+    await _box.put('explanation_lang', lang);
+    await _repo.updateAudioSettings(
+        explanationLang: lang, isOnline: _isOnline());
+  }
+
+  Future<void> setAudioLang(String lang) async {
+    state = state.copyWith(audioLang: lang);
+    await _box.put('audio_lang', lang);
+    await _repo.updateAudioSettings(audioLang: lang, isOnline: _isOnline());
+  }
+
+  Future<void> setAccent(String accent) async {
+    state = state.copyWith(accent: accent);
+    await _box.put('accent', accent);
+    await _repo.updateAudioSettings(accent: accent, isOnline: _isOnline());
+  }
+
+  Future<void> setReadArabicAloud(bool enabled) async {
+    state = state.copyWith(readArabicAloud: enabled);
+    await _box.put('read_arabic_aloud', enabled);
+  }
+
+  Future<void> setShowPronunciation(bool show) async {
+    state = state.copyWith(showPronunciation: show);
+    await _box.put('show_pronunciation', show);
+  }
+
+  Future<void> setShowTranslation(bool show) async {
+    state = state.copyWith(showTranslation: show);
+    await _box.put('show_translation', show);
+  }
+
+  void applyFromProfile(UserProfile profile) {
+    state = state.copyWith(
+      explanationLang: profile.explanationLang,
+      audioLang: profile.audioLang,
+      accent: profile.accent,
+    );
+    _box.put('explanation_lang', profile.explanationLang);
+    _box.put('audio_lang', profile.audioLang);
+    _box.put('accent', profile.accent);
+  }
+}
+
+final learningSettingsProvider = StateNotifierProvider<
+    LearningSettingsController, AudioAndLearningSettings>((ref) {
+  return LearningSettingsController(
+    ref.read(settingsBoxProvider),
+    ref.read(profileRepositoryProvider),
+    () => ref.read(isOnlineProvider),
+  );
+});
+
+class UserSessionController extends StateNotifier<UserProfile> {
+  UserSessionController(this._repo, this._ref)
+      : super(_repo.getCurrentProfile());
+
+  final ProfileRepository _repo;
+  final Ref _ref;
+
+  void refresh() {
+    state = _repo.getCurrentProfile();
+  }
+
+  Future<void> signIn({
+    required String email,
+    required String password,
+  }) async {
+    final profile = await _repo.signIn(
+      email: email,
+      password: password,
+      isOnline: _ref.read(isOnlineProvider),
+    );
+    state = profile;
+    // Apply account's saved language & audio preferences immediately (PDF p.13, p.16 #5)
+    _ref.read(localeProvider.notifier).applyFromProfile(profile.uiLocale);
+    _ref.read(learningSettingsProvider.notifier).applyFromProfile(profile);
+  }
+
+  Future<void> signUp({
+    required String email,
+    required String password,
+    required String displayName,
+  }) async {
+    final currentLocale = _ref.read(localeProvider).languageCode;
+    final profile = await _repo.signUp(
+      email: email,
+      password: password,
+      displayName: displayName,
+      currentLocale: currentLocale,
+      isOnline: _ref.read(isOnlineProvider),
+    );
+    state = profile;
+  }
+
+  Future<void> continueAsGuest() async {
+    final currentLocale = _ref.read(localeProvider).languageCode;
+    state = await _repo.continueAsGuest(currentLocale);
+  }
+
+  Future<void> signOut() async {
+    await _repo.signOut();
+    state = _repo.getCurrentProfile();
+  }
+
+  Future<bool> syncPending() async {
+    final ok = await _repo.flushSyncQueue(
+      isOnline: _ref.read(isOnlineProvider),
+    );
+    state = _repo.getCurrentProfile();
+    return ok;
+  }
+}
+
+final userProfileProvider =
+    StateNotifierProvider<UserSessionController, UserProfile>((ref) {
+  return UserSessionController(ref.read(profileRepositoryProvider), ref);
+});
+
+class ProgressState {
+  const ProgressState({
+    required this.dailyProgressPercent,
+    required this.completedLessonIds,
+    required this.quizzesPassed,
+    required this.wordsPracticed,
+  });
+
+  final int dailyProgressPercent;
+  final List<String> completedLessonIds;
+  final int quizzesPassed;
+  final int wordsPracticed;
+
+  ProgressState copyWith({
+    int? dailyProgressPercent,
+    List<String>? completedLessonIds,
+    int? quizzesPassed,
+    int? wordsPracticed,
+  }) {
+    return ProgressState(
+      dailyProgressPercent: dailyProgressPercent ?? this.dailyProgressPercent,
+      completedLessonIds: completedLessonIds ?? this.completedLessonIds,
+      quizzesPassed: quizzesPassed ?? this.quizzesPassed,
+      wordsPracticed: wordsPracticed ?? this.wordsPracticed,
+    );
+  }
+}
+
+class ProgressController extends StateNotifier<ProgressState> {
+  ProgressController(this._box) : super(_load(_box));
+
+  final Box<dynamic> _box;
+
+  static ProgressState _load(Box<dynamic> box) {
+    return ProgressState(
+      dailyProgressPercent: (box.get('daily_progress') as int?) ?? 35,
+      completedLessonIds: ((box.get('completed_lessons') as List?) ?? const [])
+          .cast<String>(),
+      quizzesPassed: (box.get('quizzes_passed') as int?) ?? 1,
+      wordsPracticed: (box.get('words_practiced') as int?) ?? 12,
+    );
+  }
+
+  Future<void> addDailyProgress(int delta, {int wordsDelta = 1}) async {
+    final nextPct = (state.dailyProgressPercent + delta).clamp(0, 100);
+    final nextWords = state.wordsPracticed + wordsDelta;
+    state = state.copyWith(
+      dailyProgressPercent: nextPct,
+      wordsPracticed: nextWords,
+    );
+    await _box.put('daily_progress', nextPct);
+    await _box.put('words_practiced', nextWords);
+  }
+
+  Future<void> recordQuizCompletion({
+    required String lessonId,
+    required int score,
+    required int total,
+  }) async {
+    final completed = List<String>.from(state.completedLessonIds);
+    if (score >= (total / 2).ceil() && !completed.contains(lessonId)) {
+      completed.add(lessonId);
+    }
+    final nextQuizzes = state.quizzesPassed + 1;
+    final nextPct = (state.dailyProgressPercent + 20).clamp(0, 100);
+    state = state.copyWith(
+      dailyProgressPercent: nextPct,
+      completedLessonIds: completed,
+      quizzesPassed: nextQuizzes,
+    );
+    await _box.put('daily_progress', nextPct);
+    await _box.put('completed_lessons', completed);
+    await _box.put('quizzes_passed', nextQuizzes);
+  }
+}
+
+final progressProvider =
+    StateNotifierProvider<ProgressController, ProgressState>((ref) {
+  return ProgressController(ref.read(settingsBoxProvider));
+});
+
+/// Reactive stats for Hive audio storage.
+final audioCacheStatsProvider = StateProvider<AudioCacheStats>((ref) {
+  return ref.read(hiveAudioServiceProvider).getStats();
+});
+
+/// Navigation flags stored in Hive for first launch onboarding and auth gate.
+final onboardingCompleteProvider = StateProvider<bool>((ref) {
+  return (ref.read(settingsBoxProvider).get('first_launch_done') as bool?) ??
+      false;
+});
+
+final authCompletedProvider = StateProvider<bool>((ref) {
+  return (ref.read(settingsBoxProvider).get('auth_done') as bool?) ?? false;
+});

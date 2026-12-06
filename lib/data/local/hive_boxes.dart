@@ -1,0 +1,83 @@
+import 'dart:typed_data';
+import 'package:hive_flutter/hive_flutter.dart';
+import 'package:my_app/data/local/offline_seed_data.dart';
+
+class HiveBoxes {
+  static const String settingsBoxName = 'settings_box';
+  static const String lessonsBoxName = 'lessons_box';
+  static const String vocabularyBoxName = 'vocabulary_box';
+  static const String alphabetBoxName = 'alphabet_box';
+  static const String silentRulesBoxName = 'silent_rules_box';
+  static const String questionsBoxName = 'questions_box';
+  static const String audioFilesBoxName = 'audio_files_box';
+  static const String audioMetaBoxName = 'audio_meta_box';
+  static const String syncQueueBoxName = 'sync_queue_box';
+  static const String accountsBoxName = 'accounts_box';
+
+  static Future<void> initHiveAndSeed({bool useTempPath = false}) async {
+    if (!useTempPath) {
+      await Hive.initFlutter();
+    }
+
+    await Future.wait([
+      Hive.openBox<dynamic>(settingsBoxName),
+      Hive.openBox<dynamic>(lessonsBoxName),
+      Hive.openBox<dynamic>(vocabularyBoxName),
+      Hive.openBox<dynamic>(alphabetBoxName),
+      Hive.openBox<dynamic>(silentRulesBoxName),
+      Hive.openBox<dynamic>(questionsBoxName),
+      Hive.openBox<Uint8List>(audioFilesBoxName),
+      Hive.openBox<dynamic>(audioMetaBoxName),
+      Hive.openBox<dynamic>(syncQueueBoxName),
+      Hive.openBox<dynamic>(accountsBoxName),
+    ]);
+
+    await seedOfflineDatabaseIfEmpty();
+  }
+
+  static Box<dynamic> get settings => Hive.box<dynamic>(settingsBoxName);
+  static Box<dynamic> get lessons => Hive.box<dynamic>(lessonsBoxName);
+  static Box<dynamic> get vocabulary => Hive.box<dynamic>(vocabularyBoxName);
+  static Box<dynamic> get alphabet => Hive.box<dynamic>(alphabetBoxName);
+  static Box<dynamic> get silentRules => Hive.box<dynamic>(silentRulesBoxName);
+  static Box<dynamic> get questions => Hive.box<dynamic>(questionsBoxName);
+  static Box<Uint8List> get audioFiles =>
+      Hive.box<Uint8List>(audioFilesBoxName);
+  static Box<dynamic> get audioMeta => Hive.box<dynamic>(audioMetaBoxName);
+  static Box<dynamic> get syncQueue => Hive.box<dynamic>(syncQueueBoxName);
+  static Box<dynamic> get accounts => Hive.box<dynamic>(accountsBoxName);
+
+  /// Populates all offline educational data and starter audio files into Hive
+  /// so the application works out-of-the-box with zero internet connectivity.
+  static Future<void> seedOfflineDatabaseIfEmpty() async {
+    if (lessons.isEmpty) {
+      for (final lesson in OfflineSeedData.lessons()) {
+        await lessons.put(lesson.id, lesson.toMap());
+      }
+    }
+
+    if (alphabet.isEmpty) {
+      for (final letter in OfflineSeedData.alphabetLetters()) {
+        await alphabet.put(letter.position.toString(), letter.toMap());
+      }
+    }
+
+    if (silentRules.isEmpty) {
+      for (final rule in OfflineSeedData.silentLetterRules()) {
+        await silentRules.put(rule.id, rule.toMap());
+      }
+    }
+
+    if (vocabulary.isEmpty) {
+      for (final vocab in OfflineSeedData.vocabularyItems()) {
+        await vocabulary.put(vocab.id, vocab.toMap());
+      }
+    }
+
+    if (questions.isEmpty) {
+      for (final q in OfflineSeedData.quizQuestions()) {
+        await questions.put(q.id, q.toMap());
+      }
+    }
+  }
+}
