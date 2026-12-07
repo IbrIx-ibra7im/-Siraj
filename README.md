@@ -12,5 +12,5 @@
   3. الفواكه مع الضغط على أي كلمة في الجملة لعرض معناها ونطقها.
   4. الحروف التي لا تُنطق (`Silent Letters`) مع القواعد والاستثناءات والاختبارات.
 
-## تحميل ملف APK
-- [Siraj-release.apk](releases/Siraj-release.apk)
+## الإصدارات
+يمكنك تحميل ملف APK الخاص بالتطبيق من صفحة [الإصدارات (Releases)](https://github.com/IbrIx-ibra7im/-Siraj/releases).
