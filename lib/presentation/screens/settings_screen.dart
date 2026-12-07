@@ -5,7 +5,6 @@ import 'package:my_app/core/utils/bidi_utils.dart';
 import 'package:my_app/data/services/update_service.dart';
 import 'package:my_app/l10n/l10n_extension.dart';
 import 'package:my_app/presentation/providers/app_providers.dart';
-import 'package:my_app/presentation/screens/auth_screen.dart';
 import 'package:my_app/presentation/widgets/update_dialog.dart';
 
 /// Matches Settings mockups on Page 4 (Language RTL/LTR) and Page 13 (Audio & Language),
@@ -75,7 +74,6 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
     final settings = ref.watch(learningSettingsProvider);
     final settingsCtrl = ref.read(learningSettingsProvider.notifier);
     final profile = ref.watch(userProfileProvider);
-    final isOnline = ref.watch(isOnlineProvider);
     final simulatedOffline =
         ref.read(isOnlineProvider.notifier).simulatedOffline;
     final audioStats = ref.watch(audioCacheStatsProvider);
@@ -375,92 +373,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
 
           const SizedBox(height: 16),
 
-          // Section 4: Account & Sync
-          Padding(
-            padding: const EdgeInsetsDirectional.only(bottom: 8),
-            child: Text(
-              context.l10n.accountSectionTitle,
-              style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                    fontWeight: FontWeight.bold,
-                    color: AppTheme.primaryIndigo,
-                  ),
-            ),
-          ),
-          Card(
-            child: Padding(
-              padding: const EdgeInsetsDirectional.all(16),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    context.l10n.signedInAs(
-                      profile.isGuest
-                          ? context.l10n.guestUser
-                          : profile.displayName,
-                    ),
-                    style: Theme.of(context).textTheme.titleSmall?.copyWith(
-                          fontWeight: FontWeight.bold,
-                        ),
-                  ),
-                  if (profile.email != null) ...[
-                    const SizedBox(height: 4),
-                    Text(profile.email!, textDirection: TextDirection.ltr),
-                  ],
-                  const SizedBox(height: 12),
-                  Wrap(
-                    spacing: 8,
-                    runSpacing: 8,
-                    children: [
-                      if (!profile.isGuest && isOnline)
-                        FilledButton.tonalIcon(
-                          onPressed: () async {
-                            final ok = await ref
-                                .read(userProfileProvider.notifier)
-                                .syncPending();
-                            if (context.mounted && ok) {
-                              ScaffoldMessenger.of(context).showSnackBar(
-                                SnackBar(
-                                  content: Text(context.l10n.syncCompleted),
-                                ),
-                              );
-                            }
-                          },
-                          icon: const Icon(Icons.sync),
-                          label: Text(context.l10n.syncNow),
-                        ),
-                      OutlinedButton.icon(
-                        onPressed: () async {
-                          if (profile.isGuest) {
-                            await Navigator.of(context).push(
-                              MaterialPageRoute<void>(
-                                builder: (_) => const AuthScreen(),
-                              ),
-                            );
-                          } else {
-                            await ref
-                                .read(userProfileProvider.notifier)
-                                .signOut();
-                          }
-                        },
-                        icon: Icon(
-                          profile.isGuest ? Icons.login : Icons.logout,
-                        ),
-                        label: Text(
-                          profile.isGuest
-                              ? context.l10n.signInBtn
-                              : context.l10n.signOutBtn,
-                        ),
-                      ),
-                    ],
-                  ),
-                ],
-              ),
-            ),
-          ),
-
-          const SizedBox(height: 16),
-
-          // Section 5: App Updates via GitHub Releases
+          // Section 4: App Updates via GitHub Releases
           Padding(
             padding: const EdgeInsetsDirectional.only(bottom: 8),
             child: Text(
