@@ -262,6 +262,13 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                     value: settings.readArabicAloud,
                     onChanged: (v) => settingsCtrl.setReadArabicAloud(v),
                   ),
+                  SwitchListTile(
+                    contentPadding: EdgeInsetsDirectional.zero,
+                    title: Text(context.l10n.slowAudioLabel),
+                    subtitle: Text(context.l10n.phonicsHubTitle),
+                    value: settings.slowAudioMode,
+                    onChanged: (v) => settingsCtrl.setSlowAudioMode(v),
+                  ),
                 ],
               ),
             ),
@@ -329,6 +336,23 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                         onPressed: _cachingAudio ? null : _preloadAudio,
                         icon: const Icon(Icons.download_for_offline),
                         label: Text(context.l10n.downloadAllAudio),
+                      ),
+                      OutlinedButton.icon(
+                        onPressed: () async {
+                          final isOnline = ref.read(isOnlineProvider);
+                          await ref
+                              .read(phonicsRepositoryProvider)
+                              .syncRemotePhonics(isOnline: isOnline);
+                          if (context.mounted) {
+                            ScaffoldMessenger.of(context).showSnackBar(
+                              SnackBar(
+                                content: Text(context.l10n.phonicsContentUpdated),
+                              ),
+                            );
+                          }
+                        },
+                        icon: const Icon(Icons.cloud_sync_outlined),
+                        label: Text(context.l10n.syncPhonicsContentBtn),
                       ),
                       OutlinedButton.icon(
                         onPressed: () async {

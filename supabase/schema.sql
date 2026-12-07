@@ -75,8 +75,73 @@ create table if not exists alphabet_letters (
   name_ar text not null,
   name_ar_uk text,
   phonetic text,
+  letter_sound text,
+  sound_speak_text text,
+  sound_approx_ar text,
+  pronunciation_guide_ar text,
+  example_word text,
+  example_meaning_ar text,
+  example_emoji text,
+  image_url text,
   audio_us_url text,
   audio_uk_url text
+);
+
+create table if not exists learning_levels (
+  level_number int primary key,
+  title_ar text not null,
+  title_en text not null,
+  subtitle_ar text not null,
+  subtitle_en text not null,
+  xp_reward int default 30,
+  kind text not null
+);
+
+create table if not exists phonics_sounds (
+  id uuid primary key default gen_random_uuid(),
+  symbol text not null,
+  category text check (category in ('short_vowel','long_vowel','consonant','digraph')),
+  speak_text text not null,
+  approx_ar text not null,
+  guide_ar text,
+  audio_us_url text,
+  audio_uk_url text
+);
+
+create table if not exists phonics_syllables (
+  id uuid primary key default gen_random_uuid(),
+  consonant char(1) not null,
+  vowel char(1) not null,
+  syllable text not null,
+  speak_text text not null,
+  approx_ar text not null,
+  is_real_word boolean default false,
+  example_words jsonb default '[]'::jsonb,
+  audio_us_url text,
+  audio_uk_url text
+);
+
+create table if not exists word_building_items (
+  id text primary key,
+  word text not null,
+  parts jsonb not null,
+  part_sounds jsonb not null,
+  phonetic text,
+  meaning_ar text not null,
+  emoji text,
+  image_url text,
+  level_number int references learning_levels(level_number),
+  audio_us_url text,
+  audio_uk_url text
+);
+
+create table if not exists student_level_progress (
+  user_id uuid references auth.users(id) on delete cascade,
+  level_number int references learning_levels(level_number),
+  completed boolean default false,
+  best_score int default 0,
+  updated_at timestamptz default now(),
+  primary key (user_id, level_number)
 );
 
 create table if not exists profiles (

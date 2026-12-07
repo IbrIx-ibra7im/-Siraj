@@ -239,6 +239,144 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
+  String get phonicsHubTitle => 'مسار الصوتيات والقراءة (Phonics)';
+
+  @override
+  String get phonicsHubSubtitle =>
+      '١٠ مستويات متدرجة من الحروف إلى قراءة الجمل الكاملة';
+
+  @override
+  String get catPhonicsSystem => 'الصوتيات والقراءة';
+
+  @override
+  String get phonicsLevelsCount => '١٠ مستويات';
+
+  @override
+  String levelLabel(int num) {
+    return 'المستوى $num';
+  }
+
+  @override
+  String get levelLockedMsg => 'أكمل المستوى السابق لفتح هذا المستوى';
+
+  @override
+  String get completeLevelBtn => 'إتمام المستوى';
+
+  @override
+  String get levelCompletedBadge => 'مكتمل';
+
+  @override
+  String get slowAudioLabel => 'تشغيل بطيء للمبتدئين';
+
+  @override
+  String get normalAudioLabel => 'سرعة عادية';
+
+  @override
+  String get repeatListenBtn => 'تكرار';
+
+  @override
+  String get letterNameLabel => 'اسم الحرف';
+
+  @override
+  String get letterSoundLabel => 'صوت الحرف';
+
+  @override
+  String get howToPronounceLabel => 'طريقة النطق';
+
+  @override
+  String get arabicApproxLabel => 'التقريب بالعربية';
+
+  @override
+  String get exampleWordLabel => 'مثال كلمة';
+
+  @override
+  String get vowelsLessonTitle => 'الحروف المتحركة (A · E · I · O · U)';
+
+  @override
+  String get shortVowelLabel => 'حركة قصيرة (Short)';
+
+  @override
+  String get longVowelLabel => 'حركة طويلة (Long)';
+
+  @override
+  String get consonantsLessonTitle => 'الحروف الساكنة وأصواتها';
+
+  @override
+  String get blendingTitle => 'لوحة دمج الحروف (Phonics Blending)';
+
+  @override
+  String get blendingSubtitle =>
+      'اختر حرفاً ساكناً وحرفاً متحركاً لتكوين وسماع المقطع الصوتي';
+
+  @override
+  String get consonantColorLabel => 'حرف ساكن';
+
+  @override
+  String get vowelColorLabel => 'حرف متحرك';
+
+  @override
+  String get blendingNote =>
+      'ملاحظة تعليمية: يتم تشغيل الصوت الإنجليزي الفعلي للمقطع وليس اسم الحرف، وبعض المقاطع هي أنماط صوتية داخل الكلمات وليست كلمات مستقلة.';
+
+  @override
+  String get wordsWithPatternLabel => 'كلمات تستخدم هذا النمط';
+
+  @override
+  String get wordBuildingTitle => 'تكوين الكلمات (Word Building)';
+
+  @override
+  String get wordBuildingSubtitle =>
+      'ادمج أصوات الحروف تدريجياً لتكوين كلمات حقيقية';
+
+  @override
+  String get playStepByStepBtn => 'دمج الأصوات تدريجياً';
+
+  @override
+  String get buildYourWordLabel => 'اضغط على الحروف بالترتيب لتكوين الكلمة:';
+
+  @override
+  String get resetWordBtn => 'إعادة';
+
+  @override
+  String get wordReadingTitle => 'تدريب قراءة الكلمات';
+
+  @override
+  String get sentenceReadingTitle => 'تدريب قراءة الجمل';
+
+  @override
+  String get phonicsQuizTitle => 'تمارين الصوتيات التفاعلية';
+
+  @override
+  String get typeWhatYouHearHint => 'اكتب الكلمة التي سمعتها...';
+
+  @override
+  String get checkAnswerBtn => 'تحقق من الإجابة';
+
+  @override
+  String get fillMissingLetterPrompt => 'اختر الحرف الناقص لإكمال الكلمة:';
+
+  @override
+  String get matchPicturePrompt => 'طابق الصورة مع الكلمة الصحيحة:';
+
+  @override
+  String get listenChooseLetterPrompt => 'استمع إلى الصوت واختر الحرف:';
+
+  @override
+  String get chooseSoundForLetterPrompt => 'اختر الصوت الصحيح للحرف:';
+
+  @override
+  String get assembleSyllablePrompt => 'ركّب المقطع الصوتي الذي سمعته:';
+
+  @override
+  String get distinguishSoundsPrompt => 'استمع وميّز بين الأصوات المتشابهة:';
+
+  @override
+  String get syncPhonicsContentBtn => 'تحديث محتوى الصوتيات';
+
+  @override
+  String get phonicsContentUpdated => 'تم تحديث محتوى الصوتيات وحفظه في Hive';
+
+  @override
   String get speakStudioTitle => 'استوديو النطق';
 
   @override

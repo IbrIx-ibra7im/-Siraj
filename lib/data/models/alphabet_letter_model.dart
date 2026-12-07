@@ -8,6 +8,14 @@ class AlphabetLetter {
     required this.phonetic,
     this.audioUsUrl,
     this.audioUkUrl,
+    this.letterSound = '',
+    this.soundSpeakText = '',
+    this.soundApproxAr = '',
+    this.pronunciationGuideAr = '',
+    this.exampleWord = '',
+    this.exampleMeaningAr = '',
+    this.exampleEmoji = '',
+    this.imageUrl,
   });
 
   final int position;
@@ -18,6 +26,14 @@ class AlphabetLetter {
   final String phonetic;
   final String? audioUsUrl;
   final String? audioUkUrl;
+  final String letterSound;
+  final String soundSpeakText;
+  final String soundApproxAr;
+  final String pronunciationGuideAr;
+  final String exampleWord;
+  final String exampleMeaningAr;
+  final String exampleEmoji;
+  final String? imageUrl;
 
   String displayArabicName(String accent) {
     if (accent == 'uk' && nameArUk != null && nameArUk!.isNotEmpty) {
@@ -35,6 +51,14 @@ class AlphabetLetter {
         'phonetic': phonetic,
         'audio_us_url': audioUsUrl,
         'audio_uk_url': audioUkUrl,
+        'letter_sound': letterSound,
+        'sound_speak_text': soundSpeakText,
+        'sound_approx_ar': soundApproxAr,
+        'pronunciation_guide_ar': pronunciationGuideAr,
+        'example_word': exampleWord,
+        'example_meaning_ar': exampleMeaningAr,
+        'example_emoji': exampleEmoji,
+        'image_url': imageUrl,
       };
 
   factory AlphabetLetter.fromMap(Map<dynamic, dynamic> map) {
@@ -47,6 +71,14 @@ class AlphabetLetter {
       phonetic: (map['phonetic'] as String?) ?? '',
       audioUsUrl: map['audio_us_url'] as String?,
       audioUkUrl: map['audio_uk_url'] as String?,
+      letterSound: (map['letter_sound'] as String?) ?? '',
+      soundSpeakText: (map['sound_speak_text'] as String?) ?? '',
+      soundApproxAr: (map['sound_approx_ar'] as String?) ?? '',
+      pronunciationGuideAr: (map['pronunciation_guide_ar'] as String?) ?? '',
+      exampleWord: (map['example_word'] as String?) ?? '',
+      exampleMeaningAr: (map['example_meaning_ar'] as String?) ?? '',
+      exampleEmoji: (map['example_emoji'] as String?) ?? '',
+      imageUrl: map['image_url'] as String?,
     );
   }
 }

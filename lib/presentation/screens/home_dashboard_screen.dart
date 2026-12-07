@@ -8,6 +8,8 @@ import 'package:my_app/presentation/providers/app_providers.dart';
 import 'package:my_app/presentation/screens/lessons_hub_screen.dart';
 import 'package:my_app/presentation/screens/main_shell_screen.dart';
 import 'package:my_app/presentation/screens/notifications_screen.dart';
+import 'package:my_app/presentation/screens/phonics_blending_screen.dart';
+import 'package:my_app/presentation/screens/phonics_levels_screen.dart';
 import 'package:my_app/presentation/screens/quiz_screen.dart';
 import 'package:my_app/presentation/screens/video_lessons_screen.dart';
 import 'package:my_app/presentation/widgets/offline_banner.dart';
@@ -249,6 +251,34 @@ class _HomeDashboardScreenState extends ConsumerState<HomeDashboardScreen> {
                   Navigator.of(context).push(
                     MaterialPageRoute<void>(
                       builder: (_) => const VideoLessonsScreen(),
+                    ),
+                  );
+                },
+              ),
+              _CategoryCard(
+                title: context.l10n.catPhonicsSystem,
+                subtitle: context.l10n.phonicsLevelsCount,
+                icon: Icons.record_voice_over,
+                iconColor: AppTheme.primaryIndigo,
+                iconBg: Colors.indigo.shade50,
+                onTap: () {
+                  Navigator.of(context).push(
+                    MaterialPageRoute<void>(
+                      builder: (_) => const PhonicsLevelsScreen(),
+                    ),
+                  );
+                },
+              ),
+              _CategoryCard(
+                title: context.l10n.blendingTitle,
+                subtitle: context.l10n.wordBuildingTitle,
+                icon: Icons.grid_view_rounded,
+                iconColor: AppTheme.accentTeal,
+                iconBg: Colors.teal.shade50,
+                onTap: () {
+                  Navigator.of(context).push(
+                    MaterialPageRoute<void>(
+                      builder: (_) => const PhonicsBlendingScreen(),
                     ),
                   );
                 },

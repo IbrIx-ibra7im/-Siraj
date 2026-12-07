@@ -47,6 +47,7 @@ abstract class TtsEngine {
   Future<void> configureVoice({
     required String locale,
     required SpeakerVoice voice,
+    bool slow = false,
   }) async {}
   Future<void> speak(String text);
   Future<void> stop();
@@ -129,10 +130,11 @@ class FlutterTtsEngine implements TtsEngine {
   Future<void> configureVoice({
     required String locale,
     required SpeakerVoice voice,
+    bool slow = false,
   }) async {
     try {
       await _tts.setPitch(voice.pitch);
-      await _tts.setSpeechRate(voice.rate);
+      await _tts.setSpeechRate(slow ? 0.28 : voice.rate);
       final rawVoices = await _tts.getVoices;
       if (rawVoices is List) {
         final langPrefix = locale.split('-').first.toLowerCase();
@@ -219,6 +221,7 @@ class HiveAudioService {
   final BinaryAudioPlayer _binaryPlayer;
   final http.Client _httpClient;
   SpeakerVoice activeVoice = SpeakerVoice.femaleCalm;
+  bool slowSpeed = false;
 
   static String buildKey({
     required String lang,
@@ -334,6 +337,7 @@ class HiveAudioService {
     String? remoteUrl,
     bool isOnline = true,
     SpeakerVoice? voice,
+    bool? slow,
   }) async {
     final accent = british ? 'uk' : 'us';
     final locale = british ? 'en-GB' : 'en-US';
@@ -345,6 +349,32 @@ class HiveAudioService {
       remoteUrl: remoteUrl,
       isOnline: isOnline,
       voice: voice ?? activeVoice,
+      slow: slow ?? slowSpeed,
+    );
+  }
+
+  /// Plays a sequence of phonetic parts followed by the full blended word.
+  Future<void> speakWordBlendingSequence({
+    required List<String> partSounds,
+    required String fullWord,
+    required bool british,
+    bool isOnline = true,
+  }) async {
+    for (final sound in partSounds) {
+      if (sound.trim().isEmpty) continue;
+      await speakEnglish(
+        sound,
+        british: british,
+        isOnline: isOnline,
+        slow: true,
+      );
+      await Future<void>.delayed(const Duration(milliseconds: 550));
+    }
+    await Future<void>.delayed(const Duration(milliseconds: 250));
+    await speakEnglish(
+      fullWord,
+      british: british,
+      isOnline: isOnline,
     );
   }
 
@@ -362,6 +392,7 @@ class HiveAudioService {
       remoteUrl: remoteUrl,
       isOnline: isOnline,
       voice: voice ?? activeVoice,
+      slow: false,
     );
   }
 
@@ -373,6 +404,7 @@ class HiveAudioService {
     String? remoteUrl,
     required bool isOnline,
     required SpeakerVoice voice,
+    required bool slow,
   }) async {
     final key = buildKey(lang: lang, accent: accent, text: text);
     final existingBytes = _audioFilesBox.get(key);
@@ -393,13 +425,17 @@ class HiveAudioService {
       }
     }
 
-    // 2. Check TTS availability (per PDF p.13 recommendation) and speak immediately with selected voice.
+    // 2. Check TTS availability (per PDF p.13 recommendation) and speak immediately with selected voice & speed.
     var ttsPlayed = false;
     try {
       final available = await _tts.isLanguageAvailable(ttsLocale);
       if (available) {
         await _tts.setLanguage(ttsLocale);
-        await _tts.configureVoice(locale: ttsLocale, voice: voice);
+        await _tts.configureVoice(
+          locale: ttsLocale,
+          voice: voice,
+          slow: slow,
+        );
         await _tts.speak(text);
         ttsPlayed = true;
       }

@@ -241,6 +241,146 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get phonicsHubTitle => 'Phonics & Reading Path';
+
+  @override
+  String get phonicsHubSubtitle =>
+      '10 progressive levels from A-Z to full sentence reading';
+
+  @override
+  String get catPhonicsSystem => 'Phonics & Reading';
+
+  @override
+  String get phonicsLevelsCount => '10 levels';
+
+  @override
+  String levelLabel(int num) {
+    return 'Level $num';
+  }
+
+  @override
+  String get levelLockedMsg =>
+      'Complete the previous level to unlock this level';
+
+  @override
+  String get completeLevelBtn => 'Complete Level';
+
+  @override
+  String get levelCompletedBadge => 'Completed';
+
+  @override
+  String get slowAudioLabel => 'Slow Speed (Beginners)';
+
+  @override
+  String get normalAudioLabel => 'Normal Speed';
+
+  @override
+  String get repeatListenBtn => 'Repeat';
+
+  @override
+  String get letterNameLabel => 'Letter Name';
+
+  @override
+  String get letterSoundLabel => 'Letter Sound';
+
+  @override
+  String get howToPronounceLabel => 'How to pronounce';
+
+  @override
+  String get arabicApproxLabel => 'Arabic approximation';
+
+  @override
+  String get exampleWordLabel => 'Example word';
+
+  @override
+  String get vowelsLessonTitle => 'Vowels (A · E · I · O · U)';
+
+  @override
+  String get shortVowelLabel => 'Short Vowel';
+
+  @override
+  String get longVowelLabel => 'Long Vowel';
+
+  @override
+  String get consonantsLessonTitle => 'Consonants & Sounds';
+
+  @override
+  String get blendingTitle => 'Phonics Blending Board';
+
+  @override
+  String get blendingSubtitle =>
+      'Tap a consonant and a vowel to hear the blended syllable';
+
+  @override
+  String get consonantColorLabel => 'Consonant';
+
+  @override
+  String get vowelColorLabel => 'Vowel';
+
+  @override
+  String get blendingNote =>
+      'Note: This board plays the real English phoneme blend. Some syllables (like BA or FE) are sound patterns used inside words rather than standalone words.';
+
+  @override
+  String get wordsWithPatternLabel => 'Words using this pattern';
+
+  @override
+  String get wordBuildingTitle => 'Word Building';
+
+  @override
+  String get wordBuildingSubtitle =>
+      'Blend individual letter sounds into complete words';
+
+  @override
+  String get playStepByStepBtn => 'Blend Step by Step';
+
+  @override
+  String get buildYourWordLabel => 'Tap letters in order to build the word:';
+
+  @override
+  String get resetWordBtn => 'Reset';
+
+  @override
+  String get wordReadingTitle => 'Word Reading Practice';
+
+  @override
+  String get sentenceReadingTitle => 'Sentence Reading Practice';
+
+  @override
+  String get phonicsQuizTitle => 'Phonics Interactive Exercises';
+
+  @override
+  String get typeWhatYouHearHint => 'Type the word you heard...';
+
+  @override
+  String get checkAnswerBtn => 'Check Answer';
+
+  @override
+  String get fillMissingLetterPrompt => 'Choose the missing letter:';
+
+  @override
+  String get matchPicturePrompt => 'Choose the word matching the picture:';
+
+  @override
+  String get listenChooseLetterPrompt =>
+      'Listen to the sound and choose the letter:';
+
+  @override
+  String get chooseSoundForLetterPrompt => 'Choose the sound of letter:';
+
+  @override
+  String get assembleSyllablePrompt => 'Build the syllable you hear:';
+
+  @override
+  String get distinguishSoundsPrompt => 'Listen and choose the matching word:';
+
+  @override
+  String get syncPhonicsContentBtn => 'Update Phonics Content';
+
+  @override
+  String get phonicsContentUpdated => 'Phonics content synced to Hive';
+
+  @override
   String get speakStudioTitle => 'Pronunciation Studio';
 
   @override

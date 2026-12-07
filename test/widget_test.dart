@@ -18,13 +18,22 @@ import 'package:my_app/data/models/speaker_voice.dart';
 import 'package:my_app/data/models/vocab_model.dart';
 import 'package:my_app/data/repositories/dictionary_repository.dart';
 import 'package:my_app/data/repositories/lesson_repository.dart';
+import 'package:my_app/data/repositories/phonics_repository.dart';
+import 'package:my_app/data/repositories/profile_repository.dart';
 import 'package:my_app/data/services/notification_service.dart';
 import 'package:my_app/data/services/update_service.dart';
 import 'package:my_app/l10n/app_localizations.dart';
 import 'package:my_app/presentation/providers/app_providers.dart';
+import 'package:my_app/presentation/screens/lesson_alphabet_screen.dart';
 import 'package:my_app/presentation/screens/notifications_screen.dart';
+import 'package:my_app/presentation/screens/phonics_blending_screen.dart';
+import 'package:my_app/presentation/screens/phonics_consonants_screen.dart';
+import 'package:my_app/presentation/screens/phonics_levels_screen.dart';
+import 'package:my_app/presentation/screens/phonics_quiz_screen.dart';
+import 'package:my_app/presentation/screens/phonics_vowels_screen.dart';
 import 'package:my_app/presentation/screens/pronunciation_studio_screen.dart';
 import 'package:my_app/presentation/screens/video_lessons_screen.dart';
+import 'package:my_app/presentation/screens/word_building_screen.dart';
 import 'package:my_app/presentation/widgets/in_app_youtube_player.dart';
 import 'package:my_app/presentation/widgets/silent_word.dart';
 import 'package:my_app/presentation/widgets/update_dialog.dart';
@@ -34,6 +43,8 @@ class _FakeTtsEngine implements TtsEngine {
   final List<String> spoken = [];
   String? lastLocale;
   SpeakerVoice? lastVoice;
+  bool lastSlow = false;
+  final List<bool> slowFlags = [];
   bool available = true;
 
   @override
@@ -48,8 +59,11 @@ class _FakeTtsEngine implements TtsEngine {
   Future<void> configureVoice({
     required String locale,
     required SpeakerVoice voice,
+    bool slow = false,
   }) async {
     lastVoice = voice;
+    lastSlow = slow;
+    slowFlags.add(slow);
   }
 
   @override
@@ -608,6 +622,218 @@ void main() {
       Directionality.of(tester.element(find.text('Settings').first)),
       TextDirection.ltr,
     );
+    await tester.pumpWidget(const SizedBox.shrink());
+    await tester.pump();
+  });
+
+  test('Stage 1 Phonics models, repository, slow audio, and 10-level progress',
+      () async {
+    final lessonRepo = LessonRepository(
+      lessonsBox: HiveBoxes.lessons,
+      vocabularyBox: HiveBoxes.vocabulary,
+      alphabetBox: HiveBoxes.alphabet,
+      silentRulesBox: HiveBoxes.silentRules,
+      questionsBox: HiveBoxes.questions,
+      videosBox: HiveBoxes.videos,
+    );
+    final letters = lessonRepo.getAlphabetLetters();
+    expect(letters.length, 26);
+    expect(letters.first.upper, 'A');
+    expect(letters.first.exampleWord, 'Apple');
+    expect(letters.first.letterSound, isNotEmpty);
+    expect(letters.first.soundApproxAr, isNotEmpty);
+
+    final phonicsRepo = PhonicsRepository(phonicsBox: HiveBoxes.phonics);
+    expect(phonicsRepo.getLevels().length, 10);
+    expect(phonicsRepo.getVowels().length, 5);
+    expect(phonicsRepo.getConsonants().length, 21);
+    expect(phonicsRepo.getSyllables().length, 60);
+    expect(phonicsRepo.findSyllable('B', 'A')?.syllable, 'BA');
+    expect(phonicsRepo.getWordBuildingItems().length, 14);
+    expect(phonicsRepo.getSentences().length, 4);
+
+    final fakeTts = _FakeTtsEngine();
+    final audioSvc = HiveAudioService(
+      audioFilesBox: HiveBoxes.audioFiles,
+      audioMetaBox: HiveBoxes.audioMeta,
+      ttsEngine: fakeTts,
+      binaryPlayer: _FakeBinaryPlayer(),
+    );
+    final profileRepo = ProfileRepository(
+      settingsBox: HiveBoxes.settings,
+      accountsBox: HiveBoxes.accounts,
+      syncQueueBox: HiveBoxes.syncQueue,
+    );
+    final settingsCtrl = LearningSettingsController(
+      HiveBoxes.settings,
+      profileRepo,
+      () => false,
+      (v) => audioSvc.activeVoice = v,
+      (slow) => audioSvc.slowSpeed = slow,
+    );
+    await settingsCtrl.setSlowAudioMode(true);
+    expect(audioSvc.slowSpeed, isTrue);
+
+    await audioSvc.speakWordBlendingSequence(
+      partSounds: ['kuh', 'a', 'tuh'],
+      fullWord: 'cat',
+      british: false,
+      isOnline: false,
+    );
+    expect(fakeTts.slowFlags, [true, true, true, true]);
+    expect(fakeTts.spoken, containsAllInOrder(['kuh', 'a', 'tuh', 'cat']));
+
+    final progressCtrl = ProgressController(HiveBoxes.settings);
+    expect(progressCtrl.state.unlockedLevel, 1);
+    await progressCtrl.completePhonicsLevel(1);
+    expect(progressCtrl.state.unlockedLevel, 2);
+    expect(progressCtrl.state.isLevelCompleted(1), isTrue);
+    expect(progressCtrl.state.isLevelUnlocked(2), isTrue);
+    expect(progressCtrl.state.isLevelUnlocked(3), isFalse);
+  });
+
+  testWidgets('Stage 2 Phonics Alphabet, Vowels, Consonants & Blending screens',
+      (tester) async {
+    final fakeTts = _FakeTtsEngine();
+    final audioSvc = HiveAudioService(
+      audioFilesBox: HiveBoxes.audioFiles,
+      audioMetaBox: HiveBoxes.audioMeta,
+      ttsEngine: fakeTts,
+      binaryPlayer: _FakeBinaryPlayer(),
+    );
+
+    Widget wrapWithApp(Widget screen) {
+      return ProviderScope(
+        overrides: [
+          isOnlineProvider.overrideWith(
+            (ref) => ConnectivityController(
+              ref.read(settingsBoxProvider),
+              listenPlatform: false,
+            ),
+          ),
+          hiveAudioServiceProvider.overrideWithValue(audioSvc),
+        ],
+        child: MaterialApp(
+          locale: const Locale('ar'),
+          supportedLocales: AppLocalizations.supportedLocales,
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          home: screen,
+        ),
+      );
+    }
+
+    // 1. Alphabet Phonics spotlight & B letter selection
+    await tester.pumpWidget(
+      wrapWithApp(
+        const LessonAlphabetScreen(phonicsLevelNumber: 1, initialTab: 1),
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(find.textContaining('Apple'), findsWidgets);
+    await tester.tap(find.text('Bb').first);
+    await tester.pumpAndSettle();
+    expect(find.textContaining('Ball'), findsWidgets);
+    expect(fakeTts.spoken, isNotEmpty);
+
+    // 2. Vowels screen & Short/Long toggle
+    await tester.pumpWidget(wrapWithApp(const PhonicsVowelsScreen()));
+    await tester.pumpAndSettle();
+    expect(find.textContaining('/æ/'), findsOneWidget);
+    await tester.tap(find.text('E').first);
+    await tester.pumpAndSettle();
+    expect(find.textContaining('/e/'), findsOneWidget);
+
+    // 3. Consonants screen & vowel linking
+    await tester.pumpWidget(wrapWithApp(const PhonicsConsonantsScreen()));
+    await tester.pumpAndSettle();
+    expect(find.textContaining('/b/'), findsWidgets);
+    await tester.tap(find.text('BO').first);
+    await tester.pumpAndSettle();
+    expect(find.text('B + O = BO'), findsOneWidget);
+
+    // 4. Phonics Blending matrix (BA default + MU tap)
+    await tester.pumpWidget(wrapWithApp(const PhonicsBlendingScreen()));
+    await tester.pumpAndSettle();
+    expect(find.byType(RichText), findsWidgets);
+    await tester.drag(find.byType(ListView), const Offset(0, -350));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('MU', findRichText: true).first);
+    await tester.pumpAndSettle();
+    await tester.drag(find.byType(ListView), const Offset(0, 350));
+    await tester.pumpAndSettle();
+    expect(find.textContaining('mud'), findsOneWidget);
+
+    await tester.pumpWidget(const SizedBox.shrink());
+    await tester.pump();
+  });
+
+  testWidgets(
+      'Stage 3 WordBuilding, PhonicsLevels gating & 8-type PhonicsQuiz',
+      (tester) async {
+    final fakeTts = _FakeTtsEngine();
+    final audioSvc = HiveAudioService(
+      audioFilesBox: HiveBoxes.audioFiles,
+      audioMetaBox: HiveBoxes.audioMeta,
+      ttsEngine: fakeTts,
+      binaryPlayer: _FakeBinaryPlayer(),
+    );
+
+    Widget wrapWithApp(Widget screen) {
+      return ProviderScope(
+        overrides: [
+          isOnlineProvider.overrideWith(
+            (ref) => ConnectivityController(
+              ref.read(settingsBoxProvider),
+              listenPlatform: false,
+            ),
+          ),
+          hiveAudioServiceProvider.overrideWithValue(audioSvc),
+        ],
+        child: MaterialApp(
+          locale: const Locale('ar'),
+          supportedLocales: AppLocalizations.supportedLocales,
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          home: screen,
+        ),
+      );
+    }
+
+    // 1. Word Building screen: build C-A-T interactively
+    await tester.pumpWidget(wrapWithApp(const WordBuildingScreen()));
+    await tester.pumpAndSettle();
+    expect(find.textContaining('قطة'), findsWidgets);
+    await tester.drag(find.byType(ListView), const Offset(0, -320));
+    await tester.pumpAndSettle();
+    await tester.tap(find.widgetWithText(ActionChip, 'C'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.widgetWithText(ActionChip, 'A'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.widgetWithText(ActionChip, 'T'));
+    await tester.pumpAndSettle();
+    expect(find.textContaining('إجابة صحيحة'), findsOneWidget);
+
+    // 2. Phonics Levels Screen: 10 levels rendered & Level 2 gated behind Level 1
+    await tester.pumpWidget(wrapWithApp(const PhonicsLevelsScreen()));
+    await tester.pumpAndSettle();
+    expect(find.text('المستوى 1'), findsOneWidget);
+    expect(find.text('المستوى 2'), findsOneWidget);
+    await tester.tap(find.text('المستوى 2'));
+    await tester.pumpAndSettle();
+    expect(find.text('أكمل المستوى السابق لفتح هذا المستوى'), findsOneWidget);
+
+    // 3. Phonics Quiz Screen: answer first question & advance
+    await tester.pumpWidget(wrapWithApp(const PhonicsQuizScreen()));
+    await tester.pumpAndSettle();
+    await tester.tap(find.textContaining('/æ/').first);
+    await tester.pumpAndSettle();
+    expect(find.text('إجابة صحيحة!'), findsOneWidget);
+    await tester.drag(find.byType(ListView), const Offset(0, -160));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('السؤال التالي'));
+    await tester.pumpAndSettle();
+    expect(find.text('🔊'), findsOneWidget);
+    expect(find.textContaining('M'), findsWidgets);
+
     await tester.pumpWidget(const SizedBox.shrink());
     await tester.pump();
   });

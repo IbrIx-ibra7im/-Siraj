@@ -518,6 +518,270 @@ abstract class AppLocalizations {
   /// **'{count} saved words'**
   String savedWordsCountLabel(String count);
 
+  /// No description provided for @phonicsHubTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Phonics & Reading Path'**
+  String get phonicsHubTitle;
+
+  /// No description provided for @phonicsHubSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'10 progressive levels from A-Z to full sentence reading'**
+  String get phonicsHubSubtitle;
+
+  /// No description provided for @catPhonicsSystem.
+  ///
+  /// In en, this message translates to:
+  /// **'Phonics & Reading'**
+  String get catPhonicsSystem;
+
+  /// No description provided for @phonicsLevelsCount.
+  ///
+  /// In en, this message translates to:
+  /// **'10 levels'**
+  String get phonicsLevelsCount;
+
+  /// No description provided for @levelLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Level {num}'**
+  String levelLabel(int num);
+
+  /// No description provided for @levelLockedMsg.
+  ///
+  /// In en, this message translates to:
+  /// **'Complete the previous level to unlock this level'**
+  String get levelLockedMsg;
+
+  /// No description provided for @completeLevelBtn.
+  ///
+  /// In en, this message translates to:
+  /// **'Complete Level'**
+  String get completeLevelBtn;
+
+  /// No description provided for @levelCompletedBadge.
+  ///
+  /// In en, this message translates to:
+  /// **'Completed'**
+  String get levelCompletedBadge;
+
+  /// No description provided for @slowAudioLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Slow Speed (Beginners)'**
+  String get slowAudioLabel;
+
+  /// No description provided for @normalAudioLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Normal Speed'**
+  String get normalAudioLabel;
+
+  /// No description provided for @repeatListenBtn.
+  ///
+  /// In en, this message translates to:
+  /// **'Repeat'**
+  String get repeatListenBtn;
+
+  /// No description provided for @letterNameLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Letter Name'**
+  String get letterNameLabel;
+
+  /// No description provided for @letterSoundLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Letter Sound'**
+  String get letterSoundLabel;
+
+  /// No description provided for @howToPronounceLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'How to pronounce'**
+  String get howToPronounceLabel;
+
+  /// No description provided for @arabicApproxLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Arabic approximation'**
+  String get arabicApproxLabel;
+
+  /// No description provided for @exampleWordLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Example word'**
+  String get exampleWordLabel;
+
+  /// No description provided for @vowelsLessonTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Vowels (A · E · I · O · U)'**
+  String get vowelsLessonTitle;
+
+  /// No description provided for @shortVowelLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Short Vowel'**
+  String get shortVowelLabel;
+
+  /// No description provided for @longVowelLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Long Vowel'**
+  String get longVowelLabel;
+
+  /// No description provided for @consonantsLessonTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Consonants & Sounds'**
+  String get consonantsLessonTitle;
+
+  /// No description provided for @blendingTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Phonics Blending Board'**
+  String get blendingTitle;
+
+  /// No description provided for @blendingSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap a consonant and a vowel to hear the blended syllable'**
+  String get blendingSubtitle;
+
+  /// No description provided for @consonantColorLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Consonant'**
+  String get consonantColorLabel;
+
+  /// No description provided for @vowelColorLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Vowel'**
+  String get vowelColorLabel;
+
+  /// No description provided for @blendingNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Note: This board plays the real English phoneme blend. Some syllables (like BA or FE) are sound patterns used inside words rather than standalone words.'**
+  String get blendingNote;
+
+  /// No description provided for @wordsWithPatternLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Words using this pattern'**
+  String get wordsWithPatternLabel;
+
+  /// No description provided for @wordBuildingTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Word Building'**
+  String get wordBuildingTitle;
+
+  /// No description provided for @wordBuildingSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Blend individual letter sounds into complete words'**
+  String get wordBuildingSubtitle;
+
+  /// No description provided for @playStepByStepBtn.
+  ///
+  /// In en, this message translates to:
+  /// **'Blend Step by Step'**
+  String get playStepByStepBtn;
+
+  /// No description provided for @buildYourWordLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap letters in order to build the word:'**
+  String get buildYourWordLabel;
+
+  /// No description provided for @resetWordBtn.
+  ///
+  /// In en, this message translates to:
+  /// **'Reset'**
+  String get resetWordBtn;
+
+  /// No description provided for @wordReadingTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Word Reading Practice'**
+  String get wordReadingTitle;
+
+  /// No description provided for @sentenceReadingTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Sentence Reading Practice'**
+  String get sentenceReadingTitle;
+
+  /// No description provided for @phonicsQuizTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Phonics Interactive Exercises'**
+  String get phonicsQuizTitle;
+
+  /// No description provided for @typeWhatYouHearHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Type the word you heard...'**
+  String get typeWhatYouHearHint;
+
+  /// No description provided for @checkAnswerBtn.
+  ///
+  /// In en, this message translates to:
+  /// **'Check Answer'**
+  String get checkAnswerBtn;
+
+  /// No description provided for @fillMissingLetterPrompt.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose the missing letter:'**
+  String get fillMissingLetterPrompt;
+
+  /// No description provided for @matchPicturePrompt.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose the word matching the picture:'**
+  String get matchPicturePrompt;
+
+  /// No description provided for @listenChooseLetterPrompt.
+  ///
+  /// In en, this message translates to:
+  /// **'Listen to the sound and choose the letter:'**
+  String get listenChooseLetterPrompt;
+
+  /// No description provided for @chooseSoundForLetterPrompt.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose the sound of letter:'**
+  String get chooseSoundForLetterPrompt;
+
+  /// No description provided for @assembleSyllablePrompt.
+  ///
+  /// In en, this message translates to:
+  /// **'Build the syllable you hear:'**
+  String get assembleSyllablePrompt;
+
+  /// No description provided for @distinguishSoundsPrompt.
+  ///
+  /// In en, this message translates to:
+  /// **'Listen and choose the matching word:'**
+  String get distinguishSoundsPrompt;
+
+  /// No description provided for @syncPhonicsContentBtn.
+  ///
+  /// In en, this message translates to:
+  /// **'Update Phonics Content'**
+  String get syncPhonicsContentBtn;
+
+  /// No description provided for @phonicsContentUpdated.
+  ///
+  /// In en, this message translates to:
+  /// **'Phonics content synced to Hive'**
+  String get phonicsContentUpdated;
+
   /// No description provided for @speakStudioTitle.
   ///
   /// In en, this message translates to:

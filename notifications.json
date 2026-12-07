@@ -1,5 +1,15 @@
 [
   {
+    "id": "notif-release-v130",
+    "type": "update",
+    "title_ar": "إصدار سراج v1.3.0 — نظام الصوتيات والقراءة Phonics",
+    "title_en": "Siraj v1.3.0 — Complete Phonics & Reading System",
+    "body_ar": "نظام متكامل من الصفر حتى قراءة الجمل: 10 مستويات متدرجة، لوحة دمج الحروف، تكوين الكلمات، الحروف المتحركة والساكنة، واختبارات بـ 8 أنماط تفاعلية!",
+    "body_en": "Complete 10-level Phonics path: A-Z sounds, Vowels & Consonants, interactive Blending Board, step-by-step Word Building, and 8-type interactive quizzes!",
+    "date": "2026-12-07",
+    "action_url": "https://github.com/IbrIx-ibra7im/-Siraj/releases/latest"
+  },
+  {
     "id": "notif-release-v120",
     "type": "update",
     "title_ar": "تحديث سراج الجديد v1.2.0 متوفر الآن",

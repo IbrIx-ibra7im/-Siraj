@@ -13,6 +13,7 @@ import 'package:my_app/data/models/user_profile_model.dart';
 import 'package:my_app/data/models/video_word_note.dart';
 import 'package:my_app/data/repositories/dictionary_repository.dart';
 import 'package:my_app/data/repositories/lesson_repository.dart';
+import 'package:my_app/data/repositories/phonics_repository.dart';
 import 'package:my_app/data/repositories/profile_repository.dart';
 import 'package:my_app/data/services/notification_service.dart';
 import 'package:my_app/data/services/update_service.dart';
@@ -53,6 +54,13 @@ final lessonRepositoryProvider = Provider<LessonRepository>((ref) {
 final dictionaryRepositoryProvider = Provider<DictionaryRepository>((ref) {
   return DictionaryRepository(
     vocabularyBox: HiveBoxes.vocabulary,
+    supabaseClient: ref.read(supabaseClientProvider),
+  );
+});
+
+final phonicsRepositoryProvider = Provider<PhonicsRepository>((ref) {
+  return PhonicsRepository(
+    phonicsBox: HiveBoxes.phonics,
     supabaseClient: ref.read(supabaseClientProvider),
   );
 });
@@ -171,6 +179,7 @@ class AudioAndLearningSettings {
     required this.readArabicAloud,
     required this.showPronunciation,
     required this.showTranslation,
+    this.slowAudioMode = false,
   });
 
   final String explanationLang; // 'ar' | 'en'
@@ -180,6 +189,7 @@ class AudioAndLearningSettings {
   final bool readArabicAloud;
   final bool showPronunciation;
   final bool showTranslation;
+  final bool slowAudioMode;
 
   bool get isBritish => accent == 'uk';
   SpeakerVoice get speakerVoice => SpeakerVoice.byId(speakerVoiceId);
@@ -192,6 +202,7 @@ class AudioAndLearningSettings {
     bool? readArabicAloud,
     bool? showPronunciation,
     bool? showTranslation,
+    bool? slowAudioMode,
   }) {
     return AudioAndLearningSettings(
       explanationLang: explanationLang ?? this.explanationLang,
@@ -201,6 +212,7 @@ class AudioAndLearningSettings {
       readArabicAloud: readArabicAloud ?? this.readArabicAloud,
       showPronunciation: showPronunciation ?? this.showPronunciation,
       showTranslation: showTranslation ?? this.showTranslation,
+      slowAudioMode: slowAudioMode ?? this.slowAudioMode,
     );
   }
 }
@@ -212,12 +224,17 @@ class LearningSettingsController
     this._repo,
     this._isOnline,
     this._onVoiceChanged,
-  ) : super(_load(_box));
+    this._onSlowChanged,
+  ) : super(_load(_box)) {
+    _onVoiceChanged(state.speakerVoice);
+    _onSlowChanged(state.slowAudioMode);
+  }
 
   final Box<dynamic> _box;
   final ProfileRepository _repo;
   final bool Function() _isOnline;
   final void Function(SpeakerVoice) _onVoiceChanged;
+  final void Function(bool) _onSlowChanged;
 
   static AudioAndLearningSettings _load(Box<dynamic> box) {
     final defaultLang = (box.get('locale') as String?) ??
@@ -232,6 +249,7 @@ class LearningSettingsController
       readArabicAloud: (box.get('read_arabic_aloud') as bool?) ?? true,
       showPronunciation: (box.get('show_pronunciation') as bool?) ?? true,
       showTranslation: (box.get('show_translation') as bool?) ?? true,
+      slowAudioMode: (box.get('slow_audio_mode') as bool?) ?? false,
     );
   }
 
@@ -276,6 +294,12 @@ class LearningSettingsController
     await _box.put('show_translation', show);
   }
 
+  Future<void> setSlowAudioMode(bool slow) async {
+    state = state.copyWith(slowAudioMode: slow);
+    _onSlowChanged(slow);
+    await _box.put('slow_audio_mode', slow);
+  }
+
   void applyFromProfile(UserProfile profile) {
     state = state.copyWith(
       explanationLang: profile.explanationLang,
@@ -290,11 +314,13 @@ class LearningSettingsController
 
 final learningSettingsProvider = StateNotifierProvider<
     LearningSettingsController, AudioAndLearningSettings>((ref) {
+  final audio = ref.read(hiveAudioServiceProvider);
   return LearningSettingsController(
     ref.read(settingsBoxProvider),
     ref.read(profileRepositoryProvider),
     () => ref.read(isOnlineProvider),
-    (voice) => ref.read(hiveAudioServiceProvider).activeVoice = voice,
+    (voice) => audio.activeVoice = voice,
+    (slow) => audio.slowSpeed = slow,
   );
 });
 
@@ -372,6 +398,8 @@ class ProgressState {
     required this.wordsPracticed,
     required this.xpTotal,
     required this.watchedVideoIds,
+    this.unlockedLevel = 1,
+    this.completedLevels = const [],
   });
 
   final int dailyProgressPercent;
@@ -380,6 +408,12 @@ class ProgressState {
   final int wordsPracticed;
   final int xpTotal;
   final List<String> watchedVideoIds;
+  final int unlockedLevel;
+  final List<int> completedLevels;
+
+  bool isLevelUnlocked(int levelNumber) => levelNumber <= unlockedLevel;
+  bool isLevelCompleted(int levelNumber) =>
+      completedLevels.contains(levelNumber);
 
   ProgressState copyWith({
     int? dailyProgressPercent,
@@ -388,6 +422,8 @@ class ProgressState {
     int? wordsPracticed,
     int? xpTotal,
     List<String>? watchedVideoIds,
+    int? unlockedLevel,
+    List<int>? completedLevels,
   }) {
     return ProgressState(
       dailyProgressPercent: dailyProgressPercent ?? this.dailyProgressPercent,
@@ -396,6 +432,8 @@ class ProgressState {
       wordsPracticed: wordsPracticed ?? this.wordsPracticed,
       xpTotal: xpTotal ?? this.xpTotal,
       watchedVideoIds: watchedVideoIds ?? this.watchedVideoIds,
+      unlockedLevel: unlockedLevel ?? this.unlockedLevel,
+      completedLevels: completedLevels ?? this.completedLevels,
     );
   }
 }
@@ -415,6 +453,10 @@ class ProgressController extends StateNotifier<ProgressState> {
       xpTotal: (box.get('xp_total') as int?) ?? 90,
       watchedVideoIds: ((box.get('watched_videos') as List?) ?? const [])
           .cast<String>(),
+      unlockedLevel: (box.get('unlocked_level') as int?) ?? 1,
+      completedLevels: ((box.get('completed_levels') as List?) ?? const [])
+          .map((e) => (e as num).toInt())
+          .toList(),
     );
   }
 
@@ -476,6 +518,37 @@ class ProgressController extends StateNotifier<ProgressState> {
     await _box.put('completed_lessons', completed);
     await _box.put('quizzes_passed', nextQuizzes);
     await _box.put('xp_total', nextXp);
+  }
+
+  Future<void> completePhonicsLevel(
+    int levelNumber, {
+    int xpReward = 30,
+  }) async {
+    final completed = List<int>.from(state.completedLevels);
+    final newlyCompleted = !completed.contains(levelNumber);
+    if (newlyCompleted) {
+      completed.add(levelNumber);
+      completed.sort();
+    }
+    final nextUnlocked = (levelNumber + 1) > state.unlockedLevel
+        ? (levelNumber + 1).clamp(1, 10)
+        : state.unlockedLevel;
+    final nextXp = newlyCompleted ? state.xpTotal + xpReward : state.xpTotal;
+    final nextPct = newlyCompleted
+        ? (state.dailyProgressPercent + 15).clamp(0, 100)
+        : state.dailyProgressPercent;
+
+    state = state.copyWith(
+      completedLevels: completed,
+      unlockedLevel: nextUnlocked,
+      xpTotal: nextXp,
+      dailyProgressPercent: nextPct,
+    );
+
+    await _box.put('completed_levels', completed);
+    await _box.put('unlocked_level', nextUnlocked);
+    await _box.put('xp_total', nextXp);
+    await _box.put('daily_progress', nextPct);
   }
 }
 

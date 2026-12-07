@@ -1,0 +1,1391 @@
+{
+  "version": "1.3.0",
+  "levels": [
+    {
+      "level_number": 1,
+      "title_ar": "المستوى ١: الحروف الأبجدية",
+      "title_en": "Level 1: Alphabet",
+      "subtitle_ar": "تعلم شكل واسم الحروف الـ ٢٦ مع أمثلة وصور",
+      "subtitle_en": "Learn all 26 uppercase & lowercase letters with examples",
+      "xp_reward": 30,
+      "kind": "alphabet"
+    },
+    {
+      "level_number": 2,
+      "title_ar": "المستوى ٢: أصوات الحروف",
+      "title_en": "Level 2: Letter Sounds",
+      "subtitle_ar": "التمييز بين اسم الحرف وصوته الحقيقي داخل الكلمة",
+      "subtitle_en": "Distinguish letter names from real phonics letter sounds",
+      "xp_reward": 35,
+      "kind": "sounds"
+    },
+    {
+      "level_number": 3,
+      "title_ar": "المستوى ٣: الحروف المتحركة",
+      "title_en": "Level 3: Vowels",
+      "subtitle_ar": "أصوات A, E, I, O, U القصيرة والطويلة مع التدريب",
+      "subtitle_en": "Short and long sounds for A, E, I, O, U",
+      "xp_reward": 40,
+      "kind": "vowels"
+    },
+    {
+      "level_number": 4,
+      "title_ar": "المستوى ٤: الحروف الساكنة",
+      "title_en": "Level 4: Consonants",
+      "subtitle_ar": "أصوات الحروف الساكنة وربطها بالحروف المتحركة",
+      "subtitle_en": "Consonant sounds and linking them with vowels",
+      "xp_reward": 40,
+      "kind": "consonants"
+    },
+    {
+      "level_number": 5,
+      "title_ar": "المستوى ٥: دمج الحروف",
+      "title_en": "Level 5: Phonics Blending",
+      "subtitle_ar": "لوحة دمج الحروف الساكنة مع المتحركة (BA, BE, BI...)",
+      "subtitle_en": "Interactive consonant + vowel syllable blending board",
+      "xp_reward": 50,
+      "kind": "blending"
+    },
+    {
+      "level_number": 6,
+      "title_ar": "المستوى ٦: الكلمات القصيرة",
+      "title_en": "Level 6: Short Words",
+      "subtitle_ar": "تكوين كلمات حقيقية مثل CAT, BAT, PEN, SIT, DOG, SUN",
+      "subtitle_en": "Build CVC words like CAT, BAT, PEN, SIT, DOG, SUN",
+      "xp_reward": 50,
+      "kind": "short_words"
+    },
+    {
+      "level_number": 7,
+      "title_ar": "المستوى ٧: الحروف المتحركة الطويلة",
+      "title_en": "Level 7: Long Vowels",
+      "subtitle_ar": "أنماط المد الطويل مثل CAKE, BIKE, HOME, CUBE, TREE",
+      "subtitle_en": "Long vowel patterns like CAKE, BIKE, HOME, CUBE, TREE",
+      "xp_reward": 55,
+      "kind": "long_vowels"
+    },
+    {
+      "level_number": 8,
+      "title_ar": "المستوى ٨: الحروف المركبة والصامتة",
+      "title_en": "Level 8: Digraphs & Silent Letters",
+      "subtitle_ar": "أصوات SH, CH, TH, PH والحروف التي لا تُنطق (know, write)",
+      "subtitle_en": "Digraphs and silent letters (know, write, lamb, night)",
+      "xp_reward": 60,
+      "kind": "digraphs_silent"
+    },
+    {
+      "level_number": 9,
+      "title_ar": "المستوى ٩: قراءة الكلمات",
+      "title_en": "Level 9: Word Reading",
+      "subtitle_ar": "قراءة كلمات متعددة المقاطع والتمييز الصوتي والكتابي",
+      "subtitle_en": "Read complete words with audio feedback and quizzes",
+      "xp_reward": 60,
+      "kind": "word_reading"
+    },
+    {
+      "level_number": 10,
+      "title_ar": "المستوى ١٠: قراءة الجمل",
+      "title_en": "Level 10: Sentence Reading",
+      "subtitle_ar": "قراءة جمل كاملة بالفهم والنطق الصحيح والضغط على الكلمات",
+      "subtitle_en": "Read full sentences with pronunciation and Arabic meaning",
+      "xp_reward": 80,
+      "kind": "sentence_reading"
+    }
+  ],
+  "vowels": [
+    {
+      "letter": "A",
+      "short_sound": "/æ/",
+      "short_speak_text": "ah",
+      "short_approx_ar": "أَ (فتحة خفيفة ممدودة قليلاً)",
+      "short_examples": [
+        "cat",
+        "bat",
+        "apple",
+        "hat"
+      ],
+      "long_sound": "/eɪ/",
+      "long_speak_text": "ay",
+      "long_approx_ar": "آي / إي (مثل اسم الحرف A)",
+      "long_examples": [
+        "cake",
+        "make",
+        "rain",
+        "name"
+      ]
+    },
+    {
+      "letter": "E",
+      "short_sound": "/e/",
+      "short_speak_text": "eh",
+      "short_approx_ar": "إِ / إَه (كسرة خفيفة)",
+      "short_examples": [
+        "pen",
+        "bed",
+        "egg",
+        "ten"
+      ],
+      "long_sound": "/iː/",
+      "long_speak_text": "ee",
+      "long_approx_ar": "إي (مد طويل)",
+      "long_examples": [
+        "tree",
+        "see",
+        "knee",
+        "he"
+      ]
+    },
+    {
+      "letter": "I",
+      "short_sound": "/ɪ/",
+      "short_speak_text": "ih",
+      "short_approx_ar": "إِ (كسرة سريعة قصيرة)",
+      "short_examples": [
+        "sit",
+        "fish",
+        "ship",
+        "milk"
+      ],
+      "long_sound": "/aɪ/",
+      "long_speak_text": "eye",
+      "long_approx_ar": "آي (مثل اسم الحرف I)",
+      "long_examples": [
+        "bike",
+        "like",
+        "night",
+        "kite"
+      ]
+    },
+    {
+      "letter": "O",
+      "short_sound": "/ɒ/",
+      "short_speak_text": "aw",
+      "short_approx_ar": "أو (ضمة مفتوحة قصيرة)",
+      "short_examples": [
+        "dog",
+        "box",
+        "clock",
+        "hot"
+      ],
+      "long_sound": "/oʊ/",
+      "long_speak_text": "oh",
+      "long_approx_ar": "أو (مد طويل مثل اسم الحرف O)",
+      "long_examples": [
+        "home",
+        "go",
+        "know",
+        "boat"
+      ]
+    },
+    {
+      "letter": "U",
+      "short_sound": "/ʌ/",
+      "short_speak_text": "uh",
+      "short_approx_ar": "أَ / أُه (صوت خفيف من الحلق)",
+      "short_examples": [
+        "sun",
+        "cup",
+        "bus",
+        "run"
+      ],
+      "long_sound": "/juː/",
+      "long_speak_text": "you",
+      "long_approx_ar": "يو (مد طويل)",
+      "long_examples": [
+        "cube",
+        "use",
+        "tube",
+        "music"
+      ]
+    }
+  ],
+  "consonants": [
+    {
+      "letter": "B",
+      "sound_symbol": "/b/",
+      "speak_text": "buh",
+      "approx_ar": "بْ",
+      "guide_ar": "أطبق الشفتين برفق مع اهتزاز خفيف.",
+      "sample_word": "bat",
+      "sample_meaning_ar": "مضرب / خفاش"
+    },
+    {
+      "letter": "C",
+      "sound_symbol": "/k/",
+      "speak_text": "kuh",
+      "approx_ar": "كْ (أو سْ قبل e, i, y)",
+      "guide_ar": "غالباً يُنطق كافاً مثل cat.",
+      "sample_word": "cat",
+      "sample_meaning_ar": "قطة"
+    },
+    {
+      "letter": "D",
+      "sound_symbol": "/d/",
+      "speak_text": "duh",
+      "approx_ar": "دْ",
+      "guide_ar": "طرف اللسان خلف الأسنان العليا.",
+      "sample_word": "dog",
+      "sample_meaning_ar": "كلب"
+    },
+    {
+      "letter": "F",
+      "sound_symbol": "/f/",
+      "speak_text": "fff",
+      "approx_ar": "فْ",
+      "guide_ar": "الأسنان العليا على الشفة السفلى مع هواء.",
+      "sample_word": "fish",
+      "sample_meaning_ar": "سمكة"
+    },
+    {
+      "letter": "G",
+      "sound_symbol": "/ɡ/",
+      "speak_text": "guh",
+      "approx_ar": "غْ / جْ مصرية",
+      "guide_ar": "صوت قاسٍ من مؤخرة اللسان.",
+      "sample_word": "go",
+      "sample_meaning_ar": "يذهب"
+    },
+    {
+      "letter": "H",
+      "sound_symbol": "/h/",
+      "speak_text": "huh",
+      "approx_ar": "هـْ",
+      "guide_ar": "زفير هواء خفيف من الحلق.",
+      "sample_word": "hat",
+      "sample_meaning_ar": "قبعة"
+    },
+    {
+      "letter": "J",
+      "sound_symbol": "/dʒ/",
+      "speak_text": "juh",
+      "approx_ar": "جْ معطشة",
+      "guide_ar": "مثل الجيم المعطشة في العربية.",
+      "sample_word": "jam",
+      "sample_meaning_ar": "مربى"
+    },
+    {
+      "letter": "K",
+      "sound_symbol": "/k/",
+      "speak_text": "kuh",
+      "approx_ar": "كْ",
+      "guide_ar": "نفخة خفيفة من مؤخرة اللسان.",
+      "sample_word": "kite",
+      "sample_meaning_ar": "طائرة ورقية"
+    },
+    {
+      "letter": "L",
+      "sound_symbol": "/l/",
+      "speak_text": "lll",
+      "approx_ar": "لْ",
+      "guide_ar": "طرف اللسان على اللثة العليا.",
+      "sample_word": "lion",
+      "sample_meaning_ar": "أسد"
+    },
+    {
+      "letter": "M",
+      "sound_symbol": "/m/",
+      "speak_text": "mmm",
+      "approx_ar": "مْ",
+      "guide_ar": "أطبق الشفتين مع رنين بالأنف.",
+      "sample_word": "map",
+      "sample_meaning_ar": "خريطة"
+    },
+    {
+      "letter": "N",
+      "sound_symbol": "/n/",
+      "speak_text": "nnn",
+      "approx_ar": "نْ",
+      "guide_ar": "طرف اللسان أعلى الفم مع غنة خفيفة.",
+      "sample_word": "nest",
+      "sample_meaning_ar": "عش"
+    },
+    {
+      "letter": "P",
+      "sound_symbol": "/p/",
+      "speak_text": "puh",
+      "approx_ar": "پْ (باء بدفع هواء)",
+      "guide_ar": "ادفع هواءً قوياً عند فتح الشفتين.",
+      "sample_word": "pen",
+      "sample_meaning_ar": "قلم"
+    },
+    {
+      "letter": "Q",
+      "sound_symbol": "/kw/",
+      "speak_text": "kwuh",
+      "approx_ar": "كْو",
+      "guide_ar": "يتبعه U غالباً ويُنطق كْو.",
+      "sample_word": "queen",
+      "sample_meaning_ar": "ملكة"
+    },
+    {
+      "letter": "R",
+      "sound_symbol": "/r/",
+      "speak_text": "rrr",
+      "approx_ar": "رْ ناعمة",
+      "guide_ar": "ارفع طرف اللسان دون لمس سقف الفم.",
+      "sample_word": "run",
+      "sample_meaning_ar": "يجري"
+    },
+    {
+      "letter": "S",
+      "sound_symbol": "/s/",
+      "speak_text": "sss",
+      "approx_ar": "سْ",
+      "guide_ar": "صفير خفيف بالسين.",
+      "sample_word": "sun",
+      "sample_meaning_ar": "شمس"
+    },
+    {
+      "letter": "T",
+      "sound_symbol": "/t/",
+      "speak_text": "tuh",
+      "approx_ar": "تْ",
+      "guide_ar": "تاء خفيفة مع دفع هواء بسيط.",
+      "sample_word": "ten",
+      "sample_meaning_ar": "عشرة"
+    },
+    {
+      "letter": "V",
+      "sound_symbol": "/v/",
+      "speak_text": "vvv",
+      "approx_ar": "ڤْ (فاء باهتزاز)",
+      "guide_ar": "مثل F مع اهتزاز الأحبال الصوتية.",
+      "sample_word": "van",
+      "sample_meaning_ar": "شاحنة صغيرة"
+    },
+    {
+      "letter": "W",
+      "sound_symbol": "/w/",
+      "speak_text": "wuh",
+      "approx_ar": "وْ",
+      "guide_ar": "ضم الشفتين كالواو ثم افتحهما.",
+      "sample_word": "water",
+      "sample_meaning_ar": "ماء"
+    },
+    {
+      "letter": "X",
+      "sound_symbol": "/ks/",
+      "speak_text": "ks",
+      "approx_ar": "كْس",
+      "guide_ar": "يجمع صوت الكاف والسين.",
+      "sample_word": "box",
+      "sample_meaning_ar": "صندوق"
+    },
+    {
+      "letter": "Y",
+      "sound_symbol": "/j/",
+      "speak_text": "yuh",
+      "approx_ar": "يْ",
+      "guide_ar": "ياء خفيفة في أول الكلمة.",
+      "sample_word": "yellow",
+      "sample_meaning_ar": "أصفر"
+    },
+    {
+      "letter": "Z",
+      "sound_symbol": "/z/",
+      "speak_text": "zzz",
+      "approx_ar": "زْ",
+      "guide_ar": "زاي قوية مع اهتزاز.",
+      "sample_word": "zebra",
+      "sample_meaning_ar": "حمار وحشي"
+    }
+  ],
+  "syllables": [
+    {
+      "consonant": "B",
+      "vowel": "A",
+      "syllable": "BA",
+      "speak_text": "bah",
+      "approx_ar": "با (قصيرة: بَ)",
+      "is_real_word": false,
+      "example_words": [
+        "bat",
+        "bag",
+        "bad"
+      ]
+    },
+    {
+      "consonant": "B",
+      "vowel": "E",
+      "syllable": "BE",
+      "speak_text": "beh",
+      "approx_ar": "بي/بِه (أو كلمة be)",
+      "is_real_word": true,
+      "example_words": [
+        "bed",
+        "bell",
+        "best"
+      ]
+    },
+    {
+      "consonant": "B",
+      "vowel": "I",
+      "syllable": "BI",
+      "speak_text": "bih",
+      "approx_ar": "بِـ",
+      "is_real_word": false,
+      "example_words": [
+        "big",
+        "bin",
+        "bit"
+      ]
+    },
+    {
+      "consonant": "B",
+      "vowel": "O",
+      "syllable": "BO",
+      "speak_text": "baw",
+      "approx_ar": "بو",
+      "is_real_word": false,
+      "example_words": [
+        "box",
+        "boy",
+        "boss"
+      ]
+    },
+    {
+      "consonant": "B",
+      "vowel": "U",
+      "syllable": "BU",
+      "speak_text": "buh",
+      "approx_ar": "بَـ (مضمومة خفيفة)",
+      "is_real_word": false,
+      "example_words": [
+        "bus",
+        "bug",
+        "but"
+      ]
+    },
+    {
+      "consonant": "F",
+      "vowel": "A",
+      "syllable": "FA",
+      "speak_text": "fah",
+      "approx_ar": "فا (فَـ)",
+      "is_real_word": false,
+      "example_words": [
+        "fan",
+        "fat",
+        "fast"
+      ]
+    },
+    {
+      "consonant": "F",
+      "vowel": "E",
+      "syllable": "FE",
+      "speak_text": "feh",
+      "approx_ar": "فِه",
+      "is_real_word": false,
+      "example_words": [
+        "fed",
+        "fell",
+        "felt"
+      ]
+    },
+    {
+      "consonant": "F",
+      "vowel": "I",
+      "syllable": "FI",
+      "speak_text": "fih",
+      "approx_ar": "فِـ",
+      "is_real_word": false,
+      "example_words": [
+        "fish",
+        "fit",
+        "fix"
+      ]
+    },
+    {
+      "consonant": "F",
+      "vowel": "O",
+      "syllable": "FO",
+      "speak_text": "faw",
+      "approx_ar": "فو",
+      "is_real_word": false,
+      "example_words": [
+        "fox",
+        "fog",
+        "for"
+      ]
+    },
+    {
+      "consonant": "F",
+      "vowel": "U",
+      "syllable": "FU",
+      "speak_text": "fuh",
+      "approx_ar": "فَـ/فُـ",
+      "is_real_word": false,
+      "example_words": [
+        "fun",
+        "full",
+        "fur"
+      ]
+    },
+    {
+      "consonant": "M",
+      "vowel": "A",
+      "syllable": "MA",
+      "speak_text": "mah",
+      "approx_ar": "ما (مَـ)",
+      "is_real_word": false,
+      "example_words": [
+        "map",
+        "mat",
+        "man"
+      ]
+    },
+    {
+      "consonant": "M",
+      "vowel": "E",
+      "syllable": "ME",
+      "speak_text": "meh",
+      "approx_ar": "مِه (أو كلمة me)",
+      "is_real_word": true,
+      "example_words": [
+        "men",
+        "met",
+        "mess"
+      ]
+    },
+    {
+      "consonant": "M",
+      "vowel": "I",
+      "syllable": "MI",
+      "speak_text": "mih",
+      "approx_ar": "مِـ",
+      "is_real_word": false,
+      "example_words": [
+        "milk",
+        "mix",
+        "miss"
+      ]
+    },
+    {
+      "consonant": "M",
+      "vowel": "O",
+      "syllable": "MO",
+      "speak_text": "maw",
+      "approx_ar": "مو",
+      "is_real_word": false,
+      "example_words": [
+        "mom",
+        "mop",
+        "more"
+      ]
+    },
+    {
+      "consonant": "M",
+      "vowel": "U",
+      "syllable": "MU",
+      "speak_text": "muh",
+      "approx_ar": "مَـ/مُـ",
+      "is_real_word": false,
+      "example_words": [
+        "mud",
+        "mug",
+        "must"
+      ]
+    },
+    {
+      "consonant": "S",
+      "vowel": "A",
+      "syllable": "SA",
+      "speak_text": "sah",
+      "approx_ar": "سا (سَـ)",
+      "is_real_word": false,
+      "example_words": [
+        "sat",
+        "sad",
+        "sand"
+      ]
+    },
+    {
+      "consonant": "S",
+      "vowel": "E",
+      "syllable": "SE",
+      "speak_text": "seh",
+      "approx_ar": "سِه",
+      "is_real_word": false,
+      "example_words": [
+        "set",
+        "sell",
+        "send"
+      ]
+    },
+    {
+      "consonant": "S",
+      "vowel": "I",
+      "syllable": "SI",
+      "speak_text": "sih",
+      "approx_ar": "سِـ",
+      "is_real_word": false,
+      "example_words": [
+        "sit",
+        "six",
+        "sing"
+      ]
+    },
+    {
+      "consonant": "S",
+      "vowel": "O",
+      "syllable": "SO",
+      "speak_text": "saw",
+      "approx_ar": "سو (كلمة so)",
+      "is_real_word": true,
+      "example_words": [
+        "so",
+        "sock",
+        "soft"
+      ]
+    },
+    {
+      "consonant": "S",
+      "vowel": "U",
+      "syllable": "SU",
+      "speak_text": "suh",
+      "approx_ar": "سَـ/سُـ",
+      "is_real_word": false,
+      "example_words": [
+        "sun",
+        "sum",
+        "such"
+      ]
+    },
+    {
+      "consonant": "T",
+      "vowel": "A",
+      "syllable": "TA",
+      "speak_text": "tah",
+      "approx_ar": "تا (تَـ)",
+      "is_real_word": false,
+      "example_words": [
+        "tap",
+        "tan",
+        "tag"
+      ]
+    },
+    {
+      "consonant": "T",
+      "vowel": "E",
+      "syllable": "TE",
+      "speak_text": "teh",
+      "approx_ar": "تِه",
+      "is_real_word": false,
+      "example_words": [
+        "ten",
+        "tell",
+        "test"
+      ]
+    },
+    {
+      "consonant": "T",
+      "vowel": "I",
+      "syllable": "TI",
+      "speak_text": "tih",
+      "approx_ar": "تِـ",
+      "is_real_word": false,
+      "example_words": [
+        "tin",
+        "tip",
+        "till"
+      ]
+    },
+    {
+      "consonant": "T",
+      "vowel": "O",
+      "syllable": "TO",
+      "speak_text": "taw",
+      "approx_ar": "تو (كلمة to)",
+      "is_real_word": true,
+      "example_words": [
+        "top",
+        "toy",
+        "to"
+      ]
+    },
+    {
+      "consonant": "T",
+      "vowel": "U",
+      "syllable": "TU",
+      "speak_text": "tuh",
+      "approx_ar": "تَـ/تُـ",
+      "is_real_word": false,
+      "example_words": [
+        "tub",
+        "tug",
+        "turn"
+      ]
+    },
+    {
+      "consonant": "C",
+      "vowel": "A",
+      "syllable": "CA",
+      "speak_text": "cah",
+      "approx_ar": "كا/أَ",
+      "is_real_word": false,
+      "example_words": [
+        "cat"
+      ]
+    },
+    {
+      "consonant": "C",
+      "vowel": "E",
+      "syllable": "CE",
+      "speak_text": "ceh",
+      "approx_ar": "كِه",
+      "is_real_word": false,
+      "example_words": [
+        "cell"
+      ]
+    },
+    {
+      "consonant": "C",
+      "vowel": "I",
+      "syllable": "CI",
+      "speak_text": "cih",
+      "approx_ar": "كِـ",
+      "is_real_word": false,
+      "example_words": [
+        "city"
+      ]
+    },
+    {
+      "consonant": "C",
+      "vowel": "O",
+      "syllable": "CO",
+      "speak_text": "caw",
+      "approx_ar": "كو",
+      "is_real_word": false,
+      "example_words": [
+        "cow"
+      ]
+    },
+    {
+      "consonant": "C",
+      "vowel": "U",
+      "syllable": "CU",
+      "speak_text": "cuh",
+      "approx_ar": "كُ/أَ",
+      "is_real_word": false,
+      "example_words": [
+        "cup"
+      ]
+    },
+    {
+      "consonant": "D",
+      "vowel": "A",
+      "syllable": "DA",
+      "speak_text": "dah",
+      "approx_ar": "دا/أَ",
+      "is_real_word": false,
+      "example_words": [
+        "dad"
+      ]
+    },
+    {
+      "consonant": "D",
+      "vowel": "E",
+      "syllable": "DE",
+      "speak_text": "deh",
+      "approx_ar": "دِه",
+      "is_real_word": false,
+      "example_words": [
+        "desk"
+      ]
+    },
+    {
+      "consonant": "D",
+      "vowel": "I",
+      "syllable": "DI",
+      "speak_text": "dih",
+      "approx_ar": "دِـ",
+      "is_real_word": false,
+      "example_words": [
+        "dig"
+      ]
+    },
+    {
+      "consonant": "D",
+      "vowel": "O",
+      "syllable": "DO",
+      "speak_text": "daw",
+      "approx_ar": "دو",
+      "is_real_word": false,
+      "example_words": [
+        "dog"
+      ]
+    },
+    {
+      "consonant": "D",
+      "vowel": "U",
+      "syllable": "DU",
+      "speak_text": "duh",
+      "approx_ar": "دُ/أَ",
+      "is_real_word": false,
+      "example_words": [
+        "duck"
+      ]
+    },
+    {
+      "consonant": "H",
+      "vowel": "A",
+      "syllable": "HA",
+      "speak_text": "hah",
+      "approx_ar": "هـا/أَ",
+      "is_real_word": false,
+      "example_words": [
+        "hat"
+      ]
+    },
+    {
+      "consonant": "H",
+      "vowel": "E",
+      "syllable": "HE",
+      "speak_text": "heh",
+      "approx_ar": "هـِه",
+      "is_real_word": false,
+      "example_words": [
+        "hen"
+      ]
+    },
+    {
+      "consonant": "H",
+      "vowel": "I",
+      "syllable": "HI",
+      "speak_text": "hih",
+      "approx_ar": "هـِـ",
+      "is_real_word": false,
+      "example_words": [
+        "hit"
+      ]
+    },
+    {
+      "consonant": "H",
+      "vowel": "O",
+      "syllable": "HO",
+      "speak_text": "haw",
+      "approx_ar": "هـو",
+      "is_real_word": false,
+      "example_words": [
+        "hot"
+      ]
+    },
+    {
+      "consonant": "H",
+      "vowel": "U",
+      "syllable": "HU",
+      "speak_text": "huh",
+      "approx_ar": "هـُ/أَ",
+      "is_real_word": false,
+      "example_words": [
+        "hug"
+      ]
+    },
+    {
+      "consonant": "L",
+      "vowel": "A",
+      "syllable": "LA",
+      "speak_text": "lah",
+      "approx_ar": "لا/أَ",
+      "is_real_word": false,
+      "example_words": [
+        "lamp"
+      ]
+    },
+    {
+      "consonant": "L",
+      "vowel": "E",
+      "syllable": "LE",
+      "speak_text": "leh",
+      "approx_ar": "لِه",
+      "is_real_word": false,
+      "example_words": [
+        "leg"
+      ]
+    },
+    {
+      "consonant": "L",
+      "vowel": "I",
+      "syllable": "LI",
+      "speak_text": "lih",
+      "approx_ar": "لِـ",
+      "is_real_word": false,
+      "example_words": [
+        "lip"
+      ]
+    },
+    {
+      "consonant": "L",
+      "vowel": "O",
+      "syllable": "LO",
+      "speak_text": "law",
+      "approx_ar": "لو",
+      "is_real_word": false,
+      "example_words": [
+        "log"
+      ]
+    },
+    {
+      "consonant": "L",
+      "vowel": "U",
+      "syllable": "LU",
+      "speak_text": "luh",
+      "approx_ar": "لُ/أَ",
+      "is_real_word": false,
+      "example_words": [
+        "luck"
+      ]
+    },
+    {
+      "consonant": "N",
+      "vowel": "A",
+      "syllable": "NA",
+      "speak_text": "nah",
+      "approx_ar": "نا/أَ",
+      "is_real_word": false,
+      "example_words": [
+        "nap"
+      ]
+    },
+    {
+      "consonant": "N",
+      "vowel": "E",
+      "syllable": "NE",
+      "speak_text": "neh",
+      "approx_ar": "نِه",
+      "is_real_word": false,
+      "example_words": [
+        "net"
+      ]
+    },
+    {
+      "consonant": "N",
+      "vowel": "I",
+      "syllable": "NI",
+      "speak_text": "nih",
+      "approx_ar": "نِـ",
+      "is_real_word": false,
+      "example_words": [
+        "nib"
+      ]
+    },
+    {
+      "consonant": "N",
+      "vowel": "O",
+      "syllable": "NO",
+      "speak_text": "naw",
+      "approx_ar": "نو",
+      "is_real_word": false,
+      "example_words": [
+        "not"
+      ]
+    },
+    {
+      "consonant": "N",
+      "vowel": "U",
+      "syllable": "NU",
+      "speak_text": "nuh",
+      "approx_ar": "نُ/أَ",
+      "is_real_word": false,
+      "example_words": [
+        "nut"
+      ]
+    },
+    {
+      "consonant": "P",
+      "vowel": "A",
+      "syllable": "PA",
+      "speak_text": "pah",
+      "approx_ar": "ب/پا/أَ",
+      "is_real_word": false,
+      "example_words": [
+        "pan"
+      ]
+    },
+    {
+      "consonant": "P",
+      "vowel": "E",
+      "syllable": "PE",
+      "speak_text": "peh",
+      "approx_ar": "ب/پِه",
+      "is_real_word": false,
+      "example_words": [
+        "pen"
+      ]
+    },
+    {
+      "consonant": "P",
+      "vowel": "I",
+      "syllable": "PI",
+      "speak_text": "pih",
+      "approx_ar": "ب/پِـ",
+      "is_real_word": false,
+      "example_words": [
+        "pig"
+      ]
+    },
+    {
+      "consonant": "P",
+      "vowel": "O",
+      "syllable": "PO",
+      "speak_text": "paw",
+      "approx_ar": "ب/پو",
+      "is_real_word": false,
+      "example_words": [
+        "pot"
+      ]
+    },
+    {
+      "consonant": "P",
+      "vowel": "U",
+      "syllable": "PU",
+      "speak_text": "puh",
+      "approx_ar": "ب/پُ/أَ",
+      "is_real_word": false,
+      "example_words": [
+        "pup"
+      ]
+    },
+    {
+      "consonant": "R",
+      "vowel": "A",
+      "syllable": "RA",
+      "speak_text": "rah",
+      "approx_ar": "را/أَ",
+      "is_real_word": false,
+      "example_words": [
+        "rat"
+      ]
+    },
+    {
+      "consonant": "R",
+      "vowel": "E",
+      "syllable": "RE",
+      "speak_text": "reh",
+      "approx_ar": "رِه",
+      "is_real_word": false,
+      "example_words": [
+        "red"
+      ]
+    },
+    {
+      "consonant": "R",
+      "vowel": "I",
+      "syllable": "RI",
+      "speak_text": "rih",
+      "approx_ar": "رِـ",
+      "is_real_word": false,
+      "example_words": [
+        "rip"
+      ]
+    },
+    {
+      "consonant": "R",
+      "vowel": "O",
+      "syllable": "RO",
+      "speak_text": "raw",
+      "approx_ar": "رو",
+      "is_real_word": false,
+      "example_words": [
+        "rock"
+      ]
+    },
+    {
+      "consonant": "R",
+      "vowel": "U",
+      "syllable": "RU",
+      "speak_text": "ruh",
+      "approx_ar": "رُ/أَ",
+      "is_real_word": false,
+      "example_words": [
+        "run"
+      ]
+    }
+  ],
+  "word_building": [
+    {
+      "id": "wb-cat",
+      "word": "CAT",
+      "parts": [
+        "C",
+        "A",
+        "T"
+      ],
+      "part_sounds": [
+        "kuh",
+        "ah",
+        "tuh"
+      ],
+      "phonetic": "/kæt/",
+      "meaning_ar": "قطة",
+      "emoji": "🐱",
+      "level_number": 6
+    },
+    {
+      "id": "wb-bat",
+      "word": "BAT",
+      "parts": [
+        "B",
+        "A",
+        "T"
+      ],
+      "part_sounds": [
+        "buh",
+        "ah",
+        "tuh"
+      ],
+      "phonetic": "/bæt/",
+      "meaning_ar": "خفاش / مضرب",
+      "emoji": "🦇",
+      "level_number": 6
+    },
+    {
+      "id": "wb-pen",
+      "word": "PEN",
+      "parts": [
+        "P",
+        "E",
+        "N"
+      ],
+      "part_sounds": [
+        "puh",
+        "eh",
+        "nnn"
+      ],
+      "phonetic": "/pen/",
+      "meaning_ar": "قلم حبر",
+      "emoji": "🖊️",
+      "level_number": 6
+    },
+    {
+      "id": "wb-sit",
+      "word": "SIT",
+      "parts": [
+        "S",
+        "I",
+        "T"
+      ],
+      "part_sounds": [
+        "sss",
+        "ih",
+        "tuh"
+      ],
+      "phonetic": "/sɪt/",
+      "meaning_ar": "يجلس",
+      "emoji": "🪑",
+      "level_number": 6
+    },
+    {
+      "id": "wb-dog",
+      "word": "DOG",
+      "parts": [
+        "D",
+        "O",
+        "G"
+      ],
+      "part_sounds": [
+        "duh",
+        "aw",
+        "guh"
+      ],
+      "phonetic": "/dɒɡ/",
+      "meaning_ar": "كلب",
+      "emoji": "🐶",
+      "level_number": 6
+    },
+    {
+      "id": "wb-sun",
+      "word": "SUN",
+      "parts": [
+        "S",
+        "U",
+        "N"
+      ],
+      "part_sounds": [
+        "sss",
+        "uh",
+        "nnn"
+      ],
+      "phonetic": "/sʌn/",
+      "meaning_ar": "شمس",
+      "emoji": "☀️",
+      "level_number": 6
+    },
+    {
+      "id": "wb-map",
+      "word": "MAP",
+      "parts": [
+        "M",
+        "A",
+        "P"
+      ],
+      "part_sounds": [
+        "mmm",
+        "ah",
+        "puh"
+      ],
+      "phonetic": "/mæp/",
+      "meaning_ar": "خريطة",
+      "emoji": "🗺️",
+      "level_number": 6
+    },
+    {
+      "id": "wb-bed",
+      "word": "BED",
+      "parts": [
+        "B",
+        "E",
+        "D"
+      ],
+      "part_sounds": [
+        "buh",
+        "eh",
+        "duh"
+      ],
+      "phonetic": "/bed/",
+      "meaning_ar": "سرير",
+      "emoji": "🛏️",
+      "level_number": 6
+    },
+    {
+      "id": "wb-cake",
+      "word": "CAKE",
+      "parts": [
+        "C",
+        "A",
+        "K",
+        "E"
+      ],
+      "part_sounds": [
+        "kuh",
+        "ay",
+        "kuh",
+        ""
+      ],
+      "phonetic": "/keɪk/",
+      "meaning_ar": "كعكة",
+      "emoji": "🎂",
+      "level_number": 7
+    },
+    {
+      "id": "wb-bike",
+      "word": "BIKE",
+      "parts": [
+        "B",
+        "I",
+        "K",
+        "E"
+      ],
+      "part_sounds": [
+        "buh",
+        "eye",
+        "kuh",
+        ""
+      ],
+      "phonetic": "/baɪk/",
+      "meaning_ar": "دراجة",
+      "emoji": "🚲",
+      "level_number": 7
+    },
+    {
+      "id": "wb-home",
+      "word": "HOME",
+      "parts": [
+        "H",
+        "O",
+        "M",
+        "E"
+      ],
+      "part_sounds": [
+        "huh",
+        "oh",
+        "mmm",
+        ""
+      ],
+      "phonetic": "/hoʊm/",
+      "meaning_ar": "منزل",
+      "emoji": "🏠",
+      "level_number": 7
+    },
+    {
+      "id": "wb-tree",
+      "word": "TREE",
+      "parts": [
+        "T",
+        "R",
+        "EE"
+      ],
+      "part_sounds": [
+        "tuh",
+        "rrr",
+        "ee"
+      ],
+      "phonetic": "/triː/",
+      "meaning_ar": "شجرة",
+      "emoji": "🌳",
+      "level_number": 7
+    },
+    {
+      "id": "wb-fish",
+      "word": "FISH",
+      "parts": [
+        "F",
+        "I",
+        "SH"
+      ],
+      "part_sounds": [
+        "fff",
+        "ih",
+        "shh"
+      ],
+      "phonetic": "/fɪʃ/",
+      "meaning_ar": "سمكة",
+      "emoji": "🐟",
+      "level_number": 9
+    },
+    {
+      "id": "wb-ship",
+      "word": "SHIP",
+      "parts": [
+        "SH",
+        "I",
+        "P"
+      ],
+      "part_sounds": [
+        "shh",
+        "ih",
+        "puh"
+      ],
+      "phonetic": "/ʃɪp/",
+      "meaning_ar": "سفينة",
+      "emoji": "🚢",
+      "level_number": 9
+    }
+  ],
+  "sentences": [
+    {
+      "id": "sent-1",
+      "sentence_en": "A fat cat sat on a mat.",
+      "sentence_ar": "جلست قطة سمينة على سجادة.",
+      "focus_pattern": "Short A (-at)"
+    },
+    {
+      "id": "sent-2",
+      "sentence_en": "Ben has a red pen on his bed.",
+      "sentence_ar": "لدى بن قلم أحمر على سريره.",
+      "focus_pattern": "Short E (-en / -ed)"
+    },
+    {
+      "id": "sent-3",
+      "sentence_en": "The big dog can sit in the sun.",
+      "sentence_ar": "يستطيع الكلب الكبير الجلوس في الشمس.",
+      "focus_pattern": "Short I / O / U"
+    },
+    {
+      "id": "sent-4",
+      "sentence_en": "We ride a bike home at night.",
+      "sentence_ar": "نركب الدراجة إلى المنزل ليلاً.",
+      "focus_pattern": "Long Vowels & Silent GH"
+    }
+  ]
+}

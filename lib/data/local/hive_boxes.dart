@@ -1,6 +1,7 @@
 import 'dart:typed_data';
 import 'package:hive_flutter/hive_flutter.dart';
 import 'package:my_app/data/local/offline_seed_data.dart';
+import 'package:my_app/data/local/phonics_seed_data.dart';
 import 'package:my_app/data/local/video_seed_data.dart';
 import 'package:my_app/data/models/app_notification.dart';
 
@@ -18,6 +19,7 @@ class HiveBoxes {
   static const String videosBoxName = 'videos_box';
   static const String notificationsBoxName = 'notifications_box';
   static const String videoNotesBoxName = 'video_notes_box';
+  static const String phonicsBoxName = 'phonics_box';
 
   static Future<void> initHiveAndSeed({bool useTempPath = false}) async {
     if (!useTempPath) {
@@ -38,6 +40,7 @@ class HiveBoxes {
       Hive.openBox<dynamic>(videosBoxName),
       Hive.openBox<dynamic>(notificationsBoxName),
       Hive.openBox<dynamic>(videoNotesBoxName),
+      Hive.openBox<dynamic>(phonicsBoxName),
     ]);
 
     await seedOfflineDatabaseIfEmpty();
@@ -59,6 +62,7 @@ class HiveBoxes {
       Hive.box<dynamic>(notificationsBoxName);
   static Box<dynamic> get videoNotes =>
       Hive.box<dynamic>(videoNotesBoxName);
+  static Box<dynamic> get phonics => Hive.box<dynamic>(phonicsBoxName);
 
   /// Populates all offline educational data and starter audio files into Hive
   /// so the application works out-of-the-box with zero internet connectivity.
@@ -69,10 +73,39 @@ class HiveBoxes {
       }
     }
 
-    if (alphabet.isEmpty) {
+    final firstAlpha = alphabet.get('1');
+    if (alphabet.isEmpty ||
+        (firstAlpha is Map && ((firstAlpha['example_word'] as String?) ?? '').isEmpty)) {
       for (final letter in OfflineSeedData.alphabetLetters()) {
         await alphabet.put(letter.position.toString(), letter.toMap());
       }
+    }
+
+    if (phonics.isEmpty) {
+      await phonics.put(
+        'levels',
+        PhonicsSeedData.levels().map((e) => e.toMap()).toList(),
+      );
+      await phonics.put(
+        'vowels',
+        PhonicsSeedData.vowels().map((e) => e.toMap()).toList(),
+      );
+      await phonics.put(
+        'consonants',
+        PhonicsSeedData.consonants().map((e) => e.toMap()).toList(),
+      );
+      await phonics.put(
+        'syllables',
+        PhonicsSeedData.syllables().map((e) => e.toMap()).toList(),
+      );
+      await phonics.put(
+        'word_building',
+        PhonicsSeedData.wordBuildingItems().map((e) => e.toMap()).toList(),
+      );
+      await phonics.put(
+        'sentences',
+        PhonicsSeedData.sentences().map((e) => e.toMap()).toList(),
+      );
     }
 
     if (silentRules.isEmpty) {
