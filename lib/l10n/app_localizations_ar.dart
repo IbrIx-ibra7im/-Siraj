@@ -219,6 +219,32 @@ class AppLocalizationsAr extends AppLocalizations {
       'استمع وقارن النطق الأمريكي والبريطاني دون إنترنت';
 
   @override
+  String get typeWordToSpeakTitle => 'اكتب أي كلمة أو جملة لنطقها';
+
+  @override
+  String get typeWordToSpeakHint =>
+      'اكتب كلمة أو جملة إنجليزية (مثل: beautiful أو How are you?)';
+
+  @override
+  String get pronounceBtn => 'انطق الكلمة';
+
+  @override
+  String get recentSpokenWords => 'كلمات نُطقت مؤخراً';
+
+  @override
+  String get enterWordPrompt => 'اكتب كلمة أولاً للاستماع لنطقها';
+
+  @override
+  String get videoPlayingInApp => 'تشغيل الفيديو داخل التطبيق';
+
+  @override
+  String get openInYoutubeBtn => 'فتح في يوتيوب';
+
+  @override
+  String get videoOfflineNotice =>
+      'اتصل بالإنترنت لتشغيل المقطع داخل التطبيق. مراجعة الكلمات تعمل دون إنترنت.';
+
+  @override
   String get speakCompareSoundsTitle => 'تدريب الفروق الصوتية';
 
   @override

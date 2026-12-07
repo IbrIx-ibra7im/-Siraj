@@ -221,6 +221,32 @@ class AppLocalizationsEn extends AppLocalizations {
       'Listen and compare US & UK pronunciation offline';
 
   @override
+  String get typeWordToSpeakTitle => 'Type a word or sentence';
+
+  @override
+  String get typeWordToSpeakHint =>
+      'Type an English word or sentence (e.g. beautiful, How are you?)';
+
+  @override
+  String get pronounceBtn => 'Pronounce';
+
+  @override
+  String get recentSpokenWords => 'Recently Pronounced';
+
+  @override
+  String get enterWordPrompt => 'Please type a word first';
+
+  @override
+  String get videoPlayingInApp => 'In-app Video Player';
+
+  @override
+  String get openInYoutubeBtn => 'Open in YouTube';
+
+  @override
+  String get videoOfflineNotice =>
+      'Connect to the internet to stream the video inside the app. Practice phrases work offline.';
+
+  @override
   String get speakCompareSoundsTitle => 'Sound Contrast Practice';
 
   @override

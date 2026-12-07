@@ -5,6 +5,7 @@ import 'package:my_app/core/utils/bidi_utils.dart';
 import 'package:my_app/data/models/video_lesson_model.dart';
 import 'package:my_app/l10n/l10n_extension.dart';
 import 'package:my_app/presentation/providers/app_providers.dart';
+import 'package:my_app/presentation/widgets/in_app_youtube_player.dart';
 import 'package:my_app/presentation/widgets/vocab_row.dart';
 import 'package:url_launcher/url_launcher.dart';
 
@@ -314,13 +315,26 @@ class _VideoLessonsScreenState extends ConsumerState<VideoLessonsScreen> {
   }
 }
 
-class VideoDetailScreen extends ConsumerWidget {
+class VideoDetailScreen extends ConsumerStatefulWidget {
   const VideoDetailScreen({super.key, required this.video});
 
   final VideoLesson video;
 
-  Future<void> _launchVideo(BuildContext context) async {
-    final uri = Uri.parse(video.youtubeUrl);
+  @override
+  ConsumerState<VideoDetailScreen> createState() => _VideoDetailScreenState();
+}
+
+class _VideoDetailScreenState extends ConsumerState<VideoDetailScreen> {
+  late VideoLesson _currentVideo;
+
+  @override
+  void initState() {
+    super.initState();
+    _currentVideo = widget.video;
+  }
+
+  Future<void> _launchExternalVideo(BuildContext context) async {
+    final uri = Uri.parse(_currentVideo.youtubeUrl);
     try {
       final ok = await launchUrl(uri, mode: LaunchMode.externalApplication);
       if (!ok && context.mounted) {
@@ -338,13 +352,19 @@ class VideoDetailScreen extends ConsumerWidget {
   }
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  Widget build(BuildContext context) {
     final locale = ref.watch(localeProvider).languageCode;
     final progress = ref.watch(progressProvider);
     final isOnline = ref.watch(isOnlineProvider);
     final settings = ref.watch(learningSettingsProvider);
     final audioSvc = ref.read(hiveAudioServiceProvider);
-    final watched = progress.watchedVideoIds.contains(video.videoId);
+    final allVideos = ref.read(lessonRepositoryProvider).getVideos();
+    final watched = progress.watchedVideoIds.contains(_currentVideo.videoId);
+
+    final currentPos =
+        allVideos.indexWhere((v) => v.videoId == _currentVideo.videoId);
+    final hasPrev = currentPos > 0;
+    final hasNext = currentPos >= 0 && currentPos + 1 < allVideos.length;
 
     final practicePhrases = ref
         .read(lessonRepositoryProvider)
@@ -363,47 +383,48 @@ class VideoDetailScreen extends ConsumerWidget {
       body: ListView(
         padding: const EdgeInsetsDirectional.all(16),
         children: [
-          ClipRRect(
-            borderRadius: BorderRadius.circular(18),
-            child: Stack(
-              alignment: Alignment.center,
-              children: [
-                Container(
-                  height: 200,
-                  width: double.infinity,
-                  color: AppTheme.primaryDark,
-                  child: isOnline
-                      ? Image.network(
-                          video.thumbnailUrl,
-                          fit: BoxFit.cover,
-                          errorBuilder: (_, _, _) => const Icon(
-                            Icons.ondemand_video,
-                            size: 64,
-                            color: Colors.white54,
-                          ),
-                        )
-                      : const Icon(
-                          Icons.ondemand_video,
-                          size: 64,
-                          color: Colors.white54,
-                        ),
-                ),
-                Material(
-                  color: Colors.black54,
-                  shape: const CircleBorder(),
-                  child: IconButton(
-                    iconSize: 48,
-                    color: Colors.white,
-                    icon: const Icon(Icons.play_arrow),
-                    onPressed: () => _launchVideo(context),
+          InAppYouTubePlayer(
+            videoId: _currentVideo.videoId,
+            thumbnailUrl: _currentVideo.thumbnailUrl,
+            isOnline: isOnline,
+            onOpenExternal: () => _launchExternalVideo(context),
+          ),
+          const SizedBox(height: 10),
+          Row(
+            children: [
+              Icon(
+                Icons.play_circle_filled,
+                size: 18,
+                color: AppTheme.primaryIndigo,
+              ),
+              const SizedBox(width: 6),
+              Text(
+                context.l10n.videoPlayingInApp,
+                style: Theme.of(context).textTheme.labelMedium?.copyWith(
+                      color: AppTheme.primaryIndigo,
+                      fontWeight: FontWeight.bold,
+                    ),
+              ),
+              const Spacer(),
+              if (hasPrev)
+                IconButton(
+                  icon: const Icon(Icons.skip_previous),
+                  onPressed: () => setState(
+                    () => _currentVideo = allVideos[currentPos - 1],
                   ),
                 ),
-              ],
-            ),
+              if (hasNext)
+                IconButton(
+                  icon: const Icon(Icons.skip_next),
+                  onPressed: () => setState(
+                    () => _currentVideo = allVideos[currentPos + 1],
+                  ),
+                ),
+            ],
           ),
-          const SizedBox(height: 14),
+          const SizedBox(height: 6),
           Text(
-            video.title,
+            _currentVideo.title,
             style: Theme.of(context).textTheme.titleLarge?.copyWith(
                   fontWeight: FontWeight.bold,
                 ),
@@ -413,11 +434,11 @@ class VideoDetailScreen extends ConsumerWidget {
             children: [
               const Icon(Icons.access_time, size: 16, color: Colors.grey),
               const SizedBox(width: 6),
-              Text(ltr(video.duration)),
+              Text(ltr(_currentVideo.duration)),
               const SizedBox(width: 16),
               Text(
                 context.l10n.xpRewardBadge(
-                  formatNumber(video.xpReward, locale),
+                  formatNumber(_currentVideo.xpReward, locale),
                 ),
                 style: const TextStyle(
                   color: AppTheme.warningAmber,
@@ -426,29 +447,34 @@ class VideoDetailScreen extends ConsumerWidget {
               ),
             ],
           ),
-          const SizedBox(height: 16),
-          FilledButton.icon(
-            onPressed: () => _launchVideo(context),
-            icon: const Icon(Icons.play_circle_filled),
-            label: Text(context.l10n.watchVideoBtn),
-          ),
-          const SizedBox(height: 8),
-          OutlinedButton.icon(
-            onPressed: () async {
-              await ref.read(progressProvider.notifier).toggleVideoWatched(
-                    video.videoId,
-                    xpReward: video.xpReward,
-                  );
-            },
-            icon: Icon(
-              watched ? Icons.check_circle : Icons.check_circle_outline,
-              color: watched ? AppTheme.successGreen : AppTheme.primaryIndigo,
-            ),
-            label: Text(
-              watched
-                  ? context.l10n.watchedBadge
-                  : context.l10n.markAsWatchedBtn,
-            ),
+          const SizedBox(height: 14),
+          Row(
+            children: [
+              Expanded(
+                child: FilledButton.icon(
+                  onPressed: () async {
+                    await ref.read(progressProvider.notifier).toggleVideoWatched(
+                          _currentVideo.videoId,
+                          xpReward: _currentVideo.xpReward,
+                        );
+                  },
+                  icon: Icon(
+                    watched ? Icons.check_circle : Icons.check_circle_outline,
+                  ),
+                  label: Text(
+                    watched
+                        ? context.l10n.watchedBadge
+                        : context.l10n.markAsWatchedBtn,
+                  ),
+                ),
+              ),
+              const SizedBox(width: 8),
+              OutlinedButton.icon(
+                onPressed: () => _launchExternalVideo(context),
+                icon: const Icon(Icons.open_in_new, size: 18),
+                label: Text(context.l10n.openInYoutubeBtn),
+              ),
+            ],
           ),
           const SizedBox(height: 16),
           Card(

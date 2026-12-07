@@ -3,13 +3,15 @@ import 'dart:math';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:my_app/core/theme/app_theme.dart';
+import 'package:my_app/core/utils/bidi_utils.dart';
 import 'package:my_app/data/models/vocab_model.dart';
 import 'package:my_app/l10n/l10n_extension.dart';
 import 'package:my_app/presentation/providers/app_providers.dart';
 import 'package:my_app/presentation/widgets/vocab_row.dart';
 
 /// Dedicated Pronunciation Studio ("نُطق") accessible from the prominent center
-/// button in the bottom navigation bar. Works 100% offline via Hive audio cache.
+/// button in the bottom navigation bar. Lets users type ANY word/sentence to
+/// pronounce in US/UK accents, looks up its meaning in Hive, and caches audio offline.
 class PronunciationStudioScreen extends ConsumerStatefulWidget {
   const PronunciationStudioScreen({super.key});
 
@@ -20,11 +22,14 @@ class PronunciationStudioScreen extends ConsumerStatefulWidget {
 
 class _PronunciationStudioScreenState
     extends ConsumerState<PronunciationStudioScreen> {
+  final _wordCtrl = TextEditingController();
   final _random = Random();
   late List<Vocab> _pool;
   late List<Vocab> _choices;
   late Vocab _target;
   String? _selectedId;
+  Vocab? _typedMatch;
+  List<String> _recentWords = [];
 
   @override
   void initState() {
@@ -34,7 +39,16 @@ class _PronunciationStudioScreenState
         .getVocabulary()
         .where((v) => !v.id.startsWith('tok-'))
         .toList();
+    final savedRecent =
+        ref.read(settingsBoxProvider).get('recent_spoken_words') as List?;
+    _recentWords = savedRecent?.cast<String>() ?? <String>[];
     _generateChallenge();
+  }
+
+  @override
+  void dispose() {
+    _wordCtrl.dispose();
+    super.dispose();
   }
 
   void _generateChallenge() {
@@ -62,6 +76,35 @@ class _PronunciationStudioScreenState
     ref.read(audioCacheStatsProvider.notifier).state = svc.getStats();
   }
 
+  Future<void> _pronounceTypedWord({bool? british}) async {
+    final text = _wordCtrl.text.trim();
+    if (text.isEmpty) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text(context.l10n.enterWordPrompt)),
+      );
+      return;
+    }
+
+    final isOnline = ref.read(isOnlineProvider);
+    final lookup = await ref
+        .read(dictionaryRepositoryProvider)
+        .lookupWord(text, isOnline: isOnline);
+
+    final updated = [
+      text,
+      ..._recentWords.where((w) => w.toLowerCase() != text.toLowerCase()),
+    ].take(8).toList();
+
+    setState(() {
+      _typedMatch = lookup.vocab;
+      _recentWords = updated;
+    });
+
+    await _speak(text, british: british);
+    await ref.read(settingsBoxProvider).put('recent_spoken_words', updated);
+    await ref.read(progressProvider.notifier).addDailyProgress(2, xpDelta: 5);
+  }
+
   @override
   Widget build(BuildContext context) {
     final settings = ref.watch(learningSettingsProvider);
@@ -81,33 +124,158 @@ class _PronunciationStudioScreenState
       body: ListView(
         padding: const EdgeInsetsDirectional.all(16),
         children: [
+          // Type any word or sentence to pronounce card
           Card(
             child: Padding(
               padding: const EdgeInsetsDirectional.all(16),
               child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
+                crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
                   Text(
-                    context.l10n.speakStudioSubtitle,
+                    context.l10n.typeWordToSpeakTitle,
                     style: Theme.of(context).textTheme.titleMedium?.copyWith(
                           fontWeight: FontWeight.bold,
+                          color: AppTheme.primaryIndigo,
                         ),
+                  ),
+                  const SizedBox(height: 4),
+                  Text(
+                    context.l10n.speakStudioSubtitle,
+                    style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                          color: Colors.grey.shade700,
+                        ),
+                  ),
+                  const SizedBox(height: 12),
+                  TextField(
+                    controller: _wordCtrl,
+                    textDirection: TextDirection.ltr,
+                    onChanged: (_) => setState(() {}),
+                    onSubmitted: (_) => _pronounceTypedWord(),
+                    decoration: InputDecoration(
+                      hintText: context.l10n.typeWordToSpeakHint,
+                      prefixIcon: const Icon(Icons.keyboard),
+                      suffixIcon: _wordCtrl.text.isNotEmpty
+                          ? IconButton(
+                              icon: const Icon(Icons.clear),
+                              onPressed: () {
+                                _wordCtrl.clear();
+                                setState(() => _typedMatch = null);
+                              },
+                            )
+                          : null,
+                      filled: true,
+                      fillColor: AppTheme.surfaceBg,
+                      border: OutlineInputBorder(
+                        borderRadius: BorderRadius.circular(14),
+                      ),
+                    ),
                   ),
                   const SizedBox(height: 12),
                   Wrap(
                     spacing: 8,
+                    runSpacing: 8,
                     children: [
-                      ChoiceChip(
-                        label: Text(context.l10n.usAccentBtn),
-                        selected: settings.accent == 'us',
-                        onSelected: (_) => settingsCtrl.setAccent('us'),
+                      FilledButton.icon(
+                        onPressed: () => _pronounceTypedWord(),
+                        icon: const Icon(Icons.volume_up),
+                        label: Text(context.l10n.pronounceBtn),
                       ),
-                      ChoiceChip(
+                      OutlinedButton.icon(
+                        onPressed: () => _pronounceTypedWord(british: false),
+                        icon: const Icon(Icons.record_voice_over, size: 18),
+                        label: Text(context.l10n.usAccentBtn),
+                      ),
+                      OutlinedButton.icon(
+                        onPressed: () => _pronounceTypedWord(british: true),
+                        icon: const Icon(Icons.record_voice_over, size: 18),
                         label: Text(context.l10n.ukAccentBtn),
-                        selected: settings.accent == 'uk',
-                        onSelected: (_) => settingsCtrl.setAccent('uk'),
                       ),
                     ],
+                  ),
+                  if (_typedMatch != null) ...[
+                    const SizedBox(height: 12),
+                    Container(
+                      padding: const EdgeInsetsDirectional.all(12),
+                      decoration: BoxDecoration(
+                        color: Colors.indigo.shade50,
+                        borderRadius: BorderRadius.circular(12),
+                      ),
+                      child: Row(
+                        children: [
+                          Expanded(
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Text(
+                                  '${ltr(_typedMatch!.wordEn)} ${ltr(_typedMatch!.phonetic)}',
+                                  style: const TextStyle(
+                                    fontWeight: FontWeight.bold,
+                                  ),
+                                ),
+                                const SizedBox(height: 2),
+                                Text(_typedMatch!.translationAr),
+                              ],
+                            ),
+                          ),
+                          const Icon(
+                            Icons.offline_pin,
+                            color: AppTheme.accentTeal,
+                          ),
+                        ],
+                      ),
+                    ),
+                  ],
+                  if (_recentWords.isNotEmpty) ...[
+                    const SizedBox(height: 12),
+                    Text(
+                      context.l10n.recentSpokenWords,
+                      style: Theme.of(context).textTheme.labelMedium,
+                    ),
+                    const SizedBox(height: 6),
+                    Wrap(
+                      spacing: 8,
+                      runSpacing: 6,
+                      children: [
+                        for (final word in _recentWords)
+                          ActionChip(
+                            avatar: const Icon(Icons.volume_up, size: 16),
+                            label: Text(word, textDirection: TextDirection.ltr),
+                            onPressed: () {
+                              _wordCtrl.text = word;
+                              _pronounceTypedWord();
+                            },
+                          ),
+                      ],
+                    ),
+                  ],
+                ],
+              ),
+            ),
+          ),
+
+          // Accent Switcher Card
+          Card(
+            child: Padding(
+              padding: const EdgeInsetsDirectional.all(16),
+              child: Wrap(
+                spacing: 8,
+                crossAxisAlignment: WrapCrossAlignment.center,
+                children: [
+                  Text(
+                    context.l10n.englishAccent,
+                    style: Theme.of(context).textTheme.titleSmall?.copyWith(
+                          fontWeight: FontWeight.bold,
+                        ),
+                  ),
+                  ChoiceChip(
+                    label: Text(context.l10n.usAccentBtn),
+                    selected: settings.accent == 'us',
+                    onSelected: (_) => settingsCtrl.setAccent('us'),
+                  ),
+                  ChoiceChip(
+                    label: Text(context.l10n.ukAccentBtn),
+                    selected: settings.accent == 'uk',
+                    onSelected: (_) => settingsCtrl.setAccent('uk'),
                   ),
                 ],
               ),

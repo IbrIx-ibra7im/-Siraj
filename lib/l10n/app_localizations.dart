@@ -482,6 +482,54 @@ abstract class AppLocalizations {
   /// **'Listen and compare US & UK pronunciation offline'**
   String get speakStudioSubtitle;
 
+  /// No description provided for @typeWordToSpeakTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Type a word or sentence'**
+  String get typeWordToSpeakTitle;
+
+  /// No description provided for @typeWordToSpeakHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Type an English word or sentence (e.g. beautiful, How are you?)'**
+  String get typeWordToSpeakHint;
+
+  /// No description provided for @pronounceBtn.
+  ///
+  /// In en, this message translates to:
+  /// **'Pronounce'**
+  String get pronounceBtn;
+
+  /// No description provided for @recentSpokenWords.
+  ///
+  /// In en, this message translates to:
+  /// **'Recently Pronounced'**
+  String get recentSpokenWords;
+
+  /// No description provided for @enterWordPrompt.
+  ///
+  /// In en, this message translates to:
+  /// **'Please type a word first'**
+  String get enterWordPrompt;
+
+  /// No description provided for @videoPlayingInApp.
+  ///
+  /// In en, this message translates to:
+  /// **'In-app Video Player'**
+  String get videoPlayingInApp;
+
+  /// No description provided for @openInYoutubeBtn.
+  ///
+  /// In en, this message translates to:
+  /// **'Open in YouTube'**
+  String get openInYoutubeBtn;
+
+  /// No description provided for @videoOfflineNotice.
+  ///
+  /// In en, this message translates to:
+  /// **'Connect to the internet to stream the video inside the app. Practice phrases work offline.'**
+  String get videoOfflineNotice;
+
   /// No description provided for @speakCompareSoundsTitle.
   ///
   /// In en, this message translates to:

@@ -258,33 +258,25 @@ class HiveAudioService {
     required bool isOnline,
   }) async {
     final key = buildKey(lang: lang, accent: accent, text: text);
+    final existingBytes = _audioFilesBox.get(key);
+    final existingMeta = getMeta(key);
 
-    // 1. Ensure the audio entry is stored locally in Hive.
-    final entry = await cacheAudioFile(
-      text: text,
-      lang: lang,
-      accent: accent,
-      remoteUrl: remoteUrl,
-      isOnline: isOnline,
-    );
-    final bytes = _audioFilesBox.get(key);
-
-    // 2. If a real downloaded audio file is stored in Hive, play it directly offline!
-    if (bytes != null && entry.source == 'downloaded') {
+    // 1. If a real downloaded audio file is already stored in Hive, play it directly offline!
+    if (existingBytes != null && existingMeta?.source == 'downloaded') {
       try {
-        await _binaryPlayer.playBytes(bytes);
+        await _binaryPlayer.playBytes(existingBytes);
         return AudioPlaybackResult(
           key: key,
           origin: AudioPlaybackOrigin.hiveDownloadedFile,
           cachedInHive: true,
-          byteLength: bytes.length,
+          byteLength: existingBytes.length,
         );
       } catch (e) {
         debugPrint('Binary audio playback error: $e');
       }
     }
 
-    // 3. Check TTS availability (per PDF p.13 recommendation) for natural speech.
+    // 2. Check TTS availability (per PDF p.13 recommendation) and speak immediately.
     var ttsPlayed = false;
     try {
       final available = await _tts.isLanguageAvailable(ttsLocale);
@@ -297,12 +289,22 @@ class HiveAudioService {
       ttsPlayed = false;
     }
 
+    // 3. Ensure the audio entry is cached locally in Hive for offline use.
+    final entry = await cacheAudioFile(
+      text: text,
+      lang: lang,
+      accent: accent,
+      remoteUrl: remoteUrl,
+      isOnline: isOnline,
+    );
+    final bytes = _audioFilesBox.get(key);
+
     if (ttsPlayed) {
       return AudioPlaybackResult(
         key: key,
         origin: AudioPlaybackOrigin.hiveOfflineWavWithTts,
         cachedInHive: bytes != null,
-        byteLength: bytes?.length ?? 0,
+        byteLength: bytes?.length ?? entry.byteLength,
       );
     }
 

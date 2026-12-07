@@ -20,7 +20,9 @@ import 'package:my_app/data/repositories/lesson_repository.dart';
 import 'package:my_app/data/services/update_service.dart';
 import 'package:my_app/l10n/app_localizations.dart';
 import 'package:my_app/presentation/providers/app_providers.dart';
+import 'package:my_app/presentation/screens/pronunciation_studio_screen.dart';
 import 'package:my_app/presentation/screens/video_lessons_screen.dart';
+import 'package:my_app/presentation/widgets/in_app_youtube_player.dart';
 import 'package:my_app/presentation/widgets/silent_word.dart';
 import 'package:my_app/presentation/widgets/update_dialog.dart';
 import 'package:my_app/presentation/widgets/vocab_row.dart';
@@ -379,6 +381,53 @@ void main() {
       find.text('تعلم الانجليزية بطريقة التلقين السمعي من فيلم ملكة الثلج 50'),
       findsOneWidget,
     );
+
+    // Tap video card to open in-app player detail screen
+    await tester.tap(
+      find.text('تعلم الانجليزية بطريقة التلقين السمعي من فيلم ملكة الثلج 50'),
+    );
+    await tester.pumpAndSettle();
+    expect(find.byType(InAppYouTubePlayer), findsOneWidget);
+    expect(find.text('تشغيل الفيديو داخل التطبيق'), findsOneWidget);
+  });
+
+  testWidgets('PronunciationStudioScreen pronounces typed word & shows meaning',
+      (tester) async {
+    final fakeTts = _FakeTtsEngine();
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          isOnlineProvider.overrideWith(
+            (ref) => ConnectivityController(
+              ref.read(settingsBoxProvider),
+              listenPlatform: false,
+            ),
+          ),
+          hiveAudioServiceProvider.overrideWithValue(
+            HiveAudioService(
+              audioFilesBox: HiveBoxes.audioFiles,
+              audioMetaBox: HiveBoxes.audioMeta,
+              ttsEngine: fakeTts,
+              binaryPlayer: _FakeBinaryPlayer(),
+            ),
+          ),
+        ],
+        child: MaterialApp(
+          locale: const Locale('ar'),
+          supportedLocales: AppLocalizations.supportedLocales,
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          home: const PronunciationStudioScreen(),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    await tester.enterText(find.byType(TextField), 'apple');
+    await tester.tap(find.text('انطق الكلمة'));
+    await tester.pumpAndSettle();
+
+    expect(fakeTts.spoken, contains('apple'));
+    expect(find.text('تفاحة'), findsOneWidget);
   });
 
   testWidgets('App onboarding, guest entry, and instant RTL/LTR switch',
