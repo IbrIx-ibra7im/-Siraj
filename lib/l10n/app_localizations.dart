@@ -1304,6 +1304,108 @@ abstract class AppLocalizations {
   /// **'Account'**
   String get accountSectionTitle;
 
+  /// No description provided for @settingsUpdatesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'App Updates'**
+  String get settingsUpdatesTitle;
+
+  /// No description provided for @currentVersionLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Current version: {version}'**
+  String currentVersionLabel(String version);
+
+  /// No description provided for @autoCheckUpdatesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Auto-check for updates on startup'**
+  String get autoCheckUpdatesTitle;
+
+  /// No description provided for @autoCheckUpdatesDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Silently check GitHub Releases when opening the app.'**
+  String get autoCheckUpdatesDesc;
+
+  /// No description provided for @checkForUpdatesNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Check for updates now'**
+  String get checkForUpdatesNow;
+
+  /// No description provided for @checkingForUpdates.
+  ///
+  /// In en, this message translates to:
+  /// **'Checking for updates...'**
+  String get checkingForUpdates;
+
+  /// No description provided for @appIsUpToDate.
+  ///
+  /// In en, this message translates to:
+  /// **'You are on the latest version ({version})'**
+  String appIsUpToDate(String version);
+
+  /// No description provided for @updateCheckFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not check for updates. Please verify your internet connection.'**
+  String get updateCheckFailed;
+
+  /// No description provided for @updateDialogTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'New Version Available!'**
+  String get updateDialogTitle;
+
+  /// No description provided for @updateCurrentCardLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Current: {version}'**
+  String updateCurrentCardLabel(String version);
+
+  /// No description provided for @updateNewCardLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'New: {version}'**
+  String updateNewCardLabel(String version);
+
+  /// No description provided for @whatsNewTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'What\'s new in this version:'**
+  String get whatsNewTitle;
+
+  /// No description provided for @noChangelogProvided.
+  ///
+  /// In en, this message translates to:
+  /// **'Bug fixes and performance improvements.'**
+  String get noChangelogProvided;
+
+  /// No description provided for @updateNowBtn.
+  ///
+  /// In en, this message translates to:
+  /// **'Update Now'**
+  String get updateNowBtn;
+
+  /// No description provided for @releasePageBtn.
+  ///
+  /// In en, this message translates to:
+  /// **'Release Page'**
+  String get releasePageBtn;
+
+  /// No description provided for @laterBtn.
+  ///
+  /// In en, this message translates to:
+  /// **'Later'**
+  String get laterBtn;
+
+  /// No description provided for @unableToOpenLink.
+  ///
+  /// In en, this message translates to:
+  /// **'Unable to open link'**
+  String get unableToOpenLink;
+
   /// No description provided for @errorNetwork.
   ///
   /// In en, this message translates to:

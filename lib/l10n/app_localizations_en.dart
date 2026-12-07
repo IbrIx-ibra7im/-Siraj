@@ -661,6 +661,67 @@ class AppLocalizationsEn extends AppLocalizations {
   String get accountSectionTitle => 'Account';
 
   @override
+  String get settingsUpdatesTitle => 'App Updates';
+
+  @override
+  String currentVersionLabel(String version) {
+    return 'Current version: $version';
+  }
+
+  @override
+  String get autoCheckUpdatesTitle => 'Auto-check for updates on startup';
+
+  @override
+  String get autoCheckUpdatesDesc =>
+      'Silently check GitHub Releases when opening the app.';
+
+  @override
+  String get checkForUpdatesNow => 'Check for updates now';
+
+  @override
+  String get checkingForUpdates => 'Checking for updates...';
+
+  @override
+  String appIsUpToDate(String version) {
+    return 'You are on the latest version ($version)';
+  }
+
+  @override
+  String get updateCheckFailed =>
+      'Could not check for updates. Please verify your internet connection.';
+
+  @override
+  String get updateDialogTitle => 'New Version Available!';
+
+  @override
+  String updateCurrentCardLabel(String version) {
+    return 'Current: $version';
+  }
+
+  @override
+  String updateNewCardLabel(String version) {
+    return 'New: $version';
+  }
+
+  @override
+  String get whatsNewTitle => 'What\'s new in this version:';
+
+  @override
+  String get noChangelogProvided => 'Bug fixes and performance improvements.';
+
+  @override
+  String get updateNowBtn => 'Update Now';
+
+  @override
+  String get releasePageBtn => 'Release Page';
+
+  @override
+  String get laterBtn => 'Later';
+
+  @override
+  String get unableToOpenLink => 'Unable to open link';
+
+  @override
   String get errorNetwork => 'No internet connection';
 
   @override

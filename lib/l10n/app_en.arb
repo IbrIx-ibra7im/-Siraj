@@ -282,6 +282,44 @@
   "audioCacheCleared": "Hive audio cache cleared",
   "accountSectionTitle": "Account",
 
+  "settingsUpdatesTitle": "App Updates",
+  "currentVersionLabel": "Current version: {version}",
+  "@currentVersionLabel": {
+    "placeholders": {
+      "version": { "type": "String" }
+    }
+  },
+  "autoCheckUpdatesTitle": "Auto-check for updates on startup",
+  "autoCheckUpdatesDesc": "Silently check GitHub Releases when opening the app.",
+  "checkForUpdatesNow": "Check for updates now",
+  "checkingForUpdates": "Checking for updates...",
+  "appIsUpToDate": "You are on the latest version ({version})",
+  "@appIsUpToDate": {
+    "placeholders": {
+      "version": { "type": "String" }
+    }
+  },
+  "updateCheckFailed": "Could not check for updates. Please verify your internet connection.",
+  "updateDialogTitle": "New Version Available!",
+  "updateCurrentCardLabel": "Current: {version}",
+  "@updateCurrentCardLabel": {
+    "placeholders": {
+      "version": { "type": "String" }
+    }
+  },
+  "updateNewCardLabel": "New: {version}",
+  "@updateNewCardLabel": {
+    "placeholders": {
+      "version": { "type": "String" }
+    }
+  },
+  "whatsNewTitle": "What's new in this version:",
+  "noChangelogProvided": "Bug fixes and performance improvements.",
+  "updateNowBtn": "Update Now",
+  "releasePageBtn": "Release Page",
+  "laterBtn": "Later",
+  "unableToOpenLink": "Unable to open link",
+
   "errorNetwork": "No internet connection",
   "errorAudioPlayback": "Unable to play audio on this device",
   "errorStorage": "Local storage error occurred",

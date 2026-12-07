@@ -1,18 +1,59 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:my_app/data/services/update_service.dart';
 import 'package:my_app/l10n/l10n_extension.dart';
+import 'package:my_app/presentation/providers/app_providers.dart';
 import 'package:my_app/presentation/screens/dictionary_screen.dart';
 import 'package:my_app/presentation/screens/home_dashboard_screen.dart';
 import 'package:my_app/presentation/screens/lessons_hub_screen.dart';
 import 'package:my_app/presentation/screens/settings_screen.dart';
+import 'package:my_app/presentation/widgets/update_dialog.dart';
 
 final currentTabIndexProvider = StateProvider<int>((ref) => 0);
 
-class MainShellScreen extends ConsumerWidget {
+class MainShellScreen extends ConsumerStatefulWidget {
   const MainShellScreen({super.key});
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<MainShellScreen> createState() => _MainShellScreenState();
+}
+
+class _MainShellScreenState extends ConsumerState<MainShellScreen> {
+  bool _autoChecked = false;
+
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) => _runSilentUpdateCheck());
+  }
+
+  /// Silently checks GitHub Releases on startup when enabled and online.
+  /// Never displays errors to the user if offline or if the API fails.
+  Future<void> _runSilentUpdateCheck() async {
+    if (_autoChecked || !mounted) return;
+    _autoChecked = true;
+
+    final autoEnabled = ref.read(autoCheckUpdatesProvider);
+    final isOnline = ref.read(isOnlineProvider);
+    if (!autoEnabled || !isOnline) return;
+
+    final result = await ref
+        .read(updateServiceProvider)
+        .checkForUpdate(isOnline: isOnline);
+
+    if (!mounted) return;
+    if (result.status == UpdateStatus.updateAvailable &&
+        result.releaseInfo != null) {
+      await UpdateDialog.show(
+        context,
+        currentVersion: result.currentVersion,
+        release: result.releaseInfo!,
+      );
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
     final tabIndex = ref.watch(currentTabIndexProvider);
 
     const pages = <Widget>[

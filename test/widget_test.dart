@@ -1,3 +1,4 @@
+import 'dart:convert';
 import 'dart:io';
 import 'dart:typed_data';
 
@@ -5,16 +6,21 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hive/hive.dart';
+import 'package:http/http.dart' as http;
+import 'package:http/testing.dart';
 import 'package:my_app/app.dart';
 import 'package:my_app/core/utils/bidi_utils.dart';
 import 'package:my_app/core/utils/wav_synthesizer.dart';
 import 'package:my_app/data/local/hive_audio_service.dart';
 import 'package:my_app/data/local/hive_boxes.dart';
+import 'package:my_app/data/models/app_release_info.dart';
 import 'package:my_app/data/models/vocab_model.dart';
 import 'package:my_app/data/repositories/dictionary_repository.dart';
+import 'package:my_app/data/services/update_service.dart';
 import 'package:my_app/l10n/app_localizations.dart';
 import 'package:my_app/presentation/providers/app_providers.dart';
 import 'package:my_app/presentation/widgets/silent_word.dart';
+import 'package:my_app/presentation/widgets/update_dialog.dart';
 import 'package:my_app/presentation/widgets/vocab_row.dart';
 
 class _FakeTtsEngine implements TtsEngine {
@@ -217,6 +223,102 @@ void main() {
     expect(spoke, isTrue);
   });
 
+  test('UpdateService SemVer comparison and GitHub release parsing', () async {
+    expect(AppReleaseInfo.cleanVersion(' v1.1.0 '), '1.1.0');
+    expect(UpdateService.isNewerVersion('v1.1.0', '1.0.0'), isTrue);
+    expect(UpdateService.isNewerVersion('1.10.0', '1.2.0'), isTrue);
+    expect(UpdateService.isNewerVersion('v1.0.0', '1.0.0+1'), isFalse);
+    expect(UpdateService.isNewerVersion('1.0.1', '1.0.0+5'), isTrue);
+
+    final mockJson = {
+      'tag_name': 'v1.1.0',
+      'name': 'تحديث سراج 1.1.0',
+      'body': '- إضافة دروس جديدة\n- تحسين الصوت',
+      'html_url': 'https://github.com/IbrIx-ibra7im/-Siraj/releases/tag/v1.1.0',
+      'published_at': '2026-12-07T04:00:00Z',
+      'assets': [
+        {
+          'name': 'Siraj-release.apk',
+          'browser_download_url':
+              'https://github.com/IbrIx-ibra7im/-Siraj/releases/download/v1.1.0/Siraj-release.apk',
+        },
+      ],
+    };
+
+    final info = AppReleaseInfo.fromGitHubJson(
+      mockJson,
+      platformOverride: TargetPlatform.android,
+    );
+    expect(info.version, '1.1.0');
+    expect(info.downloadUrl.endsWith('Siraj-release.apk'), isTrue);
+
+    final fallbackInfo = AppReleaseInfo.fromGitHubJson({
+      ...mockJson,
+      'assets': <dynamic>[],
+    });
+    expect(fallbackInfo.downloadUrl, fallbackInfo.htmlUrl);
+
+    final client = MockClient((req) async {
+      return http.Response.bytes(
+        utf8.encode(jsonEncode(mockJson)),
+        200,
+        headers: {'content-type': 'application/json; charset=utf-8'},
+      );
+    });
+    final svc = UpdateService(
+      httpClient: client,
+      currentVersionLoader: () async => '1.0.0',
+    );
+    final res = await svc.checkForUpdate(isOnline: true);
+    expect(res.status, UpdateStatus.updateAvailable);
+    expect(res.releaseInfo?.version, '1.1.0');
+
+    final offlineRes = await svc.checkForUpdate(isOnline: false);
+    expect(offlineRes.status, UpdateStatus.error);
+  });
+
+  testWidgets('UpdateDialog renders Arabic RTL details and handles buttons',
+      (tester) async {
+    Uri? launchedUri;
+    const release = AppReleaseInfo(
+      tagName: 'v1.1.0',
+      version: '1.1.0',
+      name: 'تحديث سراج الجديد',
+      body: 'إضافة نظام الفحص التلقائي للتحديثات.',
+      htmlUrl: 'https://github.com/IbrIx-ibra7im/-Siraj/releases/tag/v1.1.0',
+      downloadUrl:
+          'https://github.com/IbrIx-ibra7im/-Siraj/releases/download/v1.1.0/Siraj-release.apk',
+    );
+
+    await tester.pumpWidget(
+      MaterialApp(
+        locale: const Locale('ar'),
+        supportedLocales: AppLocalizations.supportedLocales,
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        home: Scaffold(
+          body: UpdateDialog(
+            currentVersion: '1.0.0',
+            release: release,
+            onLaunchUrl: (uri) async {
+              launchedUri = uri;
+              return true;
+            },
+          ),
+        ),
+      ),
+    );
+
+    expect(find.text('إصدار جديد متوفر!'), findsOneWidget);
+    expect(find.text('ما الجديد في هذا الإصدار:'), findsOneWidget);
+    expect(find.text('إضافة نظام الفحص التلقائي للتحديثات.'), findsOneWidget);
+
+    await tester.tap(find.text('تحديث الآن'));
+    expect(launchedUri.toString(), release.downloadUrl);
+
+    await tester.tap(find.text('صفحة الإصدار'));
+    expect(launchedUri.toString(), release.htmlUrl);
+  });
+
   testWidgets('App onboarding, guest entry, and instant RTL/LTR switch',
       (tester) async {
     await tester.pumpWidget(
@@ -234,6 +336,14 @@ void main() {
               audioMetaBox: HiveBoxes.audioMeta,
               ttsEngine: _FakeTtsEngine(),
               binaryPlayer: _FakeBinaryPlayer(),
+            ),
+          ),
+          updateServiceProvider.overrideWithValue(
+            UpdateService(
+              httpClient: MockClient(
+                (_) async => http.Response('{"tag_name":"v1.0.0"}', 200),
+              ),
+              currentVersionLoader: () async => '1.0.0',
             ),
           ),
         ],

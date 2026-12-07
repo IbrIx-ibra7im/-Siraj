@@ -32,20 +32,23 @@ jobs:
           flutter pub get
           flutter gen-l10n
 
-      - name: Run analyzer and tests
-        run: |
-          flutter analyze
-          flutter test
+      - name: Run Flutter analyzer
+        run: flutter analyze
+
+      - name: Run Flutter tests
+        run: flutter test --timeout 30s
 
       - name: Build release APK
         run: |
           flutter build apk --release
           cp build/app/outputs/flutter-apk/app-release.apk Siraj-release.apk
 
-      - name: Create GitHub Release and upload APK
+      - name: Upload APK to GitHub Release
         uses: softprops/action-gh-release@v2
         with:
+          tag_name: ${{ github.ref_name }}
           name: "Siraj ${{ github.ref_name }}"
           generate_release_notes: true
+          overwrite_files: true
           files: |
             Siraj-release.apk

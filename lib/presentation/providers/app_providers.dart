@@ -11,6 +11,7 @@ import 'package:my_app/data/models/user_profile_model.dart';
 import 'package:my_app/data/repositories/dictionary_repository.dart';
 import 'package:my_app/data/repositories/lesson_repository.dart';
 import 'package:my_app/data/repositories/profile_repository.dart';
+import 'package:my_app/data/services/update_service.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 final settingsBoxProvider = Provider<Box<dynamic>>((ref) => HiveBoxes.settings);
@@ -424,4 +425,27 @@ final audioCacheStatsProvider = StateProvider<AudioCacheStats>((ref) {
 final onboardingCompleteProvider = StateProvider<bool>((ref) {
   return (ref.read(settingsBoxProvider).get('first_launch_done') as bool?) ??
       false;
+});
+
+final updateServiceProvider = Provider<UpdateService>((ref) => UpdateService());
+
+class AutoCheckUpdatesController extends StateNotifier<bool> {
+  AutoCheckUpdatesController(this._box)
+      : super((_box.get('auto_check_updates') as bool?) ?? true);
+
+  final Box<dynamic> _box;
+
+  Future<void> setEnabled(bool enabled) async {
+    state = enabled;
+    await _box.put('auto_check_updates', enabled);
+  }
+}
+
+final autoCheckUpdatesProvider =
+    StateNotifierProvider<AutoCheckUpdatesController, bool>((ref) {
+  return AutoCheckUpdatesController(ref.read(settingsBoxProvider));
+});
+
+final currentAppVersionProvider = FutureProvider<String>((ref) {
+  return ref.read(updateServiceProvider).getCurrentVersion();
 });

@@ -660,6 +660,67 @@ class AppLocalizationsAr extends AppLocalizations {
   String get accountSectionTitle => 'الحساب';
 
   @override
+  String get settingsUpdatesTitle => 'تحديثات التطبيق';
+
+  @override
+  String currentVersionLabel(String version) {
+    return 'الإصدار الحالي: $version';
+  }
+
+  @override
+  String get autoCheckUpdatesTitle => 'فحص التحديثات تلقائياً عند التشغيل';
+
+  @override
+  String get autoCheckUpdatesDesc =>
+      'فحص هادئ في الخلفية عبر GitHub Releases عند فتح التطبيق.';
+
+  @override
+  String get checkForUpdatesNow => 'البحث عن تحديثات الآن';
+
+  @override
+  String get checkingForUpdates => 'جارٍ البحث عن تحديثات...';
+
+  @override
+  String appIsUpToDate(String version) {
+    return 'التطبيق محدّث بالفعل بأحدث إصدار ($version)';
+  }
+
+  @override
+  String get updateCheckFailed =>
+      'تعذّر فحص التحديثات. تأكد من اتصالك بالإنترنت.';
+
+  @override
+  String get updateDialogTitle => 'إصدار جديد متوفر!';
+
+  @override
+  String updateCurrentCardLabel(String version) {
+    return 'الإصدار الحالي: $version';
+  }
+
+  @override
+  String updateNewCardLabel(String version) {
+    return 'الإصدار الجديد: $version';
+  }
+
+  @override
+  String get whatsNewTitle => 'ما الجديد في هذا الإصدار:';
+
+  @override
+  String get noChangelogProvided => 'تحسينات عامة في الأداء وإصلاحات للأخطاء.';
+
+  @override
+  String get updateNowBtn => 'تحديث الآن';
+
+  @override
+  String get releasePageBtn => 'صفحة الإصدار';
+
+  @override
+  String get laterBtn => 'لاحقاً';
+
+  @override
+  String get unableToOpenLink => 'تعذّر فتح الرابط';
+
+  @override
   String get errorNetwork => 'لا يوجد اتصال بالإنترنت';
 
   @override
