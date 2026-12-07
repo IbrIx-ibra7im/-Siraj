@@ -788,6 +788,42 @@ abstract class AppLocalizations {
   /// **'Notifications'**
   String get notificationsTitle;
 
+  /// No description provided for @refreshNotificationsBtn.
+  ///
+  /// In en, this message translates to:
+  /// **'Refresh Notifications'**
+  String get refreshNotificationsBtn;
+
+  /// No description provided for @markAllReadBtn.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark all as read'**
+  String get markAllReadBtn;
+
+  /// No description provided for @noNotificationsYet.
+  ///
+  /// In en, this message translates to:
+  /// **'No notifications yet'**
+  String get noNotificationsYet;
+
+  /// No description provided for @notificationsUpdated.
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications updated'**
+  String get notificationsUpdated;
+
+  /// No description provided for @notificationsSyncSource.
+  ///
+  /// In en, this message translates to:
+  /// **'Synced from GitHub · Cached in Hive'**
+  String get notificationsSyncSource;
+
+  /// No description provided for @openLinkBtn.
+  ///
+  /// In en, this message translates to:
+  /// **'Open Link'**
+  String get openLinkBtn;
+
   /// No description provided for @sampleNotificationReminderTitle.
   ///
   /// In en, this message translates to:

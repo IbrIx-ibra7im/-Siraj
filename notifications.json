@@ -1,0 +1,22 @@
+[
+  {
+    "id": "notif-welcome-v110",
+    "type": "update",
+    "title_ar": "أهلاً بك في سراج الإصدار 1.1.0",
+    "title_en": "Welcome to Siraj v1.1.0",
+    "body_ar": "تمت إضافة تشغيل مقاطع الفيديو داخل التطبيق (51 مقطعاً) وميزة كتابة الكلمة في الناطق!",
+    "body_en": "Added in-app playback for all 51 video clips and type-to-pronounce in Speak Studio!",
+    "date": "2026-12-07",
+    "action_url": "https://github.com/IbrIx-ibra7im/-Siraj/releases/latest"
+  },
+  {
+    "id": "notif-offline-hive",
+    "type": "info",
+    "title_ar": "التعلم دون إنترنت جاهز",
+    "title_en": "Offline Learning Ready",
+    "body_ar": "جميع الدروس والقاموس والملفات الصوتية محفوظة محلياً في قاعدة بيانات Hive.",
+    "body_en": "All lessons, dictionary entries, and audio files are stored locally in Hive.",
+    "date": "2026-12-07",
+    "action_url": ""
+  }
+]

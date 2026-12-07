@@ -7,10 +7,12 @@ import 'package:hive_flutter/hive_flutter.dart';
 import 'package:my_app/core/config/supabase_config.dart';
 import 'package:my_app/data/local/hive_audio_service.dart';
 import 'package:my_app/data/local/hive_boxes.dart';
+import 'package:my_app/data/models/app_notification.dart';
 import 'package:my_app/data/models/user_profile_model.dart';
 import 'package:my_app/data/repositories/dictionary_repository.dart';
 import 'package:my_app/data/repositories/lesson_repository.dart';
 import 'package:my_app/data/repositories/profile_repository.dart';
+import 'package:my_app/data/services/notification_service.dart';
 import 'package:my_app/data/services/update_service.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
@@ -488,4 +490,83 @@ final autoCheckUpdatesProvider =
 
 final currentAppVersionProvider = FutureProvider<String>((ref) {
   return ref.read(updateServiceProvider).getCurrentVersion();
+});
+
+final notificationServiceProvider = Provider<NotificationService>((ref) {
+  return NotificationService(
+    notificationsBox: HiveBoxes.notifications,
+    settingsBox: ref.read(settingsBoxProvider),
+  );
+});
+
+class NotificationsState {
+  const NotificationsState({
+    required this.items,
+    required this.readIds,
+    this.loading = false,
+  });
+
+  final List<AppNotification> items;
+  final Set<String> readIds;
+  final bool loading;
+
+  int get unreadCount =>
+      items.where((item) => !readIds.contains(item.id)).length;
+
+  NotificationsState copyWith({
+    List<AppNotification>? items,
+    Set<String>? readIds,
+    bool? loading,
+  }) {
+    return NotificationsState(
+      items: items ?? this.items,
+      readIds: readIds ?? this.readIds,
+      loading: loading ?? this.loading,
+    );
+  }
+}
+
+class NotificationsController extends StateNotifier<NotificationsState> {
+  NotificationsController(this._service, this._isOnline)
+      : super(
+          NotificationsState(
+            items: _service.getCachedNotifications(),
+            readIds: _service.getReadIds(),
+          ),
+        );
+
+  final NotificationService _service;
+  final bool Function() _isOnline;
+
+  Future<bool> refresh() async {
+    state = state.copyWith(loading: true);
+    final ok = await _service.refreshFromGitHub(isOnline: _isOnline());
+    state = state.copyWith(
+      items: _service.getCachedNotifications(),
+      readIds: _service.getReadIds(),
+      loading: false,
+    );
+    return ok;
+  }
+
+  Future<void> markAsRead(String id) async {
+    final updated = Set<String>.from(state.readIds)..add(id);
+    state = state.copyWith(readIds: updated);
+    await _service.markAsRead(id);
+  }
+
+  Future<void> markAllAsRead() async {
+    final updated = Set<String>.from(state.readIds)
+      ..addAll(state.items.map((e) => e.id));
+    state = state.copyWith(readIds: updated);
+    await _service.markAllAsRead();
+  }
+}
+
+final notificationsProvider =
+    StateNotifierProvider<NotificationsController, NotificationsState>((ref) {
+  return NotificationsController(
+    ref.read(notificationServiceProvider),
+    () => ref.read(isOnlineProvider),
+  );
 });

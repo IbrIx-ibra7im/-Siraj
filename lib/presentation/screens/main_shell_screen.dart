@@ -26,7 +26,17 @@ class _MainShellScreenState extends ConsumerState<MainShellScreen> {
   @override
   void initState() {
     super.initState();
-    WidgetsBinding.instance.addPostFrameCallback((_) => _runSilentUpdateCheck());
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      _runSilentUpdateCheck();
+      _refreshNotificationsSilently();
+    });
+  }
+
+  Future<void> _refreshNotificationsSilently() async {
+    if (!mounted) return;
+    if (ref.read(isOnlineProvider)) {
+      await ref.read(notificationsProvider.notifier).refresh();
+    }
   }
 
   /// Silently checks GitHub Releases on startup when enabled and online.

@@ -7,6 +7,7 @@ import 'package:my_app/l10n/l10n_extension.dart';
 import 'package:my_app/presentation/providers/app_providers.dart';
 import 'package:my_app/presentation/screens/lessons_hub_screen.dart';
 import 'package:my_app/presentation/screens/main_shell_screen.dart';
+import 'package:my_app/presentation/screens/notifications_screen.dart';
 import 'package:my_app/presentation/screens/quiz_screen.dart';
 import 'package:my_app/presentation/screens/video_lessons_screen.dart';
 import 'package:my_app/presentation/widgets/offline_banner.dart';
@@ -45,6 +46,7 @@ class _HomeDashboardScreenState extends ConsumerState<HomeDashboardScreen> {
     final lessons = repo.getLessons();
     final videosCount = repo.getVideos().length;
     final isOnline = ref.watch(isOnlineProvider);
+    final notifState = ref.watch(notificationsProvider);
 
     final todayStr = formatDate(DateTime.now(), locale);
     final pctStr = formatNumber(progress.dailyProgressPercent, locale);
@@ -73,6 +75,21 @@ class _HomeDashboardScreenState extends ConsumerState<HomeDashboardScreen> {
           const Padding(
             padding: EdgeInsetsDirectional.only(end: 6),
             child: Center(child: OfflineStatusChip()),
+          ),
+          IconButton(
+            icon: Badge.count(
+              count: notifState.unreadCount,
+              isLabelVisible: notifState.unreadCount > 0,
+              child: const Icon(Icons.notifications_outlined),
+            ),
+            tooltip: context.l10n.notificationsTitle,
+            onPressed: () {
+              Navigator.of(context).push(
+                MaterialPageRoute<void>(
+                  builder: (_) => const NotificationsScreen(),
+                ),
+              );
+            },
           ),
           IconButton(
             icon: const Icon(Icons.settings_outlined),
@@ -426,35 +443,61 @@ class _HomeDashboardScreenState extends ConsumerState<HomeDashboardScreen> {
               ),
             ),
 
-          // Bilingual Notifications Preview
+          // Live GitHub Notifications Preview
           Card(
             child: Padding(
               padding: const EdgeInsetsDirectional.all(16),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(
-                    context.l10n.notificationsTitle,
-                    style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                          fontWeight: FontWeight.bold,
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      Text(
+                        context.l10n.notificationsTitle,
+                        style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                              fontWeight: FontWeight.bold,
+                            ),
+                      ),
+                      TextButton(
+                        onPressed: () {
+                          Navigator.of(context).push(
+                            MaterialPageRoute<void>(
+                              builder: (_) => const NotificationsScreen(),
+                            ),
+                          );
+                        },
+                        child: Text(context.l10n.refreshNotificationsBtn),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 6),
+                  if (notifState.items.isEmpty)
+                    Text(context.l10n.noNotificationsYet)
+                  else
+                    for (final n in notifState.items.take(2))
+                      ListTile(
+                        contentPadding: EdgeInsetsDirectional.zero,
+                        leading: Icon(
+                          Icons.notifications_active,
+                          color: notifState.readIds.contains(n.id)
+                              ? Colors.grey
+                              : AppTheme.primaryIndigo,
                         ),
-                  ),
-                  const SizedBox(height: 8),
-                  ListTile(
-                    contentPadding: EdgeInsetsDirectional.zero,
-                    leading: const Icon(Icons.notifications_active,
-                        color: AppTheme.primaryIndigo),
-                    title: Text(context.l10n.sampleNotificationReminderTitle),
-                    subtitle: Text(context.l10n.sampleNotificationReminderBody),
-                  ),
-                  const Divider(),
-                  ListTile(
-                    contentPadding: EdgeInsetsDirectional.zero,
-                    leading: const Icon(Icons.offline_pin,
-                        color: AppTheme.accentTeal),
-                    title: Text(context.l10n.sampleNotificationStreakTitle),
-                    subtitle: Text(context.l10n.sampleNotificationStreakBody),
-                  ),
+                        title: Text(n.titleFor(locale)),
+                        subtitle: Text(
+                          n.bodyFor(locale),
+                          maxLines: 2,
+                          overflow: TextOverflow.ellipsis,
+                        ),
+                        onTap: () {
+                          Navigator.of(context).push(
+                            MaterialPageRoute<void>(
+                              builder: (_) => const NotificationsScreen(),
+                            ),
+                          );
+                        },
+                      ),
                 ],
               ),
             ),

@@ -389,6 +389,24 @@ class AppLocalizationsEn extends AppLocalizations {
   String get notificationsTitle => 'Notifications';
 
   @override
+  String get refreshNotificationsBtn => 'Refresh Notifications';
+
+  @override
+  String get markAllReadBtn => 'Mark all as read';
+
+  @override
+  String get noNotificationsYet => 'No notifications yet';
+
+  @override
+  String get notificationsUpdated => 'Notifications updated';
+
+  @override
+  String get notificationsSyncSource => 'Synced from GitHub · Cached in Hive';
+
+  @override
+  String get openLinkBtn => 'Open Link';
+
+  @override
   String get sampleNotificationReminderTitle => 'Daily Study Reminder';
 
   @override

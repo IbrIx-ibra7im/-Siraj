@@ -388,6 +388,24 @@ class AppLocalizationsAr extends AppLocalizations {
   String get notificationsTitle => 'الإشعارات';
 
   @override
+  String get refreshNotificationsBtn => 'تحديث الإشعارات';
+
+  @override
+  String get markAllReadBtn => 'تحديد الكل كمقروء';
+
+  @override
+  String get noNotificationsYet => 'لا توجد إشعارات حالياً';
+
+  @override
+  String get notificationsUpdated => 'تم تحديث الإشعارات';
+
+  @override
+  String get notificationsSyncSource => 'مُزامن من GitHub · محفوظ في Hive';
+
+  @override
+  String get openLinkBtn => 'فتح الرابط';
+
+  @override
   String get sampleNotificationReminderTitle => 'تذكير المذاكرة اليومي';
 
   @override

@@ -17,9 +17,11 @@ import 'package:my_app/data/models/app_release_info.dart';
 import 'package:my_app/data/models/vocab_model.dart';
 import 'package:my_app/data/repositories/dictionary_repository.dart';
 import 'package:my_app/data/repositories/lesson_repository.dart';
+import 'package:my_app/data/services/notification_service.dart';
 import 'package:my_app/data/services/update_service.dart';
 import 'package:my_app/l10n/app_localizations.dart';
 import 'package:my_app/presentation/providers/app_providers.dart';
+import 'package:my_app/presentation/screens/notifications_screen.dart';
 import 'package:my_app/presentation/screens/pronunciation_studio_screen.dart';
 import 'package:my_app/presentation/screens/video_lessons_screen.dart';
 import 'package:my_app/presentation/widgets/in_app_youtube_player.dart';
@@ -430,6 +432,81 @@ void main() {
     expect(find.text('تفاحة'), findsOneWidget);
   });
 
+  test('NotificationService fetches GitHub JSON, caches in Hive & tracks read',
+      () async {
+    final mockList = [
+      {
+        'id': 'notif-gh-1',
+        'type': 'lesson',
+        'title_ar': 'درس جديد من GitHub',
+        'title_en': 'New Lesson from GitHub',
+        'body_ar': 'تم نشر درس جديد الآن.',
+        'body_en': 'A new lesson is now live.',
+        'date': '2026-12-08',
+        'action_url': '',
+      }
+    ];
+    final svc = NotificationService(
+      notificationsBox: HiveBoxes.notifications,
+      settingsBox: HiveBoxes.settings,
+      httpClient: MockClient(
+        (_) async => http.Response.bytes(
+          utf8.encode(jsonEncode(mockList)),
+          200,
+          headers: {'content-type': 'application/json; charset=utf-8'},
+        ),
+      ),
+    );
+
+    final ok = await svc.refreshFromGitHub(isOnline: true);
+    expect(ok, isTrue);
+
+    final items = svc.getCachedNotifications();
+    expect(items.length, 1);
+    expect(items.first.titleFor('ar'), 'درس جديد من GitHub');
+
+    await svc.markAsRead('notif-gh-1');
+    expect(svc.getReadIds(), contains('notif-gh-1'));
+  });
+
+  testWidgets('NotificationsScreen renders cached notifications and marks read',
+      (tester) async {
+    final svc = NotificationService(
+      notificationsBox: HiveBoxes.notifications,
+      settingsBox: HiveBoxes.settings,
+      httpClient: MockClient(
+        (_) async => http.Response('[]', 200),
+      ),
+    );
+
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          isOnlineProvider.overrideWith(
+            (ref) => ConnectivityController(
+              ref.read(settingsBoxProvider),
+              listenPlatform: false,
+            ),
+          ),
+          notificationServiceProvider.overrideWithValue(svc),
+        ],
+        child: MaterialApp(
+          locale: const Locale('ar'),
+          supportedLocales: AppLocalizations.supportedLocales,
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          home: const NotificationsScreen(),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.text('الإشعارات'), findsOneWidget);
+    expect(find.text('أهلاً بك في سراج'), findsOneWidget);
+    await tester.tap(find.byIcon(Icons.done_all));
+    await tester.pumpAndSettle();
+    expect(svc.getReadIds(), contains('notif-welcome-v110'));
+  });
+
   testWidgets('App onboarding, guest entry, and instant RTL/LTR switch',
       (tester) async {
     await tester.pumpWidget(
@@ -455,6 +532,15 @@ void main() {
                 (_) async => http.Response('{"tag_name":"v1.0.0"}', 200),
               ),
               currentVersionLoader: () async => '1.0.0',
+            ),
+          ),
+          notificationServiceProvider.overrideWithValue(
+            NotificationService(
+              notificationsBox: HiveBoxes.notifications,
+              settingsBox: HiveBoxes.settings,
+              httpClient: MockClient(
+                (_) async => http.Response('[]', 500),
+              ),
             ),
           ),
         ],
