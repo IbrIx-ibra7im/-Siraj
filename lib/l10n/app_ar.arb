@@ -195,7 +195,7 @@
   "settingsAudioPath": "الإعدادات › الصوت واللغة",
   "appLanguage": "لغة التطبيق",
   "instantSwitchTitle": "تطبيق فوري",
-  "instantSwitchDesc": "تتغير اللغة والاتجاه فوراً دون إعادة تشغيل التطبيق، وتُحفظ محلياً في Hive وتُزامن مع حسابك.",
+  "instantSwitchDesc": "تتغير اللغة والاتجاه فوراً دون إعادة تشغيل التطبيق، وتُحفظ محلياً في Hive.",
   "explanationLanguage": "لغة الشرح",
   "audioLanguage": "لغة الصوت التعليمي",
   "englishAccent": "لهجة النطق الإنجليزي",

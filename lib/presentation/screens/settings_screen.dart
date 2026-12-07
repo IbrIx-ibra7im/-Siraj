@@ -73,7 +73,6 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
     final isArabic = currentLocale.languageCode == 'ar';
     final settings = ref.watch(learningSettingsProvider);
     final settingsCtrl = ref.read(learningSettingsProvider.notifier);
-    final profile = ref.watch(userProfileProvider);
     final simulatedOffline =
         ref.read(isOnlineProvider.notifier).simulatedOffline;
     final audioStats = ref.watch(audioCacheStatsProvider);
@@ -156,28 +155,9 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                     ),
                   ),
                   const SizedBox(height: 12),
-                  Wrap(
-                    spacing: 8,
-                    runSpacing: 8,
-                    children: [
-                      Chip(
-                        avatar: const Icon(Icons.save, size: 16),
-                        label: Text(context.l10n.savedLocally),
-                      ),
-                      Chip(
-                        avatar: Icon(
-                          profile.syncedWithCloud
-                              ? Icons.cloud_done
-                              : Icons.sync,
-                          size: 16,
-                        ),
-                        label: Text(
-                          profile.syncedWithCloud
-                              ? context.l10n.syncedToAccount
-                              : context.l10n.pendingSync,
-                        ),
-                      ),
-                    ],
+                  Chip(
+                    avatar: const Icon(Icons.save, size: 16),
+                    label: Text(context.l10n.savedLocally),
                   ),
                 ],
               ),

@@ -1199,7 +1199,7 @@ abstract class AppLocalizations {
   /// No description provided for @instantSwitchDesc.
   ///
   /// In en, this message translates to:
-  /// **'Language and direction change immediately without restarting the app. Saved locally in Hive and synced to your account.'**
+  /// **'Language and direction change immediately without restarting the app. Saved locally in Hive.'**
   String get instantSwitchDesc;
 
   /// No description provided for @explanationLanguage.

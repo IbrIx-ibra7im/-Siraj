@@ -55,14 +55,11 @@ class _HomeDashboardScreenState extends ConsumerState<HomeDashboardScreen> {
   @override
   Widget build(BuildContext context) {
     final locale = ref.watch(localeProvider).languageCode;
-    final profile = ref.watch(userProfileProvider);
     final progress = ref.watch(progressProvider);
     final audioStats = ref.watch(audioCacheStatsProvider);
     final lessons = ref.read(lessonRepositoryProvider).getLessons();
     final isOnline = ref.watch(isOnlineProvider);
 
-    final displayName =
-        profile.isGuest ? context.l10n.guestUser : profile.displayName;
     final todayStr = formatDate(DateTime.now(), locale);
     final pctStr = formatNumber(progress.dailyProgressPercent, locale);
 
@@ -94,7 +91,7 @@ class _HomeDashboardScreenState extends ConsumerState<HomeDashboardScreen> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    context.l10n.dashboardGreeting(displayName),
+                    context.l10n.welcomeToUniMate,
                     style: Theme.of(context).textTheme.headlineSmall?.copyWith(
                           fontWeight: FontWeight.bold,
                         ),

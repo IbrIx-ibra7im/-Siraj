@@ -243,7 +243,7 @@
   "settingsAudioPath": "Settings › Audio & Language",
   "appLanguage": "App language",
   "instantSwitchTitle": "Instant switch",
-  "instantSwitchDesc": "Language and direction change immediately without restarting the app. Saved locally in Hive and synced to your account.",
+  "instantSwitchDesc": "Language and direction change immediately without restarting the app. Saved locally in Hive.",
   "explanationLanguage": "Explanation language",
   "audioLanguage": "Educational audio language",
   "englishAccent": "English pronunciation accent",

@@ -595,7 +595,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get instantSwitchDesc =>
-      'تتغير اللغة والاتجاه فوراً دون إعادة تشغيل التطبيق، وتُحفظ محلياً في Hive وتُزامن مع حسابك.';
+      'تتغير اللغة والاتجاه فوراً دون إعادة تشغيل التطبيق، وتُحفظ محلياً في Hive.';
 
   @override
   String get explanationLanguage => 'لغة الشرح';

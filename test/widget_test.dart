@@ -267,8 +267,9 @@ void main() {
     });
     final svc = UpdateService(
       httpClient: client,
-      currentVersionLoader: () async => '1.0.0',
+      currentVersionLoader: () async => '1.0.0+1',
     );
+    expect(await svc.getCurrentVersion(), '1.0.0');
     final res = await svc.checkForUpdate(isOnline: true);
     expect(res.status, UpdateStatus.updateAvailable);
     expect(res.releaseInfo?.version, '1.1.0');

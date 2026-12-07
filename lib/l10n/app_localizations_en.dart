@@ -596,7 +596,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get instantSwitchDesc =>
-      'Language and direction change immediately without restarting the app. Saved locally in Hive and synced to your account.';
+      'Language and direction change immediately without restarting the app. Saved locally in Hive.';
 
   @override
   String get explanationLanguage => 'Explanation language';

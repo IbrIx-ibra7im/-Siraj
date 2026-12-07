@@ -44,20 +44,17 @@ class UpdateService {
         'https://api.github.com/repos/$owner/$repo/releases/latest',
       );
 
-  /// Reads the installed application version (`version+build` or `version`)
+  /// Reads the installed application version (`Major.Minor.Patch`, without `+build`)
   /// using `package_info_plus`.
   Future<String> getCurrentVersion() async {
     if (_currentVersionLoader != null) {
-      return AppReleaseInfo.cleanVersion(await _currentVersionLoader());
+      final loaded = await _currentVersionLoader();
+      return AppReleaseInfo.cleanVersion(loaded.split('+').first);
     }
     try {
       final info = await PackageInfo.fromPlatform();
-      final v = info.version.trim();
-      final b = info.buildNumber.trim();
-      if (b.isNotEmpty && b != '0') {
-        return AppReleaseInfo.cleanVersion('$v+$b');
-      }
-      return AppReleaseInfo.cleanVersion(v);
+      final v = info.version.trim().split('+').first;
+      return AppReleaseInfo.cleanVersion(v.isEmpty ? '1.0.0' : v);
     } catch (_) {
       return '1.0.0';
     }
