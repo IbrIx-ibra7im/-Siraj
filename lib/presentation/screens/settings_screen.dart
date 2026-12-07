@@ -5,6 +5,7 @@ import 'package:my_app/core/utils/bidi_utils.dart';
 import 'package:my_app/data/services/update_service.dart';
 import 'package:my_app/l10n/l10n_extension.dart';
 import 'package:my_app/presentation/providers/app_providers.dart';
+import 'package:my_app/presentation/widgets/speaker_voice_selector.dart';
 import 'package:my_app/presentation/widgets/update_dialog.dart';
 
 /// Matches Settings mockups on Page 4 (Language RTL/LTR) and Page 13 (Audio & Language),
@@ -251,6 +252,8 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                       ),
                     ],
                   ),
+                  const Divider(height: 24),
+                  const SpeakerVoiceSelector(),
                   const Divider(height: 24),
                   SwitchListTile(
                     contentPadding: EdgeInsetsDirectional.zero,

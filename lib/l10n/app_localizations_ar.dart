@@ -212,6 +212,33 @@ class AppLocalizationsAr extends AppLocalizations {
       '٣. راجع الكلمات الأساسية بالأسفل مع النطق دون إنترنت.';
 
   @override
+  String get videoNotesSectionTitle => 'كلمات هذا المقطع (مرجع المذاكرة)';
+
+  @override
+  String get videoWordEnHint => 'اكتب كلمة أو جملة من الفيديو...';
+
+  @override
+  String get videoMeaningArHint => 'المعنى بالعربية أو ملاحظة (اختياري)...';
+
+  @override
+  String get saveVideoWordBtn => 'حفظ في مرجع المذاكرة';
+
+  @override
+  String get videoStudyRefTitle => 'مرجع كلمات الفيديو';
+
+  @override
+  String get noSavedVideoWordsYet =>
+      'لا توجد كلمات محفوظة لهذا المقطع بعد. أضف الكلمات أثناء المشاهدة للمراجعة!';
+
+  @override
+  String get wordSavedToast => 'تم حفظ الكلمة في مرجع المذاكرة';
+
+  @override
+  String savedWordsCountLabel(String count) {
+    return '$count كلمة محفوظة';
+  }
+
+  @override
   String get speakStudioTitle => 'استوديو النطق';
 
   @override
@@ -799,6 +826,33 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get englishAccent => 'لهجة النطق الإنجليزي';
+
+  @override
+  String get speakerVoiceTitle => 'صوت الناطق (بنت / ولد)';
+
+  @override
+  String get femaleSpeakerLabel => 'بنت';
+
+  @override
+  String get maleSpeakerLabel => 'ولد';
+
+  @override
+  String get voiceFemaleCalm => 'سارة · بنت هادئ';
+
+  @override
+  String get voiceFemaleClear => 'لينا · بنت واضح';
+
+  @override
+  String get voiceMaleDeep => 'عمر · ولد رزين';
+
+  @override
+  String get voiceMaleClear => 'آدم · ولد واضح';
+
+  @override
+  String get previewVoiceBtn => 'معاينة الصوت';
+
+  @override
+  String get voicePreviewSample => 'Hello, welcome to Siraj!';
 
   @override
   String get readArabicExplanationTitle => 'قراءة الشرح العربي صوتياً';

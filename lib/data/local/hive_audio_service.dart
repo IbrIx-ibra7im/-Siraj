@@ -6,6 +6,7 @@ import 'package:http/http.dart' as http;
 import 'package:my_app/core/utils/wav_synthesizer.dart';
 import 'package:my_app/data/local/offline_seed_data.dart';
 import 'package:my_app/data/models/audio_cache_entry.dart';
+import 'package:my_app/data/models/speaker_voice.dart';
 
 enum AudioPlaybackOrigin {
   hiveDownloadedFile,
@@ -43,6 +44,10 @@ class AudioCacheStats {
 abstract class TtsEngine {
   Future<bool> isLanguageAvailable(String locale);
   Future<void> setLanguage(String locale);
+  Future<void> configureVoice({
+    required String locale,
+    required SpeakerVoice voice,
+  }) async {}
   Future<void> speak(String text);
   Future<void> stop();
 }
@@ -51,6 +56,57 @@ class FlutterTtsEngine implements TtsEngine {
   FlutterTtsEngine() : _tts = FlutterTts();
 
   final FlutterTts _tts;
+
+  static const _femaleHints = [
+    'female',
+    'woman',
+    'girl',
+    'samantha',
+    'karen',
+    'zira',
+    'aria',
+    'jenny',
+    'fiona',
+    'serena',
+    'victoria',
+    'susan',
+    'libby',
+    'sonia',
+    'hoda',
+    'salma',
+    'amira',
+    'laila',
+    'sara',
+    '-f-',
+    '_f_',
+    '-sfg',
+    '-tpf',
+    '-tpc',
+    '-iom',
+  ];
+
+  static const _maleHints = [
+    'male',
+    'man',
+    'boy',
+    'daniel',
+    'david',
+    'alex',
+    'guy',
+    'ryan',
+    'george',
+    'oliver',
+    'mark',
+    'thomas',
+    'tariq',
+    'majed',
+    'naayf',
+    '-m-',
+    '_m_',
+    '-iol',
+    '-iob',
+    '-tpd',
+  ];
 
   @override
   Future<bool> isLanguageAvailable(String locale) async {
@@ -67,6 +123,46 @@ class FlutterTtsEngine implements TtsEngine {
   @override
   Future<void> setLanguage(String locale) async {
     await _tts.setLanguage(locale);
+  }
+
+  @override
+  Future<void> configureVoice({
+    required String locale,
+    required SpeakerVoice voice,
+  }) async {
+    try {
+      await _tts.setPitch(voice.pitch);
+      await _tts.setSpeechRate(voice.rate);
+      final rawVoices = await _tts.getVoices;
+      if (rawVoices is List) {
+        final langPrefix = locale.split('-').first.toLowerCase();
+        final matching = rawVoices.whereType<Map>().where((v) {
+          final vLocale = (v['locale'] ?? '').toString().toLowerCase();
+          return vLocale.startsWith(langPrefix);
+        }).toList();
+
+        if (matching.isNotEmpty) {
+          final hints = voice.isFemale ? _femaleHints : _maleHints;
+          final gendered = matching.where((v) {
+            final name = (v['name'] ?? '').toString().toLowerCase();
+            final gender = (v['gender'] ?? '').toString().toLowerCase();
+            if (voice.isFemale && gender == 'female') return true;
+            if (!voice.isFemale && gender == 'male') return true;
+            return hints.any((h) => name.contains(h));
+          }).toList();
+
+          final pool = gendered.isNotEmpty ? gendered : matching;
+          final chosen = pool[voice.variantIndex % pool.length];
+          final name = chosen['name']?.toString();
+          final vLocale = chosen['locale']?.toString();
+          if (name != null && vLocale != null) {
+            await _tts.setVoice({'name': name, 'locale': vLocale});
+          }
+        }
+      }
+    } catch (_) {
+      // Fallback safely to pitch/rate only if device does not expose voices.
+    }
   }
 
   @override
@@ -122,14 +218,19 @@ class HiveAudioService {
   final TtsEngine _tts;
   final BinaryAudioPlayer _binaryPlayer;
   final http.Client _httpClient;
+  SpeakerVoice activeVoice = SpeakerVoice.femaleCalm;
 
   static String buildKey({
     required String lang,
     required String accent,
     required String text,
+    String voiceId = '',
   }) {
     final normalized = text.trim().toLowerCase().replaceAll(RegExp(r'\s+'), '_');
-    return '${lang}_$accent:$normalized';
+    if (voiceId.isEmpty) {
+      return '${lang}_$accent:$normalized';
+    }
+    return '${lang}_${accent}_$voiceId:$normalized';
   }
 
   bool hasCachedAudio({
@@ -169,8 +270,15 @@ class HiveAudioService {
     required String accent,
     String? remoteUrl,
     bool isOnline = true,
+    SpeakerVoice? voice,
   }) async {
-    final key = buildKey(lang: lang, accent: accent, text: text);
+    final effectiveVoice = voice ?? activeVoice;
+    final key = buildKey(
+      lang: lang,
+      accent: accent,
+      text: text,
+      voiceId: voice == null ? '' : effectiveVoice.id,
+    );
     final existingBytes = _audioFilesBox.get(key);
     final existingMeta = getMeta(key);
     if (existingBytes != null &&
@@ -198,7 +306,11 @@ class HiveAudioService {
       }
     }
 
-    bytes ??= WavSynthesizer.synthesizeWordAudio(text, accent: accent);
+    bytes ??= WavSynthesizer.synthesizeWordAudio(
+      text,
+      accent: accent,
+      baseFreqOverride: effectiveVoice.baseFrequencyHz,
+    );
 
     final entry = AudioCacheEntry(
       key: key,
@@ -221,6 +333,7 @@ class HiveAudioService {
     required bool british,
     String? remoteUrl,
     bool isOnline = true,
+    SpeakerVoice? voice,
   }) async {
     final accent = british ? 'uk' : 'us';
     final locale = british ? 'en-GB' : 'en-US';
@@ -231,6 +344,7 @@ class HiveAudioService {
       ttsLocale: locale,
       remoteUrl: remoteUrl,
       isOnline: isOnline,
+      voice: voice ?? activeVoice,
     );
   }
 
@@ -238,6 +352,7 @@ class HiveAudioService {
     String text, {
     String? remoteUrl,
     bool isOnline = true,
+    SpeakerVoice? voice,
   }) async {
     return _playOrSpeak(
       text: text,
@@ -246,6 +361,7 @@ class HiveAudioService {
       ttsLocale: 'ar-SA',
       remoteUrl: remoteUrl,
       isOnline: isOnline,
+      voice: voice ?? activeVoice,
     );
   }
 
@@ -256,6 +372,7 @@ class HiveAudioService {
     required String ttsLocale,
     String? remoteUrl,
     required bool isOnline,
+    required SpeakerVoice voice,
   }) async {
     final key = buildKey(lang: lang, accent: accent, text: text);
     final existingBytes = _audioFilesBox.get(key);
@@ -276,12 +393,13 @@ class HiveAudioService {
       }
     }
 
-    // 2. Check TTS availability (per PDF p.13 recommendation) and speak immediately.
+    // 2. Check TTS availability (per PDF p.13 recommendation) and speak immediately with selected voice.
     var ttsPlayed = false;
     try {
       final available = await _tts.isLanguageAvailable(ttsLocale);
       if (available) {
         await _tts.setLanguage(ttsLocale);
+        await _tts.configureVoice(locale: ttsLocale, voice: voice);
         await _tts.speak(text);
         ttsPlayed = true;
       }
@@ -296,8 +414,15 @@ class HiveAudioService {
       accent: accent,
       remoteUrl: remoteUrl,
       isOnline: isOnline,
+      voice: voice,
     );
-    final bytes = _audioFilesBox.get(key);
+    final voiceKey = buildKey(
+      lang: lang,
+      accent: accent,
+      text: text,
+      voiceId: voice.id,
+    );
+    final bytes = _audioFilesBox.get(voiceKey) ?? _audioFilesBox.get(key);
 
     if (ttsPlayed) {
       return AudioPlaybackResult(

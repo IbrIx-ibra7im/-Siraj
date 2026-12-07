@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:my_app/core/theme/app_theme.dart';
 import 'package:my_app/core/utils/bidi_utils.dart';
 import 'package:my_app/data/models/video_lesson_model.dart';
+import 'package:my_app/data/models/video_word_note.dart';
 import 'package:my_app/l10n/l10n_extension.dart';
 import 'package:my_app/presentation/providers/app_providers.dart';
 import 'package:my_app/presentation/widgets/in_app_youtube_player.dart';
@@ -71,6 +72,21 @@ class _VideoLessonsScreenState extends ConsumerState<VideoLessonsScreen> {
         ),
         title: Text(context.l10n.videoClipsTitle),
         actions: [
+          IconButton(
+            icon: Badge.count(
+              count: ref.watch(videoNotesProvider).length,
+              isLabelVisible: ref.watch(videoNotesProvider).isNotEmpty,
+              child: const Icon(Icons.bookmarks_outlined),
+            ),
+            tooltip: context.l10n.videoStudyRefTitle,
+            onPressed: () {
+              Navigator.of(context).push(
+                MaterialPageRoute<void>(
+                  builder: (_) => const VideoStudyReferenceScreen(),
+                ),
+              );
+            },
+          ),
           if (isOnline)
             IconButton(
               icon: _refreshing
@@ -326,11 +342,57 @@ class VideoDetailScreen extends ConsumerStatefulWidget {
 
 class _VideoDetailScreenState extends ConsumerState<VideoDetailScreen> {
   late VideoLesson _currentVideo;
+  final _wordEnCtrl = TextEditingController();
+  final _meaningArCtrl = TextEditingController();
 
   @override
   void initState() {
     super.initState();
     _currentVideo = widget.video;
+  }
+
+  @override
+  void dispose() {
+    _wordEnCtrl.dispose();
+    _meaningArCtrl.dispose();
+    super.dispose();
+  }
+
+  Future<void> _saveVideoWord() async {
+    final wordEn = _wordEnCtrl.text.trim();
+    if (wordEn.isEmpty) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text(context.l10n.enterWordPrompt)),
+      );
+      return;
+    }
+
+    var meaningAr = _meaningArCtrl.text.trim();
+    if (meaningAr.isEmpty) {
+      final isOnline = ref.read(isOnlineProvider);
+      final lookup = await ref
+          .read(dictionaryRepositoryProvider)
+          .lookupWord(wordEn, isOnline: isOnline);
+      if (lookup.vocab != null) {
+        meaningAr = lookup.vocab!.translationAr;
+      }
+    }
+
+    _wordEnCtrl.clear();
+    _meaningArCtrl.clear();
+    if (mounted) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text(context.l10n.wordSavedToast)),
+      );
+    }
+
+    await ref.read(videoNotesProvider.notifier).addNote(
+          videoId: _currentVideo.videoId,
+          videoTitle: _currentVideo.title,
+          wordEn: wordEn,
+          meaningAr: meaningAr,
+        );
+    await ref.read(progressProvider.notifier).addDailyProgress(2, xpDelta: 5);
   }
 
   Future<void> _launchExternalVideo(BuildContext context) async {
@@ -477,6 +539,118 @@ class _VideoDetailScreenState extends ConsumerState<VideoDetailScreen> {
             ],
           ),
           const SizedBox(height: 16),
+
+          // Video Study Reference Notes Card (Write & Save Words from Video)
+          () {
+            final allNotes = ref.watch(videoNotesProvider);
+            final clipNotes = allNotes
+                .where((n) => n.videoId == _currentVideo.videoId)
+                .toList();
+
+            return Card(
+              child: Padding(
+                padding: const EdgeInsetsDirectional.all(16),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        Expanded(
+                          child: Text(
+                            context.l10n.videoNotesSectionTitle,
+                            style: Theme.of(context)
+                                .textTheme
+                                .titleMedium
+                                ?.copyWith(
+                                  fontWeight: FontWeight.bold,
+                                  color: AppTheme.primaryIndigo,
+                                ),
+                          ),
+                        ),
+                        TextButton.icon(
+                          onPressed: () {
+                            Navigator.of(context).push(
+                              MaterialPageRoute<void>(
+                                builder: (_) =>
+                                    const VideoStudyReferenceScreen(),
+                              ),
+                            );
+                          },
+                          icon: const Icon(Icons.bookmarks_outlined, size: 18),
+                          label: Text(
+                            context.l10n.savedWordsCountLabel(
+                              formatNumber(allNotes.length, locale),
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                    const SizedBox(height: 10),
+                    TextField(
+                      controller: _wordEnCtrl,
+                      textDirection: TextDirection.ltr,
+                      decoration: InputDecoration(
+                        hintText: context.l10n.videoWordEnHint,
+                        prefixIcon: const Icon(Icons.edit_note),
+                        filled: true,
+                        fillColor: AppTheme.surfaceBg,
+                        border: OutlineInputBorder(
+                          borderRadius: BorderRadius.circular(12),
+                        ),
+                      ),
+                    ),
+                    const SizedBox(height: 8),
+                    TextField(
+                      controller: _meaningArCtrl,
+                      decoration: InputDecoration(
+                        hintText: context.l10n.videoMeaningArHint,
+                        prefixIcon: const Icon(Icons.translate),
+                        filled: true,
+                        fillColor: AppTheme.surfaceBg,
+                        border: OutlineInputBorder(
+                          borderRadius: BorderRadius.circular(12),
+                        ),
+                      ),
+                    ),
+                    const SizedBox(height: 10),
+                    FilledButton.icon(
+                      onPressed: _saveVideoWord,
+                      icon: const Icon(Icons.bookmark_add),
+                      label: Text(context.l10n.saveVideoWordBtn),
+                    ),
+                    const SizedBox(height: 12),
+                    if (clipNotes.isEmpty)
+                      Text(
+                        context.l10n.noSavedVideoWordsYet,
+                        style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                              color: Colors.grey.shade600,
+                            ),
+                      )
+                    else
+                      for (final note in clipNotes)
+                        _VideoWordNoteTile(
+                          note: note,
+                          onSpeak: () async {
+                            await audioSvc.speakEnglish(
+                              note.wordEn,
+                              british: settings.isBritish,
+                              isOnline: isOnline,
+                            );
+                            ref.read(audioCacheStatsProvider.notifier).state =
+                                audioSvc.getStats();
+                          },
+                          onDelete: () => ref
+                              .read(videoNotesProvider.notifier)
+                              .deleteNote(note.id),
+                        ),
+                  ],
+                ),
+              ),
+            );
+          }(),
+
+          const SizedBox(height: 12),
           Card(
             child: Padding(
               padding: const EdgeInsetsDirectional.all(16),
@@ -520,6 +694,196 @@ class _VideoDetailScreenState extends ConsumerState<VideoDetailScreen> {
                     audioSvc.getStats();
               },
             ),
+        ],
+      ),
+    );
+  }
+}
+
+class _VideoWordNoteTile extends StatelessWidget {
+  const _VideoWordNoteTile({
+    required this.note,
+    required this.onSpeak,
+    required this.onDelete,
+    this.showVideoTitle = false,
+  });
+
+  final VideoWordNote note;
+  final VoidCallback onSpeak;
+  final VoidCallback onDelete;
+  final bool showVideoTitle;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      margin: const EdgeInsetsDirectional.only(bottom: 8),
+      padding: const EdgeInsetsDirectional.symmetric(
+        horizontal: 12,
+        vertical: 10,
+      ),
+      decoration: BoxDecoration(
+        color: AppTheme.surfaceBg,
+        borderRadius: BorderRadius.circular(12),
+        border: Border.all(color: AppTheme.cardBorder),
+      ),
+      child: Row(
+        children: [
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  note.wordEn,
+                  textDirection: TextDirection.ltr,
+                  style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                        fontWeight: FontWeight.bold,
+                      ),
+                ),
+                if (note.meaningAr.isNotEmpty) ...[
+                  const SizedBox(height: 2),
+                  Text(
+                    note.meaningAr,
+                    style: Theme.of(context).textTheme.bodyMedium,
+                  ),
+                ],
+                if (showVideoTitle && note.videoTitle.isNotEmpty) ...[
+                  const SizedBox(height: 4),
+                  Text(
+                    note.videoTitle,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                          color: Colors.grey.shade600,
+                        ),
+                  ),
+                ],
+              ],
+            ),
+          ),
+          IconButton(
+            icon: const Icon(Icons.volume_up, color: AppTheme.primaryIndigo),
+            onPressed: onSpeak,
+          ),
+          IconButton(
+            icon: Icon(Icons.delete_outline, color: Colors.grey.shade600),
+            onPressed: onDelete,
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// Global study reference showing all words saved across all video clips.
+class VideoStudyReferenceScreen extends ConsumerStatefulWidget {
+  const VideoStudyReferenceScreen({super.key});
+
+  @override
+  ConsumerState<VideoStudyReferenceScreen> createState() =>
+      _VideoStudyReferenceScreenState();
+}
+
+class _VideoStudyReferenceScreenState
+    extends ConsumerState<VideoStudyReferenceScreen> {
+  final _searchCtrl = TextEditingController();
+
+  @override
+  void dispose() {
+    _searchCtrl.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final notes = ref.watch(videoNotesProvider);
+    final settings = ref.watch(learningSettingsProvider);
+    final isOnline = ref.watch(isOnlineProvider);
+    final audioSvc = ref.read(hiveAudioServiceProvider);
+
+    final q = _searchCtrl.text.trim().toLowerCase();
+    final filtered = q.isEmpty
+        ? notes
+        : notes
+            .where(
+              (n) =>
+                  n.wordEn.toLowerCase().contains(q) ||
+                  n.meaningAr.toLowerCase().contains(q) ||
+                  n.videoTitle.toLowerCase().contains(q),
+            )
+            .toList();
+
+    return Scaffold(
+      appBar: AppBar(
+        leading: IconButton(
+          icon: const Icon(Icons.arrow_back),
+          onPressed: () => Navigator.of(context).pop(),
+        ),
+        title: Text(context.l10n.videoStudyRefTitle),
+      ),
+      body: Column(
+        children: [
+          Padding(
+            padding: const EdgeInsetsDirectional.all(16),
+            child: TextField(
+              controller: _searchCtrl,
+              onChanged: (_) => setState(() {}),
+              decoration: InputDecoration(
+                hintText: context.l10n.searchWordHint,
+                prefixIcon: const Icon(Icons.search),
+                suffixIcon: _searchCtrl.text.isNotEmpty
+                    ? IconButton(
+                        icon: const Icon(Icons.clear),
+                        onPressed: () {
+                          _searchCtrl.clear();
+                          setState(() {});
+                        },
+                      )
+                    : null,
+                filled: true,
+                fillColor: Colors.white,
+                border: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(14),
+                ),
+              ),
+            ),
+          ),
+          Expanded(
+            child: filtered.isEmpty
+                ? Center(
+                    child: Padding(
+                      padding: const EdgeInsetsDirectional.all(24),
+                      child: Text(
+                        context.l10n.noSavedVideoWordsYet,
+                        textAlign: TextAlign.center,
+                      ),
+                    ),
+                  )
+                : ListView.builder(
+                    padding: const EdgeInsetsDirectional.symmetric(
+                      horizontal: 16,
+                    ),
+                    itemCount: filtered.length,
+                    itemBuilder: (context, index) {
+                      final note = filtered[index];
+                      return _VideoWordNoteTile(
+                        note: note,
+                        showVideoTitle: true,
+                        onSpeak: () async {
+                          await audioSvc.speakEnglish(
+                            note.wordEn,
+                            british: settings.isBritish,
+                            isOnline: isOnline,
+                          );
+                          ref.read(audioCacheStatsProvider.notifier).state =
+                              audioSvc.getStats();
+                        },
+                        onDelete: () => ref
+                            .read(videoNotesProvider.notifier)
+                            .deleteNote(note.id),
+                      );
+                    },
+                  ),
+          ),
         ],
       ),
     );

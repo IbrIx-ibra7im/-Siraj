@@ -8,12 +8,15 @@ class WavSynthesizer {
   static const int sampleRate = 16000;
 
   /// Synthesizes a distinct short audio cue/chime (16-bit mono PCM WAV)
-  /// deterministic to [text] and [accent] ('us' / 'uk' / 'ar').
-  static Uint8List synthesizeWordAudio(String text, {String accent = 'us'}) {
+  /// deterministic to [text], [accent] ('us' / 'uk' / 'ar'), and optional [baseFreqOverride].
+  static Uint8List synthesizeWordAudio(
+    String text, {
+    String accent = 'us',
+    double? baseFreqOverride,
+  }) {
     final normalized = text.trim().toLowerCase();
-    final baseFreq = accent == 'uk'
-        ? 440.0
-        : (accent == 'ar' ? 392.0 : 415.0);
+    final baseFreq = baseFreqOverride ??
+        (accent == 'uk' ? 440.0 : (accent == 'ar' ? 392.0 : 415.0));
 
     // Build 2-3 short syllables based on text hash so each word has a unique signature.
     final hash = normalized.codeUnits.fold<int>(0, (acc, c) => acc * 31 + c);

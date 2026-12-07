@@ -17,6 +17,7 @@ class HiveBoxes {
   static const String accountsBoxName = 'accounts_box';
   static const String videosBoxName = 'videos_box';
   static const String notificationsBoxName = 'notifications_box';
+  static const String videoNotesBoxName = 'video_notes_box';
 
   static Future<void> initHiveAndSeed({bool useTempPath = false}) async {
     if (!useTempPath) {
@@ -36,6 +37,7 @@ class HiveBoxes {
       Hive.openBox<dynamic>(accountsBoxName),
       Hive.openBox<dynamic>(videosBoxName),
       Hive.openBox<dynamic>(notificationsBoxName),
+      Hive.openBox<dynamic>(videoNotesBoxName),
     ]);
 
     await seedOfflineDatabaseIfEmpty();
@@ -55,6 +57,8 @@ class HiveBoxes {
   static Box<dynamic> get videos => Hive.box<dynamic>(videosBoxName);
   static Box<dynamic> get notifications =>
       Hive.box<dynamic>(notificationsBoxName);
+  static Box<dynamic> get videoNotes =>
+      Hive.box<dynamic>(videoNotesBoxName);
 
   /// Populates all offline educational data and starter audio files into Hive
   /// so the application works out-of-the-box with zero internet connectivity.

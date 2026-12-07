@@ -14,6 +14,7 @@ import 'package:my_app/core/utils/wav_synthesizer.dart';
 import 'package:my_app/data/local/hive_audio_service.dart';
 import 'package:my_app/data/local/hive_boxes.dart';
 import 'package:my_app/data/models/app_release_info.dart';
+import 'package:my_app/data/models/speaker_voice.dart';
 import 'package:my_app/data/models/vocab_model.dart';
 import 'package:my_app/data/repositories/dictionary_repository.dart';
 import 'package:my_app/data/repositories/lesson_repository.dart';
@@ -32,6 +33,7 @@ import 'package:my_app/presentation/widgets/vocab_row.dart';
 class _FakeTtsEngine implements TtsEngine {
   final List<String> spoken = [];
   String? lastLocale;
+  SpeakerVoice? lastVoice;
   bool available = true;
 
   @override
@@ -40,6 +42,14 @@ class _FakeTtsEngine implements TtsEngine {
   @override
   Future<void> setLanguage(String locale) async {
     lastLocale = locale;
+  }
+
+  @override
+  Future<void> configureVoice({
+    required String locale,
+    required SpeakerVoice voice,
+  }) async {
+    lastVoice = voice;
   }
 
   @override
@@ -391,6 +401,19 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.byType(InAppYouTubePlayer), findsOneWidget);
     expect(find.text('تشغيل الفيديو داخل التطبيق'), findsOneWidget);
+
+    // Scroll down to Video Study Reference Notes card and save a word
+    await tester.drag(find.byType(ListView), const Offset(0, -450));
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byType(TextField).at(0), 'courage');
+    await tester.enterText(find.byType(TextField).at(1), 'الشجاعة');
+    await tester.ensureVisible(find.text('حفظ في مرجع المذاكرة'));
+    await tester.tap(find.text('حفظ في مرجع المذاكرة'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('courage'), findsOneWidget);
+    expect(find.text('الشجاعة'), findsOneWidget);
+    expect(HiveBoxes.videoNotes.length, 1);
   });
 
   testWidgets('PronunciationStudioScreen pronounces typed word & shows meaning',
@@ -430,6 +453,13 @@ void main() {
 
     expect(fakeTts.spoken, contains('apple'));
     expect(find.text('تفاحة'), findsOneWidget);
+
+    // Switch speaker voice from Female to Male ("ولد") and verify configureVoice
+    await tester.ensureVisible(find.text('ولد'));
+    await tester.tap(find.text('ولد'));
+    await tester.pumpAndSettle();
+    expect(fakeTts.lastVoice?.gender, SpeakerGender.male);
+    expect(HiveBoxes.settings.get('speaker_voice_id'), SpeakerVoice.maleDeep.id);
   });
 
   test('NotificationService fetches GitHub JSON, caches in Hive & tracks read',

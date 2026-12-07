@@ -1,13 +1,23 @@
 [
   {
-    "id": "notif-welcome-v110",
+    "id": "notif-release-v120",
     "type": "update",
-    "title_ar": "أهلاً بك في سراج الإصدار 1.1.0",
-    "title_en": "Welcome to Siraj v1.1.0",
-    "body_ar": "تمت إضافة تشغيل مقاطع الفيديو داخل التطبيق (51 مقطعاً) وميزة كتابة الكلمة في الناطق!",
-    "body_en": "Added in-app playback for all 51 video clips and type-to-pronounce in Speak Studio!",
+    "title_ar": "تحديث سراج الجديد v1.2.0 متوفر الآن",
+    "title_en": "Siraj v1.2.0 Update Available",
+    "body_ar": "يتضمن اختيار صوت الناطق (بنت / ولد)، ومرجع كلمات الفيديو للمذاكرة، ونظام الإشعارات المباشر!",
+    "body_en": "Includes Female/Male speaker voices, Video Study Word Reference, and live GitHub notifications!",
     "date": "2026-12-07",
     "action_url": "https://github.com/IbrIx-ibra7im/-Siraj/releases/latest"
+  },
+  {
+    "id": "notif-welcome-v110",
+    "type": "video",
+    "title_ar": "51 مقطع فيديو لتعلم الإنجليزية",
+    "title_en": "51 English Learning Video Clips",
+    "body_ar": "شاهد مقاطع سلسلة ملكة الثلج داخل التطبيق واحفظ كلماتك الجديدة كمرجع للمذاكرة!",
+    "body_en": "Watch the Frozen shadowing series inside the app and save words to your study reference!",
+    "date": "2026-12-07",
+    "action_url": ""
   },
   {
     "id": "notif-offline-hive",

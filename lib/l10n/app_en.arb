@@ -101,6 +101,19 @@
   "videoShadowingTip1": "1. Listen carefully to each English line without reading first.",
   "videoShadowingTip2": "2. Repeat aloud immediately in the same rhythm (shadowing).",
   "videoShadowingTip3": "3. Practice key words below offline using Hive audio.",
+  "videoNotesSectionTitle": "Saved Words from This Clip",
+  "videoWordEnHint": "English word or phrase from video...",
+  "videoMeaningArHint": "Arabic meaning or note (optional)...",
+  "saveVideoWordBtn": "Save to Study Reference",
+  "videoStudyRefTitle": "Video Study Reference",
+  "noSavedVideoWordsYet": "No words saved for this clip yet. Add words while watching!",
+  "wordSavedToast": "Saved to study reference",
+  "savedWordsCountLabel": "{count} saved words",
+  "@savedWordsCountLabel": {
+    "placeholders": {
+      "count": { "type": "String" }
+    }
+  },
 
   "speakStudioTitle": "Pronunciation Studio",
   "speakStudioSubtitle": "Listen and compare US & UK pronunciation offline",
@@ -340,6 +353,15 @@
   "explanationLanguage": "Explanation language",
   "audioLanguage": "Educational audio language",
   "englishAccent": "English pronunciation accent",
+  "speakerVoiceTitle": "Speaker Voice (Female / Male)",
+  "femaleSpeakerLabel": "Female",
+  "maleSpeakerLabel": "Male",
+  "voiceFemaleCalm": "Sarah · Calm Female",
+  "voiceFemaleClear": "Lina · Clear Female",
+  "voiceMaleDeep": "Omar · Deep Male",
+  "voiceMaleClear": "Adam · Clear Male",
+  "previewVoiceBtn": "Preview Voice",
+  "voicePreviewSample": "Hello, welcome to Siraj!",
   "readArabicExplanationTitle": "Read Arabic explanation aloud",
   "readArabicExplanationDesc": "Available via listen button in each lesson when needed.",
   "enabledLabel": "Enabled",

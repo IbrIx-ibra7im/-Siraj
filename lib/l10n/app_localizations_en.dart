@@ -214,6 +214,33 @@ class AppLocalizationsEn extends AppLocalizations {
       '3. Practice key words below offline using Hive audio.';
 
   @override
+  String get videoNotesSectionTitle => 'Saved Words from This Clip';
+
+  @override
+  String get videoWordEnHint => 'English word or phrase from video...';
+
+  @override
+  String get videoMeaningArHint => 'Arabic meaning or note (optional)...';
+
+  @override
+  String get saveVideoWordBtn => 'Save to Study Reference';
+
+  @override
+  String get videoStudyRefTitle => 'Video Study Reference';
+
+  @override
+  String get noSavedVideoWordsYet =>
+      'No words saved for this clip yet. Add words while watching!';
+
+  @override
+  String get wordSavedToast => 'Saved to study reference';
+
+  @override
+  String savedWordsCountLabel(String count) {
+    return '$count saved words';
+  }
+
+  @override
   String get speakStudioTitle => 'Pronunciation Studio';
 
   @override
@@ -802,6 +829,33 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get englishAccent => 'English pronunciation accent';
+
+  @override
+  String get speakerVoiceTitle => 'Speaker Voice (Female / Male)';
+
+  @override
+  String get femaleSpeakerLabel => 'Female';
+
+  @override
+  String get maleSpeakerLabel => 'Male';
+
+  @override
+  String get voiceFemaleCalm => 'Sarah · Calm Female';
+
+  @override
+  String get voiceFemaleClear => 'Lina · Clear Female';
+
+  @override
+  String get voiceMaleDeep => 'Omar · Deep Male';
+
+  @override
+  String get voiceMaleClear => 'Adam · Clear Male';
+
+  @override
+  String get previewVoiceBtn => 'Preview Voice';
+
+  @override
+  String get voicePreviewSample => 'Hello, welcome to Siraj!';
 
   @override
   String get readArabicExplanationTitle => 'Read Arabic explanation aloud';

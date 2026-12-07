@@ -470,6 +470,54 @@ abstract class AppLocalizations {
   /// **'3. Practice key words below offline using Hive audio.'**
   String get videoShadowingTip3;
 
+  /// No description provided for @videoNotesSectionTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved Words from This Clip'**
+  String get videoNotesSectionTitle;
+
+  /// No description provided for @videoWordEnHint.
+  ///
+  /// In en, this message translates to:
+  /// **'English word or phrase from video...'**
+  String get videoWordEnHint;
+
+  /// No description provided for @videoMeaningArHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Arabic meaning or note (optional)...'**
+  String get videoMeaningArHint;
+
+  /// No description provided for @saveVideoWordBtn.
+  ///
+  /// In en, this message translates to:
+  /// **'Save to Study Reference'**
+  String get saveVideoWordBtn;
+
+  /// No description provided for @videoStudyRefTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Video Study Reference'**
+  String get videoStudyRefTitle;
+
+  /// No description provided for @noSavedVideoWordsYet.
+  ///
+  /// In en, this message translates to:
+  /// **'No words saved for this clip yet. Add words while watching!'**
+  String get noSavedVideoWordsYet;
+
+  /// No description provided for @wordSavedToast.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved to study reference'**
+  String get wordSavedToast;
+
+  /// No description provided for @savedWordsCountLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} saved words'**
+  String savedWordsCountLabel(String count);
+
   /// No description provided for @speakStudioTitle.
   ///
   /// In en, this message translates to:
@@ -1567,6 +1615,60 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'English pronunciation accent'**
   String get englishAccent;
+
+  /// No description provided for @speakerVoiceTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Speaker Voice (Female / Male)'**
+  String get speakerVoiceTitle;
+
+  /// No description provided for @femaleSpeakerLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Female'**
+  String get femaleSpeakerLabel;
+
+  /// No description provided for @maleSpeakerLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Male'**
+  String get maleSpeakerLabel;
+
+  /// No description provided for @voiceFemaleCalm.
+  ///
+  /// In en, this message translates to:
+  /// **'Sarah · Calm Female'**
+  String get voiceFemaleCalm;
+
+  /// No description provided for @voiceFemaleClear.
+  ///
+  /// In en, this message translates to:
+  /// **'Lina · Clear Female'**
+  String get voiceFemaleClear;
+
+  /// No description provided for @voiceMaleDeep.
+  ///
+  /// In en, this message translates to:
+  /// **'Omar · Deep Male'**
+  String get voiceMaleDeep;
+
+  /// No description provided for @voiceMaleClear.
+  ///
+  /// In en, this message translates to:
+  /// **'Adam · Clear Male'**
+  String get voiceMaleClear;
+
+  /// No description provided for @previewVoiceBtn.
+  ///
+  /// In en, this message translates to:
+  /// **'Preview Voice'**
+  String get previewVoiceBtn;
+
+  /// No description provided for @voicePreviewSample.
+  ///
+  /// In en, this message translates to:
+  /// **'Hello, welcome to Siraj!'**
+  String get voicePreviewSample;
 
   /// No description provided for @readArabicExplanationTitle.
   ///

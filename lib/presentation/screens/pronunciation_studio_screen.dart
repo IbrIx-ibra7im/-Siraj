@@ -7,6 +7,7 @@ import 'package:my_app/core/utils/bidi_utils.dart';
 import 'package:my_app/data/models/vocab_model.dart';
 import 'package:my_app/l10n/l10n_extension.dart';
 import 'package:my_app/presentation/providers/app_providers.dart';
+import 'package:my_app/presentation/widgets/speaker_voice_selector.dart';
 import 'package:my_app/presentation/widgets/vocab_row.dart';
 
 /// Dedicated Pronunciation Studio ("نُطق") accessible from the prominent center
@@ -253,30 +254,37 @@ class _PronunciationStudioScreenState
             ),
           ),
 
-          // Accent Switcher Card
+          // Accent & Speaker Voice Card
           Card(
             child: Padding(
               padding: const EdgeInsetsDirectional.all(16),
-              child: Wrap(
-                spacing: 8,
-                crossAxisAlignment: WrapCrossAlignment.center,
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(
-                    context.l10n.englishAccent,
-                    style: Theme.of(context).textTheme.titleSmall?.copyWith(
-                          fontWeight: FontWeight.bold,
-                        ),
+                  Wrap(
+                    spacing: 8,
+                    crossAxisAlignment: WrapCrossAlignment.center,
+                    children: [
+                      Text(
+                        context.l10n.englishAccent,
+                        style: Theme.of(context).textTheme.titleSmall?.copyWith(
+                              fontWeight: FontWeight.bold,
+                            ),
+                      ),
+                      ChoiceChip(
+                        label: Text(context.l10n.usAccentBtn),
+                        selected: settings.accent == 'us',
+                        onSelected: (_) => settingsCtrl.setAccent('us'),
+                      ),
+                      ChoiceChip(
+                        label: Text(context.l10n.ukAccentBtn),
+                        selected: settings.accent == 'uk',
+                        onSelected: (_) => settingsCtrl.setAccent('uk'),
+                      ),
+                    ],
                   ),
-                  ChoiceChip(
-                    label: Text(context.l10n.usAccentBtn),
-                    selected: settings.accent == 'us',
-                    onSelected: (_) => settingsCtrl.setAccent('us'),
-                  ),
-                  ChoiceChip(
-                    label: Text(context.l10n.ukAccentBtn),
-                    selected: settings.accent == 'uk',
-                    onSelected: (_) => settingsCtrl.setAccent('uk'),
-                  ),
+                  const Divider(height: 24),
+                  const SpeakerVoiceSelector(),
                 ],
               ),
             ),

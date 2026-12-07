@@ -8,7 +8,9 @@ import 'package:my_app/core/config/supabase_config.dart';
 import 'package:my_app/data/local/hive_audio_service.dart';
 import 'package:my_app/data/local/hive_boxes.dart';
 import 'package:my_app/data/models/app_notification.dart';
+import 'package:my_app/data/models/speaker_voice.dart';
 import 'package:my_app/data/models/user_profile_model.dart';
+import 'package:my_app/data/models/video_word_note.dart';
 import 'package:my_app/data/repositories/dictionary_repository.dart';
 import 'package:my_app/data/repositories/lesson_repository.dart';
 import 'package:my_app/data/repositories/profile_repository.dart';
@@ -56,10 +58,14 @@ final dictionaryRepositoryProvider = Provider<DictionaryRepository>((ref) {
 });
 
 final hiveAudioServiceProvider = Provider<HiveAudioService>((ref) {
-  return HiveAudioService(
+  final svc = HiveAudioService(
     audioFilesBox: HiveBoxes.audioFiles,
     audioMetaBox: HiveBoxes.audioMeta,
   );
+  final savedVoiceId =
+      ref.read(settingsBoxProvider).get('speaker_voice_id') as String?;
+  svc.activeVoice = SpeakerVoice.byId(savedVoiceId);
+  return svc;
 });
 
 /// Tracks device connectivity + user-controlled offline test toggle.
@@ -161,6 +167,7 @@ class AudioAndLearningSettings {
     required this.explanationLang,
     required this.audioLang,
     required this.accent,
+    required this.speakerVoiceId,
     required this.readArabicAloud,
     required this.showPronunciation,
     required this.showTranslation,
@@ -169,16 +176,19 @@ class AudioAndLearningSettings {
   final String explanationLang; // 'ar' | 'en'
   final String audioLang; // 'ar' | 'en'
   final String accent; // 'us' | 'uk'
+  final String speakerVoiceId;
   final bool readArabicAloud;
   final bool showPronunciation;
   final bool showTranslation;
 
   bool get isBritish => accent == 'uk';
+  SpeakerVoice get speakerVoice => SpeakerVoice.byId(speakerVoiceId);
 
   AudioAndLearningSettings copyWith({
     String? explanationLang,
     String? audioLang,
     String? accent,
+    String? speakerVoiceId,
     bool? readArabicAloud,
     bool? showPronunciation,
     bool? showTranslation,
@@ -187,6 +197,7 @@ class AudioAndLearningSettings {
       explanationLang: explanationLang ?? this.explanationLang,
       audioLang: audioLang ?? this.audioLang,
       accent: accent ?? this.accent,
+      speakerVoiceId: speakerVoiceId ?? this.speakerVoiceId,
       readArabicAloud: readArabicAloud ?? this.readArabicAloud,
       showPronunciation: showPronunciation ?? this.showPronunciation,
       showTranslation: showTranslation ?? this.showTranslation,
@@ -196,12 +207,17 @@ class AudioAndLearningSettings {
 
 class LearningSettingsController
     extends StateNotifier<AudioAndLearningSettings> {
-  LearningSettingsController(this._box, this._repo, this._isOnline)
-      : super(_load(_box));
+  LearningSettingsController(
+    this._box,
+    this._repo,
+    this._isOnline,
+    this._onVoiceChanged,
+  ) : super(_load(_box));
 
   final Box<dynamic> _box;
   final ProfileRepository _repo;
   final bool Function() _isOnline;
+  final void Function(SpeakerVoice) _onVoiceChanged;
 
   static AudioAndLearningSettings _load(Box<dynamic> box) {
     final defaultLang = (box.get('locale') as String?) ??
@@ -211,6 +227,8 @@ class LearningSettingsController
           (box.get('explanation_lang') as String?) ?? defaultLang,
       audioLang: (box.get('audio_lang') as String?) ?? 'en',
       accent: (box.get('accent') as String?) ?? 'us',
+      speakerVoiceId:
+          (box.get('speaker_voice_id') as String?) ?? SpeakerVoice.femaleCalm.id,
       readArabicAloud: (box.get('read_arabic_aloud') as bool?) ?? true,
       showPronunciation: (box.get('show_pronunciation') as bool?) ?? true,
       showTranslation: (box.get('show_translation') as bool?) ?? true,
@@ -234,6 +252,13 @@ class LearningSettingsController
     state = state.copyWith(accent: accent);
     await _box.put('accent', accent);
     await _repo.updateAudioSettings(accent: accent, isOnline: _isOnline());
+  }
+
+  Future<void> setSpeakerVoice(String voiceId) async {
+    final voice = SpeakerVoice.byId(voiceId);
+    state = state.copyWith(speakerVoiceId: voice.id);
+    _onVoiceChanged(voice);
+    await _box.put('speaker_voice_id', voice.id);
   }
 
   Future<void> setReadArabicAloud(bool enabled) async {
@@ -269,6 +294,7 @@ final learningSettingsProvider = StateNotifierProvider<
     ref.read(settingsBoxProvider),
     ref.read(profileRepositoryProvider),
     () => ref.read(isOnlineProvider),
+    (voice) => ref.read(hiveAudioServiceProvider).activeVoice = voice,
   );
 });
 
@@ -569,4 +595,48 @@ final notificationsProvider =
     ref.read(notificationServiceProvider),
     () => ref.read(isOnlineProvider),
   );
+});
+
+class VideoNotesController extends StateNotifier<List<VideoWordNote>> {
+  VideoNotesController(this._box) : super(_load(_box));
+
+  final Box<dynamic> _box;
+
+  static List<VideoWordNote> _load(Box<dynamic> box) {
+    final list = box.values
+        .whereType<Map>()
+        .map((m) => VideoWordNote.fromMap(m))
+        .where((n) => n.id.isNotEmpty)
+        .toList();
+    list.sort((a, b) => b.createdAtIso.compareTo(a.createdAtIso));
+    return list;
+  }
+
+  Future<void> addNote({
+    required String videoId,
+    required String videoTitle,
+    required String wordEn,
+    required String meaningAr,
+  }) async {
+    final note = VideoWordNote(
+      id: 'vnote_${DateTime.now().microsecondsSinceEpoch}',
+      videoId: videoId,
+      videoTitle: videoTitle,
+      wordEn: wordEn.trim(),
+      meaningAr: meaningAr.trim(),
+      createdAtIso: DateTime.now().toIso8601String(),
+    );
+    state = [note, ...state];
+    await _box.put(note.id, note.toMap());
+  }
+
+  Future<void> deleteNote(String id) async {
+    state = state.where((n) => n.id != id).toList();
+    await _box.delete(id);
+  }
+}
+
+final videoNotesProvider =
+    StateNotifierProvider<VideoNotesController, List<VideoWordNote>>((ref) {
+  return VideoNotesController(HiveBoxes.videoNotes);
 });
