@@ -1,7 +1,8 @@
 {
   "@@locale": "en",
-  "appName": "UniMate",
-  "welcomeToUniMate": "Welcome to UniMate",
+  "appName": "Siraj",
+  "brandTitle": "سراج | Siraj",
+  "welcomeToUniMate": "Welcome to Siraj",
   "welcomeBilingual": "أهلاً بك · Welcome",
   "deviceLanguageDetected": "Device language detected: {language}",
   "@deviceLanguageDetected": {
@@ -44,7 +45,7 @@
   "displayNameLabel": "Student name",
   "signInBtn": "Sign In",
   "signUpBtn": "Create Account",
-  "switchToSignUp": "New to UniMate? Create an account",
+  "switchToSignUp": "New to Siraj? Create an account",
   "switchToSignIn": "Already have an account? Sign in",
   "continueAsGuest": "Continue as Guest",
   "signOutBtn": "Sign Out",
@@ -68,7 +69,7 @@
       "name": { "type": "String" }
     }
   },
-  "dashboardSubtitle": "University Student Companion",
+  "dashboardSubtitle": "English Learning Companion",
   "dailyGoalTitle": "Daily Progress",
   "dailyProgressLabel": "{percent}% of daily goal",
   "@dailyProgressLabel": {

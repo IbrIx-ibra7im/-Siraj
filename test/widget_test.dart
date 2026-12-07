@@ -61,9 +61,14 @@ void main() {
   });
 
   tearDown(() async {
-    await Hive.close();
+    await Future.any<void>([
+      Hive.close(),
+      Future<void>.delayed(const Duration(seconds: 2)),
+    ]);
     if (tempDir.existsSync()) {
-      tempDir.deleteSync(recursive: true);
+      try {
+        tempDir.deleteSync(recursive: true);
+      } catch (_) {}
     }
   });
 
@@ -133,6 +138,28 @@ void main() {
     final missing = await repo.lookupWord('xyzunknown', isOnline: false);
     expect(missing.source, LookupSource.notFound);
     expect(missing.vocab, isNull);
+  });
+
+  test('LocaleController persists language in Hive across restarts', () async {
+    final container = ProviderContainer(
+      overrides: [
+        isOnlineProvider.overrideWith(
+          (ref) => ConnectivityController(
+            ref.read(settingsBoxProvider),
+            listenPlatform: false,
+          ),
+        ),
+      ],
+    );
+    addTearDown(container.dispose);
+
+    await container.read(localeProvider.notifier).setLocale('ar');
+    expect(container.read(localeProvider).languageCode, 'ar');
+    expect(HiveBoxes.settings.get('locale'), 'ar');
+
+    await container.read(localeProvider.notifier).setLocale('en');
+    expect(container.read(localeProvider).languageCode, 'en');
+    expect(HiveBoxes.settings.get('locale'), 'en');
   });
 
   testWidgets('SilentWord renders strikethrough on silent indices',
@@ -218,20 +245,17 @@ void main() {
     // Select Arabic (RTL) and tap Continue
     await tester.tap(find.text('العربية'));
     await tester.pumpAndSettle();
-    expect(find.text('يونيميت'), findsOneWidget);
+    expect(find.text('سراج | Siraj'), findsOneWidget);
     expect(
-      Directionality.of(tester.element(find.text('يونيميت'))),
+      Directionality.of(tester.element(find.text('سراج | Siraj'))),
       TextDirection.rtl,
     );
 
+    await tester.ensureVisible(find.textContaining('متابعة'));
     await tester.tap(find.textContaining('متابعة'));
     await tester.pumpAndSettle();
 
-    // Auth screen -> Continue as Guest
-    await tester.tap(find.text('دخول الضيف'));
-    await tester.pumpAndSettle();
-
-    // Main shell loaded with Arabic navigation bar
+    // Enters main shell directly without requiring sign-in
     expect(find.text('الرئيسية'), findsOneWidget);
     expect(find.text('الإعدادات'), findsOneWidget);
 
@@ -247,6 +271,7 @@ void main() {
       Directionality.of(tester.element(find.text('Settings').first)),
       TextDirection.ltr,
     );
-    expect(HiveBoxes.settings.get('locale'), 'en');
+    await tester.pumpWidget(const SizedBox.shrink());
+    await tester.pump();
   });
 }

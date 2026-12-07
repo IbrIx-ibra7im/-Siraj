@@ -101,13 +101,19 @@ abstract class AppLocalizations {
   /// No description provided for @appName.
   ///
   /// In en, this message translates to:
-  /// **'UniMate'**
+  /// **'Siraj'**
   String get appName;
+
+  /// No description provided for @brandTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'سراج | Siraj'**
+  String get brandTitle;
 
   /// No description provided for @welcomeToUniMate.
   ///
   /// In en, this message translates to:
-  /// **'Welcome to UniMate'**
+  /// **'Welcome to Siraj'**
   String get welcomeToUniMate;
 
   /// No description provided for @welcomeBilingual.
@@ -323,7 +329,7 @@ abstract class AppLocalizations {
   /// No description provided for @switchToSignUp.
   ///
   /// In en, this message translates to:
-  /// **'New to UniMate? Create an account'**
+  /// **'New to Siraj? Create an account'**
   String get switchToSignUp;
 
   /// No description provided for @switchToSignIn.
@@ -401,7 +407,7 @@ abstract class AppLocalizations {
   /// No description provided for @dashboardSubtitle.
   ///
   /// In en, this message translates to:
-  /// **'University Student Companion'**
+  /// **'English Learning Companion'**
   String get dashboardSubtitle;
 
   /// No description provided for @dailyGoalTitle.

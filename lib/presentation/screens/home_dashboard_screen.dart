@@ -11,6 +11,7 @@ import 'package:my_app/presentation/screens/lesson_silent_letters_screen.dart';
 import 'package:my_app/presentation/screens/lesson_templates_screen.dart';
 import 'package:my_app/presentation/screens/main_shell_screen.dart';
 import 'package:my_app/presentation/widgets/offline_banner.dart';
+import 'package:my_app/presentation/widgets/siraj_logo.dart';
 
 class HomeDashboardScreen extends ConsumerStatefulWidget {
   const HomeDashboardScreen({super.key});
@@ -67,7 +68,14 @@ class _HomeDashboardScreenState extends ConsumerState<HomeDashboardScreen> {
 
     return Scaffold(
       appBar: AppBar(
-        title: Text(context.l10n.appName),
+        title: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            const SirajLogo(size: 30),
+            const SizedBox(width: 10),
+            Text(context.l10n.brandTitle),
+          ],
+        ),
         actions: const [
           Padding(
             padding: EdgeInsetsDirectional.only(end: 12),

@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:my_app/core/theme/app_theme.dart';
 import 'package:my_app/l10n/l10n_extension.dart';
 import 'package:my_app/presentation/providers/app_providers.dart';
+import 'package:my_app/presentation/widgets/siraj_logo.dart';
 
 /// Matches the first-launch mockup (Pages 1 & 3):
 /// automatically detects device language (`PlatformDispatcher.instance.locale`)
@@ -33,10 +34,12 @@ class OnboardingLanguageScreen extends ConsumerWidget {
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
                   const SizedBox(height: 12),
+                  const Center(child: SirajLogo(size: 80)),
+                  const SizedBox(height: 14),
                   Text(
-                    context.l10n.appName,
+                    context.l10n.brandTitle,
                     textAlign: TextAlign.center,
-                    style: Theme.of(context).textTheme.displaySmall?.copyWith(
+                    style: Theme.of(context).textTheme.headlineMedium?.copyWith(
                           color: AppTheme.primaryIndigo,
                           fontWeight: FontWeight.bold,
                         ),
@@ -76,11 +79,11 @@ class OnboardingLanguageScreen extends ConsumerWidget {
                   const SizedBox(height: 28),
                   FilledButton(
                     onPressed: () async {
+                      ref.read(onboardingCompleteProvider.notifier).state =
+                          true;
                       await ref
                           .read(settingsBoxProvider)
                           .put('first_launch_done', true);
-                      ref.read(onboardingCompleteProvider.notifier).state =
-                          true;
                     },
                     child: Text(context.l10n.continueBtn),
                   ),

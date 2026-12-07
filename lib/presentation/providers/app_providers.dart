@@ -420,12 +420,8 @@ final audioCacheStatsProvider = StateProvider<AudioCacheStats>((ref) {
   return ref.read(hiveAudioServiceProvider).getStats();
 });
 
-/// Navigation flags stored in Hive for first launch onboarding and auth gate.
+/// Navigation flag stored in Hive for first launch language selection.
 final onboardingCompleteProvider = StateProvider<bool>((ref) {
   return (ref.read(settingsBoxProvider).get('first_launch_done') as bool?) ??
       false;
-});
-
-final authCompletedProvider = StateProvider<bool>((ref) {
-  return (ref.read(settingsBoxProvider).get('auth_done') as bool?) ?? false;
 });

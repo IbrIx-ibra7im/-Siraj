@@ -1,0 +1,19 @@
+flutter_launcher_icons:
+  android: "ic_launcher"
+  ios: true
+  remove_alpha_ios: true
+  image_path: "assets/icon/siraj_icon.png"
+  adaptive_icon_background: "#283593"
+  adaptive_icon_foreground: "assets/icon/siraj_icon.png"
+  web:
+    generate: true
+    image_path: "assets/icon/siraj_icon.png"
+    background_color: "#283593"
+    theme_color: "#283593"
+  windows:
+    generate: true
+    image_path: "assets/icon/siraj_icon.png"
+    icon_size: 48
+  macos:
+    generate: true
+    image_path: "assets/icon/siraj_icon.png"

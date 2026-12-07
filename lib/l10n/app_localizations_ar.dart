@@ -9,10 +9,13 @@ class AppLocalizationsAr extends AppLocalizations {
   AppLocalizationsAr([String locale = 'ar']) : super(locale);
 
   @override
-  String get appName => 'يونيميت';
+  String get appName => 'سراج';
 
   @override
-  String get welcomeToUniMate => 'مرحباً بك في UniMate';
+  String get brandTitle => 'سراج | Siraj';
+
+  @override
+  String get welcomeToUniMate => 'مرحباً بك في سراج';
 
   @override
   String get welcomeBilingual => 'أهلاً بك · Welcome';
@@ -122,7 +125,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get signUpBtn => 'إنشاء حساب';
 
   @override
-  String get switchToSignUp => 'مستخدم جديد؟ أنشئ حساباً';
+  String get switchToSignUp => 'مستخدم جديد في سراج؟ أنشئ حساباً';
 
   @override
   String get switchToSignIn => 'لديك حساب بالفعل؟ سجّل الدخول';
@@ -168,7 +171,7 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
-  String get dashboardSubtitle => 'رفيق الطالب الجامعي';
+  String get dashboardSubtitle => 'رفيقك لتعلم الإنجليزية';
 
   @override
   String get dailyGoalTitle => 'نسبة الإنجاز اليومية';

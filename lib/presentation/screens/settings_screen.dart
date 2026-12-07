@@ -4,6 +4,7 @@ import 'package:my_app/core/theme/app_theme.dart';
 import 'package:my_app/core/utils/bidi_utils.dart';
 import 'package:my_app/l10n/l10n_extension.dart';
 import 'package:my_app/presentation/providers/app_providers.dart';
+import 'package:my_app/presentation/screens/auth_screen.dart';
 
 /// Matches Settings mockups on Page 4 (Language RTL/LTR) and Page 13 (Audio & Language),
 /// plus Hive offline database & audio cache management and Account sync.
@@ -392,14 +393,21 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                         ),
                       OutlinedButton.icon(
                         onPressed: () async {
-                          await ref.read(userProfileProvider.notifier).signOut();
-                          await ref
-                              .read(settingsBoxProvider)
-                              .put('auth_done', false);
-                          ref.read(authCompletedProvider.notifier).state =
-                              false;
+                          if (profile.isGuest) {
+                            await Navigator.of(context).push(
+                              MaterialPageRoute<void>(
+                                builder: (_) => const AuthScreen(),
+                              ),
+                            );
+                          } else {
+                            await ref
+                                .read(userProfileProvider.notifier)
+                                .signOut();
+                          }
                         },
-                        icon: const Icon(Icons.logout),
+                        icon: Icon(
+                          profile.isGuest ? Icons.login : Icons.logout,
+                        ),
                         label: Text(
                           profile.isGuest
                               ? context.l10n.signInBtn

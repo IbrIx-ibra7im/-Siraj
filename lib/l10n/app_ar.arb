@@ -1,7 +1,8 @@
 {
   "@@locale": "ar",
-  "appName": "يونيميت",
-  "welcomeToUniMate": "مرحباً بك في UniMate",
+  "appName": "سراج",
+  "brandTitle": "سراج | Siraj",
+  "welcomeToUniMate": "مرحباً بك في سراج",
   "welcomeBilingual": "أهلاً بك · Welcome",
   "deviceLanguageDetected": "تم اكتشاف لغة جهازك: {language}",
   "arabicLabel": "العربية",
@@ -39,7 +40,7 @@
   "displayNameLabel": "اسم الطالب",
   "signInBtn": "دخول",
   "signUpBtn": "إنشاء حساب",
-  "switchToSignUp": "مستخدم جديد؟ أنشئ حساباً",
+  "switchToSignUp": "مستخدم جديد في سراج؟ أنشئ حساباً",
   "switchToSignIn": "لديك حساب بالفعل؟ سجّل الدخول",
   "continueAsGuest": "دخول الضيف",
   "signOutBtn": "تسجيل الخروج",
@@ -53,7 +54,7 @@
   "accountSyncedNotice": "تم تحميل تفضيلات الحساب ومزامنتها",
 
   "dashboardGreeting": "أهلاً، {name}",
-  "dashboardSubtitle": "رفيق الطالب الجامعي",
+  "dashboardSubtitle": "رفيقك لتعلم الإنجليزية",
   "dailyGoalTitle": "نسبة الإنجاز اليومية",
   "dailyProgressLabel": "{percent}% من الهدف اليومي",
   "studyScheduleTitle": "الجداول الدراسية",

@@ -4,6 +4,7 @@ import 'package:my_app/core/theme/app_theme.dart';
 import 'package:my_app/l10n/l10n_extension.dart';
 import 'package:my_app/presentation/providers/app_providers.dart';
 import 'package:my_app/presentation/widgets/offline_banner.dart';
+import 'package:my_app/presentation/widgets/siraj_logo.dart';
 
 class AuthScreen extends ConsumerStatefulWidget {
   const AuthScreen({super.key});
@@ -50,9 +51,8 @@ class _AuthScreenState extends ConsumerState<AuthScreen> {
           password: _passwordCtrl.text,
         );
       }
-      await ref.read(settingsBoxProvider).put('auth_done', true);
-      if (mounted) {
-        ref.read(authCompletedProvider.notifier).state = true;
+      if (mounted && Navigator.of(context).canPop()) {
+        Navigator.of(context).pop();
       }
     } on FormatException {
       setState(() => _errorText = context.l10n.authInvalidCredentialsError);
@@ -67,9 +67,8 @@ class _AuthScreenState extends ConsumerState<AuthScreen> {
 
   Future<void> _enterAsGuest() async {
     await ref.read(userProfileProvider.notifier).continueAsGuest();
-    await ref.read(settingsBoxProvider).put('auth_done', true);
-    if (mounted) {
-      ref.read(authCompletedProvider.notifier).state = true;
+    if (mounted && Navigator.of(context).canPop()) {
+      Navigator.of(context).pop();
     }
   }
 
@@ -108,8 +107,10 @@ class _AuthScreenState extends ConsumerState<AuthScreen> {
                   children: [
                     const Center(child: OfflineStatusChip()),
                     const SizedBox(height: 16),
+                    const Center(child: SirajLogo(size: 72)),
+                    const SizedBox(height: 12),
                     Text(
-                      context.l10n.appName,
+                      context.l10n.brandTitle,
                       textAlign: TextAlign.center,
                       style: Theme.of(context).textTheme.headlineMedium?.copyWith(
                             color: AppTheme.primaryIndigo,

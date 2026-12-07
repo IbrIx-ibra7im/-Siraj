@@ -1,17 +1,16 @@
-# my_app
+# سراج | Siraj
 
-A new Flutter project.
+تطبيق تعليم اللغة الإنجليزية ثنائي اللغة (العربية RTL / الإنجليزية LTR) يعمل دون اتصال بالإنترنت ودون الحاجة لتسجيل الدخول عبر قاعدة بيانات **Hive** المحلية لحفظ الدروس، المفردات، القاموس، والملفات الصوتية.
 
-## Getting Started
+## المميزات الرئيسية
+- **دعم كامل للعربية والإنجليزية** مع التبديل الفوري للغة والاتجاه (`RTL` / `LTR`) وحفظ الاختيار في Hive.
+- **العمل دون إنترنت ودون تسجيل**: جميع الدروس، التمارين، القاموس، والملفات الصوتية مخزّنة محلياً في Hive.
+- **حفظ الملفات الصوتية في Hive**: نطق أمريكي (`US`) وبريطاني (`UK`) وقراءة الشرح العربي صوتياً.
+- **الدروس التفاعلية**:
+  1. الحروف الإنجليزية (`Aa - Zz`) والمقارنة بين `B` و `P` وقواعد الحرف الكبير.
+  2. قوالب المحتوى الثلاثة (الكلمات الأساسية، الأفعال مضارع/ماضي، الأسئلة الشائعة).
+  3. الفواكه مع الضغط على أي كلمة في الجملة لعرض معناها ونطقها.
+  4. الحروف التي لا تُنطق (`Silent Letters`) مع القواعد والاستثناءات والاختبارات.
 
-This project is a starting point for a Flutter application.
-
-A few resources to get you started if this is your first Flutter project:
-
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
-
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+## تحميل ملف APK
+- [Siraj-release.apk](releases/Siraj-release.apk)

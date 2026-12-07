@@ -63,6 +63,7 @@ class VocabRow extends StatelessWidget {
           ),
         ),
         subtitle: Column(
+          mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             if (showPronunciation && item.pronunciationAr.isNotEmpty)
