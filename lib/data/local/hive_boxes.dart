@@ -1,6 +1,7 @@
 import 'dart:typed_data';
 import 'package:hive_flutter/hive_flutter.dart';
 import 'package:my_app/data/local/offline_seed_data.dart';
+import 'package:my_app/data/local/video_seed_data.dart';
 
 class HiveBoxes {
   static const String settingsBoxName = 'settings_box';
@@ -13,6 +14,7 @@ class HiveBoxes {
   static const String audioMetaBoxName = 'audio_meta_box';
   static const String syncQueueBoxName = 'sync_queue_box';
   static const String accountsBoxName = 'accounts_box';
+  static const String videosBoxName = 'videos_box';
 
   static Future<void> initHiveAndSeed({bool useTempPath = false}) async {
     if (!useTempPath) {
@@ -30,6 +32,7 @@ class HiveBoxes {
       Hive.openBox<dynamic>(audioMetaBoxName),
       Hive.openBox<dynamic>(syncQueueBoxName),
       Hive.openBox<dynamic>(accountsBoxName),
+      Hive.openBox<dynamic>(videosBoxName),
     ]);
 
     await seedOfflineDatabaseIfEmpty();
@@ -46,11 +49,12 @@ class HiveBoxes {
   static Box<dynamic> get audioMeta => Hive.box<dynamic>(audioMetaBoxName);
   static Box<dynamic> get syncQueue => Hive.box<dynamic>(syncQueueBoxName);
   static Box<dynamic> get accounts => Hive.box<dynamic>(accountsBoxName);
+  static Box<dynamic> get videos => Hive.box<dynamic>(videosBoxName);
 
   /// Populates all offline educational data and starter audio files into Hive
   /// so the application works out-of-the-box with zero internet connectivity.
   static Future<void> seedOfflineDatabaseIfEmpty() async {
-    if (lessons.isEmpty) {
+    if (lessons.length < OfflineSeedData.lessons().length) {
       for (final lesson in OfflineSeedData.lessons()) {
         await lessons.put(lesson.id, lesson.toMap());
       }
@@ -68,15 +72,21 @@ class HiveBoxes {
       }
     }
 
-    if (vocabulary.isEmpty) {
+    if (vocabulary.length < OfflineSeedData.vocabularyItems().length) {
       for (final vocab in OfflineSeedData.vocabularyItems()) {
         await vocabulary.put(vocab.id, vocab.toMap());
       }
     }
 
-    if (questions.isEmpty) {
+    if (questions.length < OfflineSeedData.quizQuestions().length) {
       for (final q in OfflineSeedData.quizQuestions()) {
         await questions.put(q.id, q.toMap());
+      }
+    }
+
+    if (videos.isEmpty) {
+      for (final video in VideoSeedData.frozenPlaylistVideos()) {
+        await videos.put(video.videoId, video.toMap());
       }
     }
   }

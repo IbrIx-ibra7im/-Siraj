@@ -2,14 +2,13 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:my_app/core/theme/app_theme.dart';
 import 'package:my_app/core/utils/bidi_utils.dart';
-import 'package:my_app/data/models/lesson_model.dart';
+import 'package:my_app/data/local/offline_seed_data.dart';
 import 'package:my_app/l10n/l10n_extension.dart';
 import 'package:my_app/presentation/providers/app_providers.dart';
-import 'package:my_app/presentation/screens/lesson_alphabet_screen.dart';
-import 'package:my_app/presentation/screens/lesson_fruits_screen.dart';
-import 'package:my_app/presentation/screens/lesson_silent_letters_screen.dart';
-import 'package:my_app/presentation/screens/lesson_templates_screen.dart';
+import 'package:my_app/presentation/screens/lessons_hub_screen.dart';
 import 'package:my_app/presentation/screens/main_shell_screen.dart';
+import 'package:my_app/presentation/screens/quiz_screen.dart';
+import 'package:my_app/presentation/screens/video_lessons_screen.dart';
 import 'package:my_app/presentation/widgets/offline_banner.dart';
 import 'package:my_app/presentation/widgets/siraj_logo.dart';
 
@@ -37,31 +36,28 @@ class _HomeDashboardScreenState extends ConsumerState<HomeDashboardScreen> {
     );
   }
 
-  void _openLesson(LessonModel lesson) {
-    Widget target;
-    switch (lesson.lessonType) {
-      case LessonType.alphabet:
-        target = LessonAlphabetScreen(lesson: lesson);
-      case LessonType.templates:
-        target = LessonTemplatesScreen(lesson: lesson);
-      case LessonType.standard:
-        target = LessonFruitsScreen(lesson: lesson);
-      case LessonType.silentLetters:
-        target = LessonSilentLettersScreen(lesson: lesson);
-    }
-    Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => target));
-  }
-
   @override
   Widget build(BuildContext context) {
     final locale = ref.watch(localeProvider).languageCode;
     final progress = ref.watch(progressProvider);
     final audioStats = ref.watch(audioCacheStatsProvider);
-    final lessons = ref.read(lessonRepositoryProvider).getLessons();
+    final repo = ref.read(lessonRepositoryProvider);
+    final lessons = repo.getLessons();
+    final videosCount = repo.getVideos().length;
     final isOnline = ref.watch(isOnlineProvider);
 
     final todayStr = formatDate(DateTime.now(), locale);
     final pctStr = formatNumber(progress.dailyProgressPercent, locale);
+    final xpStr = formatNumber(progress.xpTotal, locale);
+
+    void openLessonById(String id) {
+      final match = lessons.where((l) => l.id == id);
+      if (match.isNotEmpty) {
+        openLessonScreen(context, match.first);
+      } else {
+        ref.read(currentTabIndexProvider.notifier).state = 1;
+      }
+    }
 
     return Scaffold(
       appBar: AppBar(
@@ -73,35 +69,83 @@ class _HomeDashboardScreenState extends ConsumerState<HomeDashboardScreen> {
             Text(context.l10n.brandTitle),
           ],
         ),
-        actions: const [
-          Padding(
-            padding: EdgeInsetsDirectional.only(end: 12),
+        actions: [
+          const Padding(
+            padding: EdgeInsetsDirectional.only(end: 6),
             child: Center(child: OfflineStatusChip()),
+          ),
+          IconButton(
+            icon: const Icon(Icons.settings_outlined),
+            tooltip: context.l10n.settingsTitle,
+            onPressed: () =>
+                ref.read(currentTabIndexProvider.notifier).state = 4,
           ),
         ],
       ),
       body: ListView(
         padding: const EdgeInsetsDirectional.all(16),
         children: [
-          // Greeting & Date Card
+          // Header Greeting + XP & Progress Card
           Card(
             child: Padding(
               padding: const EdgeInsetsDirectional.all(16),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(
-                    context.l10n.welcomeToUniMate,
-                    style: Theme.of(context).textTheme.headlineSmall?.copyWith(
-                          fontWeight: FontWeight.bold,
+                  Row(
+                    children: [
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              context.l10n.welcomeToUniMate,
+                              style: Theme.of(context)
+                                  .textTheme
+                                  .headlineSmall
+                                  ?.copyWith(fontWeight: FontWeight.bold),
+                            ),
+                            const SizedBox(height: 4),
+                            Text(
+                              '${context.l10n.learnerTitle} · $todayStr',
+                              style: Theme.of(context)
+                                  .textTheme
+                                  .bodySmall
+                                  ?.copyWith(color: Colors.grey.shade700),
+                            ),
+                          ],
                         ),
-                  ),
-                  const SizedBox(height: 4),
-                  Text(
-                    '${context.l10n.dashboardSubtitle} · $todayStr',
-                    style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                          color: Colors.grey.shade700,
+                      ),
+                      Container(
+                        padding: const EdgeInsetsDirectional.symmetric(
+                          horizontal: 12,
+                          vertical: 8,
                         ),
+                        decoration: BoxDecoration(
+                          color: Colors.amber.shade50,
+                          borderRadius: BorderRadius.circular(14),
+                          border: Border.all(color: Colors.amber.shade200),
+                        ),
+                        child: Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            const Icon(
+                              Icons.bolt,
+                              size: 18,
+                              color: AppTheme.warningAmber,
+                            ),
+                            const SizedBox(width: 4),
+                            Text(
+                              context.l10n.totalXpLabel(xpStr),
+                              style: const TextStyle(
+                                fontWeight: FontWeight.bold,
+                                color: AppTheme.warningAmber,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ],
                   ),
                   const SizedBox(height: 16),
                   Row(
@@ -130,7 +174,7 @@ class _HomeDashboardScreenState extends ConsumerState<HomeDashboardScreen> {
                       minHeight: 10,
                     ),
                   ),
-                  const SizedBox(height: 16),
+                  const SizedBox(height: 14),
                   Row(
                     children: [
                       _StatPill(
@@ -157,6 +201,125 @@ class _HomeDashboardScreenState extends ConsumerState<HomeDashboardScreen> {
               ),
             ),
           ),
+
+          // 2-Column Categories Grid (inspired by uploaded UI screenshots + Video Clips)
+          Padding(
+            padding: const EdgeInsetsDirectional.only(top: 10, bottom: 8),
+            child: Text(
+              context.l10n.categoriesTitle,
+              style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                    fontWeight: FontWeight.bold,
+                  ),
+            ),
+          ),
+          GridView.count(
+            crossAxisCount: 2,
+            shrinkWrap: true,
+            physics: const NeverScrollableScrollPhysics(),
+            crossAxisSpacing: 10,
+            mainAxisSpacing: 10,
+            childAspectRatio: 1.55,
+            children: [
+              _CategoryCard(
+                title: context.l10n.catVideoClips,
+                subtitle: context.l10n.videosCountLabel(
+                  formatNumber(videosCount, locale),
+                ),
+                icon: Icons.play_circle_fill,
+                iconColor: Colors.red.shade600,
+                iconBg: Colors.red.shade50,
+                onTap: () {
+                  Navigator.of(context).push(
+                    MaterialPageRoute<void>(
+                      builder: (_) => const VideoLessonsScreen(),
+                    ),
+                  );
+                },
+              ),
+              _CategoryCard(
+                title: context.l10n.catAlphabetCompound,
+                subtitle: context.l10n.lessonsCountLabel(
+                  formatNumber(3, locale),
+                ),
+                icon: Icons.abc,
+                iconColor: Colors.teal.shade700,
+                iconBg: Colors.teal.shade50,
+                onTap: () => openLessonById(OfflineSeedData.lessonDigraphsId),
+              ),
+              _CategoryCard(
+                title: context.l10n.catGrammar,
+                subtitle: context.l10n.lessonsCountLabel(
+                  formatNumber(2, locale),
+                ),
+                icon: Icons.rule,
+                iconColor: AppTheme.primaryIndigo,
+                iconBg: Colors.indigo.shade50,
+                onTap: () => openLessonById(OfflineSeedData.lessonNegationId),
+              ),
+              _CategoryCard(
+                title: context.l10n.catWords,
+                subtitle: context.l10n.lessonsCountLabel(
+                  formatNumber(2, locale),
+                ),
+                icon: Icons.menu_book,
+                iconColor: Colors.blue.shade700,
+                iconBg: Colors.blue.shade50,
+                onTap: () => openLessonById(OfflineSeedData.lessonFruitsId),
+              ),
+              _CategoryCard(
+                title: context.l10n.catMyDictionary,
+                subtitle: context.l10n.videosCountLabel(
+                  formatNumber(repo.getVocabulary().length, locale),
+                ),
+                icon: Icons.library_books,
+                iconColor: Colors.amber.shade800,
+                iconBg: Colors.amber.shade50,
+                onTap: () =>
+                    ref.read(currentTabIndexProvider.notifier).state = 3,
+              ),
+              _CategoryCard(
+                title: context.l10n.catPrepositions,
+                subtitle: context.l10n.lessonsCountLabel(
+                  formatNumber(1, locale),
+                ),
+                icon: Icons.compare_arrows,
+                iconColor: Colors.pink.shade600,
+                iconBg: Colors.pink.shade50,
+                onTap: () => openLessonById(OfflineSeedData.lessonTemplatesId),
+              ),
+              _CategoryCard(
+                title: context.l10n.catPhrases,
+                subtitle: context.l10n.lessonsCountLabel(
+                  formatNumber(1, locale),
+                ),
+                icon: Icons.chat_bubble,
+                iconColor: Colors.deepPurple.shade600,
+                iconBg: Colors.deepPurple.shade50,
+                onTap: () => openLessonById(OfflineSeedData.lessonTemplatesId),
+              ),
+              _CategoryCard(
+                title: context.l10n.catQuizzes,
+                subtitle: context.l10n.lessonsCountLabel(
+                  formatNumber(lessons.length, locale),
+                ),
+                icon: Icons.quiz,
+                iconColor: Colors.green.shade700,
+                iconBg: Colors.green.shade50,
+                onTap: () {
+                  Navigator.of(context).push(
+                    MaterialPageRoute<void>(
+                      builder: (_) => QuizScreen(
+                        lessonId: OfflineSeedData.lessonFruitsId,
+                        lessonTitle: context.l10n.catQuizzes,
+                      ),
+                    ),
+                  );
+                },
+              ),
+            ],
+          ),
+
+          const SizedBox(height: 12),
 
           // Offline Hive Audio Cache Card
           Card(
@@ -224,90 +387,7 @@ class _HomeDashboardScreenState extends ConsumerState<HomeDashboardScreen> {
             ),
           ),
 
-          // Weekly Activity Chart (Section 9: المخططات)
-          Card(
-            child: Padding(
-              padding: const EdgeInsetsDirectional.all(16),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    context.l10n.weeklyStatsTitle,
-                    style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                          fontWeight: FontWeight.bold,
-                        ),
-                  ),
-                  const SizedBox(height: 16),
-                  SizedBox(
-                    height: 110,
-                    child: Row(
-                      crossAxisAlignment: CrossAxisAlignment.end,
-                      mainAxisAlignment: MainAxisAlignment.spaceAround,
-                      children: [
-                        _DayBar(label: context.l10n.daySat, ratio: 0.45),
-                        _DayBar(label: context.l10n.daySun, ratio: 0.70),
-                        _DayBar(label: context.l10n.dayMon, ratio: 0.55),
-                        _DayBar(label: context.l10n.dayTue, ratio: 0.85),
-                        _DayBar(label: context.l10n.dayWed, ratio: 0.65),
-                        _DayBar(
-                          label: context.l10n.dayThu,
-                          ratio: (progress.dailyProgressPercent / 100)
-                              .clamp(0.15, 1.0),
-                          highlight: true,
-                        ),
-                        _DayBar(label: context.l10n.dayFri, ratio: 0.30),
-                      ],
-                    ),
-                  ),
-                ],
-              ),
-            ),
-          ),
-
-          // Study Schedule (Section 9: الجداول الدراسية)
-          Card(
-            child: Padding(
-              padding: const EdgeInsetsDirectional.all(16),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    context.l10n.studyScheduleTitle,
-                    style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                          fontWeight: FontWeight.bold,
-                        ),
-                  ),
-                  const SizedBox(height: 8),
-                  _ScheduleTile(
-                    day: context.l10n.daySat,
-                    title: context.l10n.scheduleAlphabet,
-                    done: progress.completedLessonIds
-                        .contains('lesson-1-alphabet'),
-                  ),
-                  _ScheduleTile(
-                    day: context.l10n.dayMon,
-                    title: context.l10n.scheduleTemplates,
-                    done: progress.completedLessonIds
-                        .contains('lesson-2-templates'),
-                  ),
-                  _ScheduleTile(
-                    day: context.l10n.dayWed,
-                    title: context.l10n.scheduleFruits,
-                    done:
-                        progress.completedLessonIds.contains('lesson-3-fruits'),
-                  ),
-                  _ScheduleTile(
-                    day: context.l10n.dayThu,
-                    title: context.l10n.scheduleSilentLetters,
-                    done:
-                        progress.completedLessonIds.contains('lesson-4-silent'),
-                  ),
-                ],
-              ),
-            ),
-          ),
-
-          // Quick Access Lessons
+          // Featured Lesson Path Cards (with Duration + XP)
           Padding(
             padding: const EdgeInsetsDirectional.only(top: 8, bottom: 4),
             child: Row(
@@ -332,26 +412,21 @@ class _HomeDashboardScreenState extends ConsumerState<HomeDashboardScreen> {
               child: ListTile(
                 leading: CircleAvatar(
                   backgroundColor: AppTheme.primaryIndigo.withValues(alpha: 0.1),
-                  child: Text(
-                    formatNumber(lesson.position, locale),
-                    style: const TextStyle(
-                      color: AppTheme.primaryIndigo,
-                      fontWeight: FontWeight.bold,
-                    ),
+                  child: const Icon(
+                    Icons.play_arrow,
+                    color: AppTheme.primaryIndigo,
                   ),
                 ),
                 title: Text(lesson.translationFor(locale).title),
                 subtitle: Text(
-                  lesson.translationFor(locale).explanation,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
+                  '${context.l10n.durationMinutes(formatNumber(lesson.durationMinutes, locale))} · ${context.l10n.xpRewardBadge(formatNumber(lesson.xpReward, locale))}',
                 ),
-                trailing: const Icon(Icons.arrow_forward_ios, size: 16),
-                onTap: () => _openLesson(lesson),
+                trailing: const Icon(Icons.chevron_right),
+                onTap: () => openLessonScreen(context, lesson),
               ),
             ),
 
-          // Bilingual Notifications Preview (Section 9)
+          // Bilingual Notifications Preview
           Card(
             child: Padding(
               padding: const EdgeInsetsDirectional.all(16),
@@ -385,6 +460,70 @@ class _HomeDashboardScreenState extends ConsumerState<HomeDashboardScreen> {
             ),
           ),
         ],
+      ),
+    );
+  }
+}
+
+class _CategoryCard extends StatelessWidget {
+  const _CategoryCard({
+    required this.title,
+    required this.subtitle,
+    required this.icon,
+    required this.iconColor,
+    required this.iconBg,
+    required this.onTap,
+  });
+
+  final String title;
+  final String subtitle;
+  final IconData icon;
+  final Color iconColor;
+  final Color iconBg;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    return Card(
+      margin: EdgeInsets.zero,
+      child: InkWell(
+        borderRadius: BorderRadius.circular(16),
+        onTap: onTap,
+        child: Padding(
+          padding: const EdgeInsetsDirectional.all(12),
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              Container(
+                padding: const EdgeInsetsDirectional.all(8),
+                decoration: BoxDecoration(
+                  color: iconBg,
+                  borderRadius: BorderRadius.circular(12),
+                ),
+                child: Icon(icon, color: iconColor, size: 22),
+              ),
+              const SizedBox(height: 6),
+              Text(
+                title,
+                textAlign: TextAlign.center,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: Theme.of(context).textTheme.labelLarge?.copyWith(
+                      fontWeight: FontWeight.bold,
+                    ),
+              ),
+              Text(
+                subtitle,
+                textAlign: TextAlign.center,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: Theme.of(context).textTheme.labelSmall?.copyWith(
+                      color: Colors.grey.shade600,
+                    ),
+              ),
+            ],
+          ),
+        ),
       ),
     );
   }
@@ -430,65 +569,6 @@ class _StatPill extends StatelessWidget {
             ),
           ],
         ),
-      ),
-    );
-  }
-}
-
-class _DayBar extends StatelessWidget {
-  const _DayBar({
-    required this.label,
-    required this.ratio,
-    this.highlight = false,
-  });
-
-  final String label;
-  final double ratio;
-  final bool highlight;
-
-  @override
-  Widget build(BuildContext context) {
-    return Column(
-      mainAxisAlignment: MainAxisAlignment.end,
-      children: [
-        Container(
-          width: 22,
-          height: 75 * ratio,
-          decoration: BoxDecoration(
-            color: highlight
-                ? AppTheme.primaryIndigo
-                : AppTheme.primaryIndigo.withValues(alpha: 0.35),
-            borderRadius: BorderRadius.circular(6),
-          ),
-        ),
-        const SizedBox(height: 6),
-        Text(label, style: Theme.of(context).textTheme.labelSmall),
-      ],
-    );
-  }
-}
-
-class _ScheduleTile extends StatelessWidget {
-  const _ScheduleTile({
-    required this.day,
-    required this.title,
-    required this.done,
-  });
-
-  final String day;
-  final String title;
-  final bool done;
-
-  @override
-  Widget build(BuildContext context) {
-    return ListTile(
-      contentPadding: EdgeInsetsDirectional.zero,
-      dense: true,
-      leading: Chip(label: Text(day)),
-      title: Text(title),
-      trailing: Icon(
-        done ? Icons.check_circle : Icons.radio_button_unchecked,
-        color: done ? AppTheme.successGreen : Colors.grey,
       ),
     );
   }

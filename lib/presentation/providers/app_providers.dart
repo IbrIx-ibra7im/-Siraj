@@ -41,6 +41,7 @@ final lessonRepositoryProvider = Provider<LessonRepository>((ref) {
     alphabetBox: HiveBoxes.alphabet,
     silentRulesBox: HiveBoxes.silentRules,
     questionsBox: HiveBoxes.questions,
+    videosBox: HiveBoxes.videos,
     supabaseClient: ref.read(supabaseClientProvider),
   );
 });
@@ -341,24 +342,32 @@ class ProgressState {
     required this.completedLessonIds,
     required this.quizzesPassed,
     required this.wordsPracticed,
+    required this.xpTotal,
+    required this.watchedVideoIds,
   });
 
   final int dailyProgressPercent;
   final List<String> completedLessonIds;
   final int quizzesPassed;
   final int wordsPracticed;
+  final int xpTotal;
+  final List<String> watchedVideoIds;
 
   ProgressState copyWith({
     int? dailyProgressPercent,
     List<String>? completedLessonIds,
     int? quizzesPassed,
     int? wordsPracticed,
+    int? xpTotal,
+    List<String>? watchedVideoIds,
   }) {
     return ProgressState(
       dailyProgressPercent: dailyProgressPercent ?? this.dailyProgressPercent,
       completedLessonIds: completedLessonIds ?? this.completedLessonIds,
       quizzesPassed: quizzesPassed ?? this.quizzesPassed,
       wordsPracticed: wordsPracticed ?? this.wordsPracticed,
+      xpTotal: xpTotal ?? this.xpTotal,
+      watchedVideoIds: watchedVideoIds ?? this.watchedVideoIds,
     );
   }
 }
@@ -375,18 +384,46 @@ class ProgressController extends StateNotifier<ProgressState> {
           .cast<String>(),
       quizzesPassed: (box.get('quizzes_passed') as int?) ?? 1,
       wordsPracticed: (box.get('words_practiced') as int?) ?? 12,
+      xpTotal: (box.get('xp_total') as int?) ?? 90,
+      watchedVideoIds: ((box.get('watched_videos') as List?) ?? const [])
+          .cast<String>(),
     );
   }
 
-  Future<void> addDailyProgress(int delta, {int wordsDelta = 1}) async {
+  Future<void> addDailyProgress(int delta, {int wordsDelta = 1, int xpDelta = 10}) async {
     final nextPct = (state.dailyProgressPercent + delta).clamp(0, 100);
     final nextWords = state.wordsPracticed + wordsDelta;
+    final nextXp = state.xpTotal + xpDelta;
     state = state.copyWith(
       dailyProgressPercent: nextPct,
       wordsPracticed: nextWords,
+      xpTotal: nextXp,
     );
     await _box.put('daily_progress', nextPct);
     await _box.put('words_practiced', nextWords);
+    await _box.put('xp_total', nextXp);
+  }
+
+  Future<void> toggleVideoWatched(String videoId, {int xpReward = 30}) async {
+    final list = List<String>.from(state.watchedVideoIds);
+    var nextXp = state.xpTotal;
+    var nextPct = state.dailyProgressPercent;
+    if (list.contains(videoId)) {
+      list.remove(videoId);
+      nextXp = (nextXp - xpReward).clamp(0, 999999);
+    } else {
+      list.add(videoId);
+      nextXp += xpReward;
+      nextPct = (nextPct + 10).clamp(0, 100);
+    }
+    state = state.copyWith(
+      watchedVideoIds: list,
+      xpTotal: nextXp,
+      dailyProgressPercent: nextPct,
+    );
+    await _box.put('watched_videos', list);
+    await _box.put('xp_total', nextXp);
+    await _box.put('daily_progress', nextPct);
   }
 
   Future<void> recordQuizCompletion({
@@ -400,14 +437,17 @@ class ProgressController extends StateNotifier<ProgressState> {
     }
     final nextQuizzes = state.quizzesPassed + 1;
     final nextPct = (state.dailyProgressPercent + 20).clamp(0, 100);
+    final nextXp = state.xpTotal + (score * 15);
     state = state.copyWith(
       dailyProgressPercent: nextPct,
       completedLessonIds: completed,
       quizzesPassed: nextQuizzes,
+      xpTotal: nextXp,
     );
     await _box.put('daily_progress', nextPct);
     await _box.put('completed_lessons', completed);
     await _box.put('quizzes_passed', nextQuizzes);
+    await _box.put('xp_total', nextXp);
   }
 }
 

@@ -272,6 +272,12 @@ abstract class AppLocalizations {
   /// **'Lessons'**
   String get navLessons;
 
+  /// No description provided for @navSpeak.
+  ///
+  /// In en, this message translates to:
+  /// **'Speak'**
+  String get navSpeak;
+
   /// No description provided for @navDictionary.
   ///
   /// In en, this message translates to:
@@ -283,6 +289,264 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Settings'**
   String get navSettings;
+
+  /// No description provided for @learnerTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'English Learner'**
+  String get learnerTitle;
+
+  /// No description provided for @totalXpLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'{xp} XP'**
+  String totalXpLabel(String xp);
+
+  /// No description provided for @durationMinutes.
+  ///
+  /// In en, this message translates to:
+  /// **'{minutes} min'**
+  String durationMinutes(String minutes);
+
+  /// No description provided for @xpRewardBadge.
+  ///
+  /// In en, this message translates to:
+  /// **'+{xp} XP'**
+  String xpRewardBadge(String xp);
+
+  /// No description provided for @categoriesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Learning Sections'**
+  String get categoriesTitle;
+
+  /// No description provided for @catWords.
+  ///
+  /// In en, this message translates to:
+  /// **'Words'**
+  String get catWords;
+
+  /// No description provided for @catGrammar.
+  ///
+  /// In en, this message translates to:
+  /// **'Grammar'**
+  String get catGrammar;
+
+  /// No description provided for @catPhrases.
+  ///
+  /// In en, this message translates to:
+  /// **'Phrases'**
+  String get catPhrases;
+
+  /// No description provided for @catMyDictionary.
+  ///
+  /// In en, this message translates to:
+  /// **'My Dictionary'**
+  String get catMyDictionary;
+
+  /// No description provided for @catAlphabetCompound.
+  ///
+  /// In en, this message translates to:
+  /// **'Letters & Digraphs'**
+  String get catAlphabetCompound;
+
+  /// No description provided for @catPrepositions.
+  ///
+  /// In en, this message translates to:
+  /// **'Prepositions'**
+  String get catPrepositions;
+
+  /// No description provided for @catQuizzes.
+  ///
+  /// In en, this message translates to:
+  /// **'Quizzes'**
+  String get catQuizzes;
+
+  /// No description provided for @catVideoClips.
+  ///
+  /// In en, this message translates to:
+  /// **'Learn from Video Clips'**
+  String get catVideoClips;
+
+  /// No description provided for @lessonsCountLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} lessons'**
+  String lessonsCountLabel(String count);
+
+  /// No description provided for @videosCountLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} clips'**
+  String videosCountLabel(String count);
+
+  /// No description provided for @videoClipsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Learn from Video Clips'**
+  String get videoClipsTitle;
+
+  /// No description provided for @videoPlaylistSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Audio-visual shadowing series · Frozen clips'**
+  String get videoPlaylistSubtitle;
+
+  /// No description provided for @searchVideosHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Search video clips by number or title...'**
+  String get searchVideosHint;
+
+  /// No description provided for @filterUnwatched.
+  ///
+  /// In en, this message translates to:
+  /// **'Unwatched'**
+  String get filterUnwatched;
+
+  /// No description provided for @filterWatched.
+  ///
+  /// In en, this message translates to:
+  /// **'Watched'**
+  String get filterWatched;
+
+  /// No description provided for @watchVideoBtn.
+  ///
+  /// In en, this message translates to:
+  /// **'Watch Video on YouTube'**
+  String get watchVideoBtn;
+
+  /// No description provided for @markAsWatchedBtn.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark as Watched (+30 XP)'**
+  String get markAsWatchedBtn;
+
+  /// No description provided for @watchedBadge.
+  ///
+  /// In en, this message translates to:
+  /// **'Watched'**
+  String get watchedBadge;
+
+  /// No description provided for @videoWatchedProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'{watched} of {total} clips completed'**
+  String videoWatchedProgress(String watched, String total);
+
+  /// No description provided for @refreshPlaylistBtn.
+  ///
+  /// In en, this message translates to:
+  /// **'Refresh Playlist'**
+  String get refreshPlaylistBtn;
+
+  /// No description provided for @playlistRefreshed.
+  ///
+  /// In en, this message translates to:
+  /// **'Playlist updated in Hive'**
+  String get playlistRefreshed;
+
+  /// No description provided for @videoShadowingTipsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'How to study this clip'**
+  String get videoShadowingTipsTitle;
+
+  /// No description provided for @videoShadowingTip1.
+  ///
+  /// In en, this message translates to:
+  /// **'1. Listen carefully to each English line without reading first.'**
+  String get videoShadowingTip1;
+
+  /// No description provided for @videoShadowingTip2.
+  ///
+  /// In en, this message translates to:
+  /// **'2. Repeat aloud immediately in the same rhythm (shadowing).'**
+  String get videoShadowingTip2;
+
+  /// No description provided for @videoShadowingTip3.
+  ///
+  /// In en, this message translates to:
+  /// **'3. Practice key words below offline using Hive audio.'**
+  String get videoShadowingTip3;
+
+  /// No description provided for @speakStudioTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Pronunciation Studio'**
+  String get speakStudioTitle;
+
+  /// No description provided for @speakStudioSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Listen and compare US & UK pronunciation offline'**
+  String get speakStudioSubtitle;
+
+  /// No description provided for @speakCompareSoundsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Sound Contrast Practice'**
+  String get speakCompareSoundsTitle;
+
+  /// No description provided for @speakChallengeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Quick Listening Challenge'**
+  String get speakChallengeTitle;
+
+  /// No description provided for @speakChallengePrompt.
+  ///
+  /// In en, this message translates to:
+  /// **'Listen to the word and pick what you heard:'**
+  String get speakChallengePrompt;
+
+  /// No description provided for @speakNewChallengeBtn.
+  ///
+  /// In en, this message translates to:
+  /// **'Next Word'**
+  String get speakNewChallengeBtn;
+
+  /// No description provided for @lesson5Title.
+  ///
+  /// In en, this message translates to:
+  /// **'Lesson 5 · Compound Letters (Digraphs)'**
+  String get lesson5Title;
+
+  /// No description provided for @lesson5Subtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Learn SH, CH, TH, PH, WH, CK, NG sounds & examples'**
+  String get lesson5Subtitle;
+
+  /// No description provided for @lesson6Title.
+  ///
+  /// In en, this message translates to:
+  /// **'Lesson 6 · Negation in English'**
+  String get lesson6Title;
+
+  /// No description provided for @lesson6Subtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Negate sentences using not, don\'t, doesn\'t, didn\'t'**
+  String get lesson6Subtitle;
+
+  /// No description provided for @affirmativeLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Affirmative'**
+  String get affirmativeLabel;
+
+  /// No description provided for @negativeLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Negative'**
+  String get negativeLabel;
+
+  /// No description provided for @negationRuleLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Negation Rule'**
+  String get negationRuleLabel;
 
   /// No description provided for @signInTitle.
   ///

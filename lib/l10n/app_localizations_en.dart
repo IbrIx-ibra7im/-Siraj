@@ -99,10 +99,162 @@ class AppLocalizationsEn extends AppLocalizations {
   String get navLessons => 'Lessons';
 
   @override
+  String get navSpeak => 'Speak';
+
+  @override
   String get navDictionary => 'Dictionary';
 
   @override
   String get navSettings => 'Settings';
+
+  @override
+  String get learnerTitle => 'English Learner';
+
+  @override
+  String totalXpLabel(String xp) {
+    return '$xp XP';
+  }
+
+  @override
+  String durationMinutes(String minutes) {
+    return '$minutes min';
+  }
+
+  @override
+  String xpRewardBadge(String xp) {
+    return '+$xp XP';
+  }
+
+  @override
+  String get categoriesTitle => 'Learning Sections';
+
+  @override
+  String get catWords => 'Words';
+
+  @override
+  String get catGrammar => 'Grammar';
+
+  @override
+  String get catPhrases => 'Phrases';
+
+  @override
+  String get catMyDictionary => 'My Dictionary';
+
+  @override
+  String get catAlphabetCompound => 'Letters & Digraphs';
+
+  @override
+  String get catPrepositions => 'Prepositions';
+
+  @override
+  String get catQuizzes => 'Quizzes';
+
+  @override
+  String get catVideoClips => 'Learn from Video Clips';
+
+  @override
+  String lessonsCountLabel(String count) {
+    return '$count lessons';
+  }
+
+  @override
+  String videosCountLabel(String count) {
+    return '$count clips';
+  }
+
+  @override
+  String get videoClipsTitle => 'Learn from Video Clips';
+
+  @override
+  String get videoPlaylistSubtitle =>
+      'Audio-visual shadowing series · Frozen clips';
+
+  @override
+  String get searchVideosHint => 'Search video clips by number or title...';
+
+  @override
+  String get filterUnwatched => 'Unwatched';
+
+  @override
+  String get filterWatched => 'Watched';
+
+  @override
+  String get watchVideoBtn => 'Watch Video on YouTube';
+
+  @override
+  String get markAsWatchedBtn => 'Mark as Watched (+30 XP)';
+
+  @override
+  String get watchedBadge => 'Watched';
+
+  @override
+  String videoWatchedProgress(String watched, String total) {
+    return '$watched of $total clips completed';
+  }
+
+  @override
+  String get refreshPlaylistBtn => 'Refresh Playlist';
+
+  @override
+  String get playlistRefreshed => 'Playlist updated in Hive';
+
+  @override
+  String get videoShadowingTipsTitle => 'How to study this clip';
+
+  @override
+  String get videoShadowingTip1 =>
+      '1. Listen carefully to each English line without reading first.';
+
+  @override
+  String get videoShadowingTip2 =>
+      '2. Repeat aloud immediately in the same rhythm (shadowing).';
+
+  @override
+  String get videoShadowingTip3 =>
+      '3. Practice key words below offline using Hive audio.';
+
+  @override
+  String get speakStudioTitle => 'Pronunciation Studio';
+
+  @override
+  String get speakStudioSubtitle =>
+      'Listen and compare US & UK pronunciation offline';
+
+  @override
+  String get speakCompareSoundsTitle => 'Sound Contrast Practice';
+
+  @override
+  String get speakChallengeTitle => 'Quick Listening Challenge';
+
+  @override
+  String get speakChallengePrompt =>
+      'Listen to the word and pick what you heard:';
+
+  @override
+  String get speakNewChallengeBtn => 'Next Word';
+
+  @override
+  String get lesson5Title => 'Lesson 5 · Compound Letters (Digraphs)';
+
+  @override
+  String get lesson5Subtitle =>
+      'Learn SH, CH, TH, PH, WH, CK, NG sounds & examples';
+
+  @override
+  String get lesson6Title => 'Lesson 6 · Negation in English';
+
+  @override
+  String get lesson6Subtitle =>
+      'Negate sentences using not, don\'t, doesn\'t, didn\'t';
+
+  @override
+  String get affirmativeLabel => 'Affirmative';
+
+  @override
+  String get negativeLabel => 'Negative';
+
+  @override
+  String get negationRuleLabel => 'Negation Rule';
 
   @override
   String get signInTitle => 'Sign In';

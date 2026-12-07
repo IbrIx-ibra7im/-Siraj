@@ -9,12 +9,17 @@ class OfflineSeedData {
   static const String lessonTemplatesId = 'lesson-2-templates';
   static const String lessonFruitsId = 'lesson-3-fruits';
   static const String lessonSilentId = 'lesson-4-silent';
+  static const String lessonDigraphsId = 'lesson-5-digraphs';
+  static const String lessonNegationId = 'lesson-6-negation';
 
   static List<LessonModel> lessons() => [
         const LessonModel(
           id: lessonAlphabetId,
           position: 1,
           lessonType: LessonType.alphabet,
+          durationMinutes: 10,
+          xpReward: 30,
+          category: 'alphabet',
           translations: {
             'ar': LessonTranslation(
               lessonId: lessonAlphabetId,
@@ -36,20 +41,23 @@ class OfflineSeedData {
           id: lessonTemplatesId,
           position: 2,
           lessonType: LessonType.templates,
+          durationMinutes: 12,
+          xpReward: 40,
+          category: 'grammar',
           translations: {
             'ar': LessonTranslation(
               lessonId: lessonTemplatesId,
               locale: 'ar',
-              title: 'الدرس الثاني: قوالب المحتوى الثلاثة',
+              title: 'الدرس الثاني: الضمائر والأفعال وحروف الجر',
               explanation:
-                  'تعلم الكلمات الأساسية (الضمائر وحروف الجر)، الأفعال المتصرفة في المضارع والماضي، والأسئلة الشائعة مع النطق بالعربية.',
+                  'تعلم الضمائر الشخصية (I, You, He, She, They, We)، حروف الجر، الأفعال المتصرفة في المضارع والماضي، والأسئلة الشائعة.',
             ),
             'en': LessonTranslation(
               lessonId: lessonTemplatesId,
               locale: 'en',
-              title: 'Lesson 2 · Content Templates',
+              title: 'Lesson 2 · Pronouns, Verbs & Phrases',
               explanation:
-                  'Learn basic words (pronouns, verbs, prepositions), conjugated present & past verbs, and common daily questions with Arabic pronunciation.',
+                  'Learn personal pronouns, prepositions, conjugated present & past verbs, and common daily questions with Arabic pronunciation.',
             ),
           },
         ),
@@ -57,6 +65,9 @@ class OfflineSeedData {
           id: lessonFruitsId,
           position: 3,
           lessonType: LessonType.standard,
+          durationMinutes: 10,
+          xpReward: 30,
+          category: 'words',
           translations: {
             'ar': LessonTranslation(
               lessonId: lessonFruitsId,
@@ -78,6 +89,9 @@ class OfflineSeedData {
           id: lessonSilentId,
           position: 4,
           lessonType: LessonType.silentLetters,
+          durationMinutes: 15,
+          xpReward: 50,
+          category: 'alphabet',
           translations: {
             'ar': LessonTranslation(
               lessonId: lessonSilentId,
@@ -92,6 +106,54 @@ class OfflineSeedData {
               title: 'Lesson 4 · Silent Letters',
               explanation:
                   'Silent letters are written in a word without being pronounced, such as K in knife and B in lamb. Shown in grey with strikethrough plus rules and exceptions.',
+            ),
+          },
+        ),
+        const LessonModel(
+          id: lessonDigraphsId,
+          position: 5,
+          lessonType: LessonType.digraphs,
+          durationMinutes: 15,
+          xpReward: 50,
+          category: 'alphabet',
+          translations: {
+            'ar': LessonTranslation(
+              lessonId: lessonDigraphsId,
+              locale: 'ar',
+              title: 'الدرس الخامس: الحروف المركبة',
+              explanation:
+                  'تعلّم نطق وكتابة الحروف المركبة مثل SH, CH, TH, PH, WH, CK, NG مع أمثلة صوتية وتمارين.',
+            ),
+            'en': LessonTranslation(
+              lessonId: lessonDigraphsId,
+              locale: 'en',
+              title: 'Lesson 5 · Compound Letters',
+              explanation:
+                  'Learn how to pronounce and read English digraphs like SH, CH, TH, PH, WH, CK, and NG with audio examples.',
+            ),
+          },
+        ),
+        const LessonModel(
+          id: lessonNegationId,
+          position: 6,
+          lessonType: LessonType.negation,
+          durationMinutes: 15,
+          xpReward: 50,
+          category: 'grammar',
+          translations: {
+            'ar': LessonTranslation(
+              lessonId: lessonNegationId,
+              locale: 'ar',
+              title: 'الدرس السادس: النفي في الإنجليزية',
+              explanation:
+                  'كيف تنفي الجمل الإنجليزية باستخدام not و don\'t و doesn\'t و didn\'t مع مقارنة الجملة المثبتة والمنفية.',
+            ),
+            'en': LessonTranslation(
+              lessonId: lessonNegationId,
+              locale: 'en',
+              title: 'Lesson 6 · Negation in English',
+              explanation:
+                  'Learn how to negate English sentences using not, don\'t, doesn\'t, and didn\'t with interactive examples.',
             ),
           },
         ),
@@ -1116,6 +1178,112 @@ class OfflineSeedData {
           phonetic: '/bɔːl/',
           pronunciationAr: 'بول',
         ),
+
+        // Extra prepositions for Prepositions section
+        const Vocab(
+          id: 'prep-on',
+          lessonId: lessonTemplatesId,
+          wordEn: 'on',
+          translationAr: 'على',
+          phonetic: '/ɒn/',
+          pronunciationAr: 'أون',
+          kind: 'word',
+          category: 'prepositions',
+        ),
+        const Vocab(
+          id: 'prep-at',
+          lessonId: lessonTemplatesId,
+          wordEn: 'at',
+          translationAr: 'عند / في',
+          phonetic: '/æt/',
+          pronunciationAr: 'آت',
+          kind: 'word',
+          category: 'prepositions',
+        ),
+        const Vocab(
+          id: 'prep-under',
+          lessonId: lessonTemplatesId,
+          wordEn: 'under',
+          translationAr: 'تحت',
+          phonetic: '/ˈʌn.dər/',
+          pronunciationAr: 'أندر',
+          kind: 'word',
+          category: 'prepositions',
+        ),
+
+        // Lesson 5: Compound Letters (Digraphs)
+        const Vocab(
+          id: 'digraph-sh',
+          lessonId: lessonDigraphsId,
+          wordEn: 'ship',
+          translationAr: 'سفينة (SH = ش)',
+          phonetic: '/ʃɪp/',
+          pronunciationAr: 'شِب',
+          category: 'sh',
+        ),
+        const Vocab(
+          id: 'digraph-ch',
+          lessonId: lessonDigraphsId,
+          wordEn: 'chair',
+          translationAr: 'كرسي (CH = تش)',
+          phonetic: '/tʃeər/',
+          pronunciationAr: 'تشير',
+          category: 'ch',
+        ),
+        const Vocab(
+          id: 'digraph-th-1',
+          lessonId: lessonDigraphsId,
+          wordEn: 'think',
+          translationAr: 'يفكر (TH = ث)',
+          phonetic: '/θɪŋk/',
+          pronunciationAr: 'ثينك',
+          category: 'th',
+        ),
+        const Vocab(
+          id: 'digraph-th-2',
+          lessonId: lessonDigraphsId,
+          wordEn: 'this',
+          translationAr: 'هذا (TH = ذ)',
+          phonetic: '/ðɪs/',
+          pronunciationAr: 'ذِس',
+          category: 'th',
+        ),
+        const Vocab(
+          id: 'digraph-ph',
+          lessonId: lessonDigraphsId,
+          wordEn: 'phone',
+          translationAr: 'هاتف (PH = ف)',
+          phonetic: '/foʊn/',
+          pronunciationAr: 'فون',
+          category: 'ph',
+        ),
+        const Vocab(
+          id: 'digraph-wh',
+          lessonId: lessonDigraphsId,
+          wordEn: 'what',
+          translationAr: 'ماذا (WH = و)',
+          phonetic: '/wɒt/',
+          pronunciationAr: 'وات',
+          category: 'wh',
+        ),
+        const Vocab(
+          id: 'digraph-ck',
+          lessonId: lessonDigraphsId,
+          wordEn: 'clock',
+          translationAr: 'ساعة حائط (CK = ك)',
+          phonetic: '/klɒk/',
+          pronunciationAr: 'كلوك',
+          category: 'ck',
+        ),
+        const Vocab(
+          id: 'digraph-ng',
+          lessonId: lessonDigraphsId,
+          wordEn: 'sing',
+          translationAr: 'يغني (NG = نغ)',
+          phonetic: '/sɪŋ/',
+          pronunciationAr: 'سينغ',
+          category: 'ng',
+        ),
       ];
 
   static List<QuizQuestion> quizQuestions() => const [
@@ -1373,6 +1541,106 @@ class OfflineSeedData {
               prompt: 'Listen to "write" — which initial letter is silent?',
               options: ['R', 'W', 'I'],
               explanation: 'W is silent before R at the beginning of a word (wr).',
+            ),
+          },
+        ),
+
+        // Digraphs Quiz (Lesson 5)
+        QuizQuestion(
+          id: 'q-digraph-1',
+          lessonId: lessonDigraphsId,
+          correctIndex: 1,
+          audioWord: 'phone',
+          translations: {
+            'ar': QuestionTranslation(
+              questionId: 'q-digraph-1',
+              locale: 'ar',
+              prompt: 'كيف يُنطق الحرفان المركبان PH في كلمة "phone"؟',
+              options: ['ب (P)', 'ف (F)', 'ش (SH)'],
+              explanation: 'الحرفان PH يُنطقان معاً بصوت حرف الفاء /f/ مثل phone و photo.',
+            ),
+            'en': QuestionTranslation(
+              questionId: 'q-digraph-1',
+              locale: 'en',
+              prompt: 'How is "PH" pronounced in "phone"?',
+              options: ['/p/', '/f/', '/ʃ/'],
+              explanation: 'PH together makes the /f/ sound as in phone and photo.',
+            ),
+          },
+        ),
+        QuizQuestion(
+          id: 'q-digraph-2',
+          lessonId: lessonDigraphsId,
+          correctIndex: 0,
+          audioWord: 'chair',
+          translations: {
+            'ar': QuestionTranslation(
+              questionId: 'q-digraph-2',
+              locale: 'ar',
+              prompt: 'أي حرفين مركبين في كلمة "chair" يعطيان صوت (تش)؟',
+              options: ['CH', 'SH', 'TH'],
+              explanation: 'CH في كلمة chair يُنطق "تش" /tʃ/.',
+            ),
+            'en': QuestionTranslation(
+              questionId: 'q-digraph-2',
+              locale: 'en',
+              prompt: 'Which compound letters make the /tʃ/ sound in "chair"?',
+              options: ['CH', 'SH', 'TH'],
+              explanation: 'CH in "chair" produces the /tʃ/ sound.',
+            ),
+          },
+        ),
+
+        // Negation Quiz (Lesson 6)
+        QuizQuestion(
+          id: 'q-neg-1',
+          lessonId: lessonNegationId,
+          correctIndex: 1,
+          audioWord: "He doesn't go",
+          translations: {
+            'ar': QuestionTranslation(
+              questionId: 'q-neg-1',
+              locale: 'ar',
+              prompt: 'ما النفي الصحيح لجملة "He likes apples"؟',
+              options: [
+                "He don't like apples",
+                "He doesn't like apples",
+                "He not like apples",
+              ],
+              explanation: 'مع الضمائر He / She / It نستخدم doesn\'t ثم الفعل في المصدر.',
+            ),
+            'en': QuestionTranslation(
+              questionId: 'q-neg-1',
+              locale: 'en',
+              prompt: 'Choose the correct negation of "He likes apples":',
+              options: [
+                "He don't like apples",
+                "He doesn't like apples",
+                "He not like apples",
+              ],
+              explanation: 'With He / She / It, use doesn\'t + base verb.',
+            ),
+          },
+        ),
+        QuizQuestion(
+          id: 'q-neg-2',
+          lessonId: lessonNegationId,
+          correctIndex: 0,
+          audioWord: "I don't know",
+          translations: {
+            'ar': QuestionTranslation(
+              questionId: 'q-neg-2',
+              locale: 'ar',
+              prompt: 'اختر النفي الصحيح لجملة "I know"؟',
+              options: ["I don't know", "I doesn't know", "I amn't know"],
+              explanation: 'مع الضمير I نستخدم don\'t قبل الفعل الأساسي.',
+            ),
+            'en': QuestionTranslation(
+              questionId: 'q-neg-2',
+              locale: 'en',
+              prompt: 'How do you negate "I know"?',
+              options: ["I don't know", "I doesn't know", "I amn't know"],
+              explanation: 'With I / You / We / They, use don\'t + base verb.',
             ),
           },
         ),

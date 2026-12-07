@@ -28,7 +28,14 @@ class LessonTranslation {
   }
 }
 
-enum LessonType { alphabet, templates, standard, silentLetters }
+enum LessonType {
+  alphabet,
+  templates,
+  standard,
+  silentLetters,
+  digraphs,
+  negation,
+}
 
 class LessonModel {
   const LessonModel({
@@ -37,6 +44,9 @@ class LessonModel {
     required this.lessonType,
     required this.translations,
     this.unitId,
+    this.durationMinutes = 10,
+    this.xpReward = 30,
+    this.category = 'words',
   });
 
   final String id;
@@ -44,6 +54,9 @@ class LessonModel {
   final int position;
   final LessonType lessonType;
   final Map<String, LessonTranslation> translations;
+  final int durationMinutes;
+  final int xpReward;
+  final String category;
 
   LessonTranslation translationFor(String locale) {
     return translations[locale] ??
@@ -56,6 +69,9 @@ class LessonModel {
         'unit_id': unitId,
         'position': position,
         'lesson_type': lessonType.name,
+        'duration_minutes': durationMinutes,
+        'xp_reward': xpReward,
+        'category': category,
         'translations':
             translations.map((k, v) => MapEntry(k, v.toMap())),
       };
@@ -76,6 +92,9 @@ class LessonModel {
         (e) => e.name == map['lesson_type'],
         orElse: () => LessonType.standard,
       ),
+      durationMinutes: (map['duration_minutes'] as num?)?.toInt() ?? 10,
+      xpReward: (map['xp_reward'] as num?)?.toInt() ?? 30,
+      category: (map['category'] as String?) ?? 'words',
       translations: translations,
     );
   }

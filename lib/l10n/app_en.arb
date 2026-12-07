@@ -35,8 +35,87 @@
 
   "navHome": "Home",
   "navLessons": "Lessons",
+  "navSpeak": "Speak",
   "navDictionary": "Dictionary",
   "navSettings": "Settings",
+
+  "learnerTitle": "English Learner",
+  "totalXpLabel": "{xp} XP",
+  "@totalXpLabel": {
+    "placeholders": {
+      "xp": { "type": "String" }
+    }
+  },
+  "durationMinutes": "{minutes} min",
+  "@durationMinutes": {
+    "placeholders": {
+      "minutes": { "type": "String" }
+    }
+  },
+  "xpRewardBadge": "+{xp} XP",
+  "@xpRewardBadge": {
+    "placeholders": {
+      "xp": { "type": "String" }
+    }
+  },
+  "categoriesTitle": "Learning Sections",
+  "catWords": "Words",
+  "catGrammar": "Grammar",
+  "catPhrases": "Phrases",
+  "catMyDictionary": "My Dictionary",
+  "catAlphabetCompound": "Letters & Digraphs",
+  "catPrepositions": "Prepositions",
+  "catQuizzes": "Quizzes",
+  "catVideoClips": "Learn from Video Clips",
+  "lessonsCountLabel": "{count} lessons",
+  "@lessonsCountLabel": {
+    "placeholders": {
+      "count": { "type": "String" }
+    }
+  },
+  "videosCountLabel": "{count} clips",
+  "@videosCountLabel": {
+    "placeholders": {
+      "count": { "type": "String" }
+    }
+  },
+
+  "videoClipsTitle": "Learn from Video Clips",
+  "videoPlaylistSubtitle": "Audio-visual shadowing series · Frozen clips",
+  "searchVideosHint": "Search video clips by number or title...",
+  "filterUnwatched": "Unwatched",
+  "filterWatched": "Watched",
+  "watchVideoBtn": "Watch Video on YouTube",
+  "markAsWatchedBtn": "Mark as Watched (+30 XP)",
+  "watchedBadge": "Watched",
+  "videoWatchedProgress": "{watched} of {total} clips completed",
+  "@videoWatchedProgress": {
+    "placeholders": {
+      "watched": { "type": "String" },
+      "total": { "type": "String" }
+    }
+  },
+  "refreshPlaylistBtn": "Refresh Playlist",
+  "playlistRefreshed": "Playlist updated in Hive",
+  "videoShadowingTipsTitle": "How to study this clip",
+  "videoShadowingTip1": "1. Listen carefully to each English line without reading first.",
+  "videoShadowingTip2": "2. Repeat aloud immediately in the same rhythm (shadowing).",
+  "videoShadowingTip3": "3. Practice key words below offline using Hive audio.",
+
+  "speakStudioTitle": "Pronunciation Studio",
+  "speakStudioSubtitle": "Listen and compare US & UK pronunciation offline",
+  "speakCompareSoundsTitle": "Sound Contrast Practice",
+  "speakChallengeTitle": "Quick Listening Challenge",
+  "speakChallengePrompt": "Listen to the word and pick what you heard:",
+  "speakNewChallengeBtn": "Next Word",
+
+  "lesson5Title": "Lesson 5 · Compound Letters (Digraphs)",
+  "lesson5Subtitle": "Learn SH, CH, TH, PH, WH, CK, NG sounds & examples",
+  "lesson6Title": "Lesson 6 · Negation in English",
+  "lesson6Subtitle": "Negate sentences using not, don't, doesn't, didn't",
+  "affirmativeLabel": "Affirmative",
+  "negativeLabel": "Negative",
+  "negationRuleLabel": "Negation Rule",
 
   "signInTitle": "Sign In",
   "signUpTitle": "Create Account",

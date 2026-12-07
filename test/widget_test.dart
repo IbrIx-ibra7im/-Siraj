@@ -16,9 +16,11 @@ import 'package:my_app/data/local/hive_boxes.dart';
 import 'package:my_app/data/models/app_release_info.dart';
 import 'package:my_app/data/models/vocab_model.dart';
 import 'package:my_app/data/repositories/dictionary_repository.dart';
+import 'package:my_app/data/repositories/lesson_repository.dart';
 import 'package:my_app/data/services/update_service.dart';
 import 'package:my_app/l10n/app_localizations.dart';
 import 'package:my_app/presentation/providers/app_providers.dart';
+import 'package:my_app/presentation/screens/video_lessons_screen.dart';
 import 'package:my_app/presentation/widgets/silent_word.dart';
 import 'package:my_app/presentation/widgets/update_dialog.dart';
 import 'package:my_app/presentation/widgets/vocab_row.dart';
@@ -313,11 +315,70 @@ void main() {
     expect(find.text('ما الجديد في هذا الإصدار:'), findsOneWidget);
     expect(find.text('إضافة نظام الفحص التلقائي للتحديثات.'), findsOneWidget);
 
+    expect(find.text('تحديث الآن'), findsOneWidget);
     await tester.tap(find.text('تحديث الآن'));
     expect(launchedUri.toString(), release.downloadUrl);
 
     await tester.tap(find.text('صفحة الإصدار'));
     expect(launchedUri.toString(), release.htmlUrl);
+  });
+
+  test('All 51 YouTube video clips & 6 lessons are seeded offline in Hive',
+      () async {
+    final repo = LessonRepository(
+      lessonsBox: HiveBoxes.lessons,
+      vocabularyBox: HiveBoxes.vocabulary,
+      alphabetBox: HiveBoxes.alphabet,
+      silentRulesBox: HiveBoxes.silentRules,
+      questionsBox: HiveBoxes.questions,
+      videosBox: HiveBoxes.videos,
+    );
+
+    final lessons = repo.getLessons();
+    expect(lessons.length, 6);
+
+    final videos = repo.getVideos();
+    expect(videos.length, 51);
+    expect(videos.first.videoId, 'qFS4nQG39L4');
+    expect(videos.last.videoId, '-kM8eJFPdtU');
+
+    final progress = ProgressController(HiveBoxes.settings);
+    final startXp = progress.state.xpTotal;
+    await progress.toggleVideoWatched(videos.first.videoId);
+    expect(progress.state.watchedVideoIds, contains(videos.first.videoId));
+    expect(progress.state.xpTotal, startXp + 30);
+  });
+
+  testWidgets('VideoLessonsScreen renders Arabic title and searches 51 clips',
+      (tester) async {
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          isOnlineProvider.overrideWith(
+            (ref) => ConnectivityController(
+              ref.read(settingsBoxProvider),
+              listenPlatform: false,
+            ),
+          ),
+        ],
+        child: MaterialApp(
+          locale: const Locale('ar'),
+          supportedLocales: AppLocalizations.supportedLocales,
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          home: const VideoLessonsScreen(),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.text('التعلم من مقاطع الفيديو'), findsOneWidget);
+    expect(find.textContaining('50'), findsNothing);
+    await tester.enterText(find.byType(TextField), 'ملكة الثلج 50');
+    await tester.pumpAndSettle();
+    expect(
+      find.text('تعلم الانجليزية بطريقة التلقين السمعي من فيلم ملكة الثلج 50'),
+      findsOneWidget,
+    );
   });
 
   testWidgets('App onboarding, guest entry, and instant RTL/LTR switch',

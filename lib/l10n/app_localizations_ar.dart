@@ -98,10 +98,160 @@ class AppLocalizationsAr extends AppLocalizations {
   String get navLessons => 'الدروس';
 
   @override
+  String get navSpeak => 'نُطق';
+
+  @override
   String get navDictionary => 'القاموس';
 
   @override
   String get navSettings => 'الإعدادات';
+
+  @override
+  String get learnerTitle => 'طالب العلم';
+
+  @override
+  String totalXpLabel(String xp) {
+    return '$xp XP';
+  }
+
+  @override
+  String durationMinutes(String minutes) {
+    return '$minutes دقيقة';
+  }
+
+  @override
+  String xpRewardBadge(String xp) {
+    return '+$xp XP';
+  }
+
+  @override
+  String get categoriesTitle => 'أقسام التعلم';
+
+  @override
+  String get catWords => 'الكلمات';
+
+  @override
+  String get catGrammar => 'القواعد';
+
+  @override
+  String get catPhrases => 'العبارات';
+
+  @override
+  String get catMyDictionary => 'قاموسي';
+
+  @override
+  String get catAlphabetCompound => 'الحروف والمركبة';
+
+  @override
+  String get catPrepositions => 'حروف الجر';
+
+  @override
+  String get catQuizzes => 'اختبارات';
+
+  @override
+  String get catVideoClips => 'التعلم من مقاطع الفيديو';
+
+  @override
+  String lessonsCountLabel(String count) {
+    return '$count دروس';
+  }
+
+  @override
+  String videosCountLabel(String count) {
+    return '$count مقطعاً';
+  }
+
+  @override
+  String get videoClipsTitle => 'التعلم من مقاطع الفيديو';
+
+  @override
+  String get videoPlaylistSubtitle => 'سلسلة التلقين السمعي · مقاطع ملكة الثلج';
+
+  @override
+  String get searchVideosHint => 'ابحث عن مقطع برقم الحلقة أو العنوان...';
+
+  @override
+  String get filterUnwatched => 'غير مكتمل';
+
+  @override
+  String get filterWatched => 'تمت المشاهدة';
+
+  @override
+  String get watchVideoBtn => 'تشغيل المقطع على يوتيوب';
+
+  @override
+  String get markAsWatchedBtn => 'تحديد كمُشاهد (+٣٠ XP)';
+
+  @override
+  String get watchedBadge => 'مُكتمل';
+
+  @override
+  String videoWatchedProgress(String watched, String total) {
+    return 'تمت مشاهدة $watched من $total مقطعاً';
+  }
+
+  @override
+  String get refreshPlaylistBtn => 'تحديث المقاطع';
+
+  @override
+  String get playlistRefreshed => 'تم تحديث قائمة المقاطع في Hive';
+
+  @override
+  String get videoShadowingTipsTitle => 'طريقة المذاكرة بالتلقين السمعي';
+
+  @override
+  String get videoShadowingTip1 =>
+      '١. استمع للجملة الإنجليزية بتركيز أولاً دون ترجمة.';
+
+  @override
+  String get videoShadowingTip2 =>
+      '٢. كرّر النطق بصوتٍ عالٍ مباشرة وبنفس الإيقاع.';
+
+  @override
+  String get videoShadowingTip3 =>
+      '٣. راجع الكلمات الأساسية بالأسفل مع النطق دون إنترنت.';
+
+  @override
+  String get speakStudioTitle => 'استوديو النطق';
+
+  @override
+  String get speakStudioSubtitle =>
+      'استمع وقارن النطق الأمريكي والبريطاني دون إنترنت';
+
+  @override
+  String get speakCompareSoundsTitle => 'تدريب الفروق الصوتية';
+
+  @override
+  String get speakChallengeTitle => 'تحدي الاستماع السريع';
+
+  @override
+  String get speakChallengePrompt => 'استمع إلى الكلمة ثم اختر الكلمة الصحيحة:';
+
+  @override
+  String get speakNewChallengeBtn => 'كلمة جديدة';
+
+  @override
+  String get lesson5Title => 'الدرس الخامس: الحروف المركبة';
+
+  @override
+  String get lesson5Subtitle =>
+      'تعلم نطق وكتابة SH, CH, TH, PH, WH, CK, NG وغيرها';
+
+  @override
+  String get lesson6Title => 'الدرس السادس: النفي في الإنجليزية';
+
+  @override
+  String get lesson6Subtitle =>
+      'كيف تنفي الجمل باستخدام not, don\'t, doesn\'t, didn\'t';
+
+  @override
+  String get affirmativeLabel => 'الجملة المثبتة';
+
+  @override
+  String get negativeLabel => 'الجملة المنفية';
+
+  @override
+  String get negationRuleLabel => 'قاعدة النفي';
 
   @override
   String get signInTitle => 'تسجيل الدخول';
