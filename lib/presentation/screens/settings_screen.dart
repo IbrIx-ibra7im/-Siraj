@@ -7,11 +7,14 @@ import 'package:my_app/l10n/l10n_extension.dart';
 import 'package:my_app/presentation/providers/app_providers.dart';
 import 'package:my_app/presentation/widgets/speaker_voice_selector.dart';
 import 'package:my_app/presentation/widgets/update_dialog.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 /// Matches Settings mockups on Page 4 (Language RTL/LTR) and Page 13 (Audio & Language),
 /// plus Hive offline database & audio cache management and Account sync.
 class SettingsScreen extends ConsumerStatefulWidget {
-  const SettingsScreen({super.key});
+  const SettingsScreen({super.key, this.onLaunchExternalUrl});
+
+  final Future<bool> Function(Uri uri)? onLaunchExternalUrl;
 
   @override
   ConsumerState<SettingsScreen> createState() => _SettingsScreenState();
@@ -20,6 +23,37 @@ class SettingsScreen extends ConsumerStatefulWidget {
 class _SettingsScreenState extends ConsumerState<SettingsScreen> {
   bool _cachingAudio = false;
   bool _checkingUpdates = false;
+  final _whatsappCtrl = TextEditingController();
+
+  @override
+  void dispose() {
+    _whatsappCtrl.dispose();
+    super.dispose();
+  }
+
+  Future<void> _sendWhatsAppMessage() async {
+    final text = _whatsappCtrl.text.trim();
+    _whatsappCtrl.clear();
+    setState(() {});
+    final uri = Uri.parse(
+      text.isEmpty
+          ? 'https://wa.me/249906840981'
+          : 'https://wa.me/249906840981?text=${Uri.encodeComponent(text)}',
+    );
+    var launched = false;
+    try {
+      launched = widget.onLaunchExternalUrl != null
+          ? await widget.onLaunchExternalUrl!(uri)
+          : await launchUrl(uri, mode: LaunchMode.externalApplication);
+    } catch (_) {
+      launched = false;
+    }
+    if (!launched && mounted) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text(context.l10n.unableToOpenLink)),
+      );
+    }
+  }
 
   Future<void> _checkForUpdatesManually() async {
     if (_checkingUpdates) return;
@@ -437,6 +471,93 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                           ? context.l10n.checkingForUpdates
                           : context.l10n.checkForUpdatesNow,
                     ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+
+          const SizedBox(height: 16),
+
+          // Section 5: WhatsApp Support & Designer Info
+          Padding(
+            padding: const EdgeInsetsDirectional.only(bottom: 8),
+            child: Text(
+              context.l10n.whatsappSectionTitle,
+              style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                    fontWeight: FontWeight.bold,
+                    color: AppTheme.primaryIndigo,
+                  ),
+            ),
+          ),
+          Card(
+            child: Padding(
+              padding: const EdgeInsetsDirectional.all(16),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  ListTile(
+                    contentPadding: EdgeInsetsDirectional.zero,
+                    leading: CircleAvatar(
+                      backgroundColor:
+                          AppTheme.primaryIndigo.withValues(alpha: 0.12),
+                      child: const Icon(
+                        Icons.person_outline,
+                        color: AppTheme.primaryIndigo,
+                      ),
+                    ),
+                    title: Text(
+                      context.l10n.designerLabel,
+                      style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                            color: Colors.grey.shade600,
+                          ),
+                    ),
+                    subtitle: Text(
+                      context.l10n.designerName,
+                      style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                            fontWeight: FontWeight.bold,
+                            color: AppTheme.primaryDark,
+                          ),
+                    ),
+                  ),
+                  const Divider(height: 20),
+                  Row(
+                    children: [
+                      const Icon(Icons.chat, color: AppTheme.accentTeal),
+                      const SizedBox(width: 8),
+                      Expanded(
+                        child: Text(
+                          context.l10n.whatsappContactTitle,
+                          style:
+                              Theme.of(context).textTheme.titleSmall?.copyWith(
+                                    fontWeight: FontWeight.bold,
+                                  ),
+                        ),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 10),
+                  TextField(
+                    controller: _whatsappCtrl,
+                    minLines: 2,
+                    maxLines: 3,
+                    decoration: InputDecoration(
+                      hintText: context.l10n.whatsappMessageHint,
+                      filled: true,
+                      fillColor: AppTheme.surfaceBg,
+                      border: OutlineInputBorder(
+                        borderRadius: BorderRadius.circular(12),
+                      ),
+                    ),
+                  ),
+                  const SizedBox(height: 10),
+                  FilledButton.icon(
+                    onPressed: _sendWhatsAppMessage,
+                    style: FilledButton.styleFrom(
+                      backgroundColor: const Color(0xFF128C7E),
+                    ),
+                    icon: const Icon(Icons.send),
+                    label: Text(context.l10n.sendWhatsappBtn),
                   ),
                 ],
               ),

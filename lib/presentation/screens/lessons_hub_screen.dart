@@ -11,6 +11,7 @@ import 'package:my_app/presentation/screens/lesson_fruits_screen.dart';
 import 'package:my_app/presentation/screens/lesson_negation_screen.dart';
 import 'package:my_app/presentation/screens/lesson_silent_letters_screen.dart';
 import 'package:my_app/presentation/screens/lesson_templates_screen.dart';
+import 'package:my_app/presentation/screens/phonics_letter_sounds_screen.dart';
 import 'package:my_app/presentation/screens/phonics_levels_screen.dart';
 import 'package:my_app/presentation/screens/video_lessons_screen.dart';
 
@@ -123,6 +124,37 @@ class _LessonsHubScreenState extends ConsumerState<LessonsHubScreen> {
                 Navigator.of(context).push(
                   MaterialPageRoute<void>(
                     builder: (_) => const PhonicsLevelsScreen(),
+                  ),
+                );
+              },
+            ),
+          ),
+
+          Card(
+            color: AppTheme.accentTeal.withValues(alpha: 0.08),
+            child: ListTile(
+              contentPadding: const EdgeInsetsDirectional.all(14),
+              leading: CircleAvatar(
+                radius: 26,
+                backgroundColor: AppTheme.accentTeal.withValues(alpha: 0.16),
+                child: const Icon(
+                  Icons.graphic_eq,
+                  color: AppTheme.accentTeal,
+                  size: 28,
+                ),
+              ),
+              title: Text(
+                context.l10n.letterSoundsSectionTitle,
+                style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                      fontWeight: FontWeight.bold,
+                    ),
+              ),
+              subtitle: Text(context.l10n.letterSoundsSectionSubtitle),
+              trailing: const Icon(Icons.chevron_right),
+              onTap: () {
+                Navigator.of(context).push(
+                  MaterialPageRoute<void>(
+                    builder: (_) => const PhonicsLetterSoundsScreen(),
                   ),
                 );
               },

@@ -5,6 +5,7 @@ import 'package:my_app/core/utils/bidi_utils.dart';
 import 'package:my_app/data/models/phonics_models.dart';
 import 'package:my_app/l10n/l10n_extension.dart';
 import 'package:my_app/presentation/providers/app_providers.dart';
+import 'package:my_app/presentation/widgets/vowel_harakat_guide_card.dart';
 
 /// Phonics Levels 3 & 7: Vowels (A · E · I · O · U) — Short vs Long Vowels
 /// with audio, examples, slow speed toggle, and sound distinguishing drill.
@@ -187,6 +188,11 @@ class _PhonicsVowelsScreenState extends ConsumerState<PhonicsVowelsScreen> {
                 ),
               ),
             ],
+          ),
+          const SizedBox(height: 12),
+
+          VowelHarakatGuideCard(
+            onSpeak: (text) => _speak(text),
           ),
           const SizedBox(height: 12),
 

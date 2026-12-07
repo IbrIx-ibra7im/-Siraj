@@ -15,6 +15,8 @@ class VocabRow extends StatelessWidget {
     this.revealed = false,
     this.onReveal,
     this.isAudioCached = false,
+    this.onEdit,
+    this.onDelete,
   });
 
   final Vocab item;
@@ -25,6 +27,8 @@ class VocabRow extends StatelessWidget {
   final bool revealed;
   final VoidCallback? onReveal;
   final bool isAudioCached;
+  final VoidCallback? onEdit;
+  final VoidCallback? onDelete;
 
   @override
   Widget build(BuildContext context) {
@@ -123,6 +127,18 @@ class VocabRow extends StatelessWidget {
               tooltip: context.l10n.listenBtn,
               onPressed: onSpeak,
             ),
+            if (onEdit != null)
+              IconButton(
+                icon: const Icon(Icons.edit_outlined, size: 20),
+                tooltip: context.l10n.editBtn,
+                onPressed: onEdit,
+              ),
+            if (onDelete != null)
+              IconButton(
+                icon: const Icon(Icons.delete_outline, size: 20),
+                tooltip: context.l10n.deleteBtn,
+                onPressed: onDelete,
+              ),
           ],
         ),
       ),

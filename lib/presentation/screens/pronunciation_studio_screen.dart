@@ -238,12 +238,21 @@ class _PronunciationStudioScreenState
                       runSpacing: 6,
                       children: [
                         for (final word in _recentWords)
-                          ActionChip(
+                          InputChip(
                             avatar: const Icon(Icons.volume_up, size: 16),
                             label: Text(word, textDirection: TextDirection.ltr),
                             onPressed: () {
                               _wordCtrl.text = word;
                               _pronounceTypedWord();
+                            },
+                            onDeleted: () async {
+                              final updated = _recentWords
+                                  .where((w) => w != word)
+                                  .toList();
+                              setState(() => _recentWords = updated);
+                              await ref
+                                  .read(settingsBoxProvider)
+                                  .put('recent_spoken_words', updated);
                             },
                           ),
                       ],

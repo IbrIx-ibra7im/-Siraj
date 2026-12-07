@@ -1112,6 +1112,91 @@ class AppLocalizationsEn extends AppLocalizations {
   String get unableToOpenLink => 'Unable to open link';
 
   @override
+  String get editBtn => 'Edit';
+
+  @override
+  String get deleteBtn => 'Delete';
+
+  @override
+  String get saveChangesBtn => 'Save Changes';
+
+  @override
+  String get cancelBtn => 'Cancel';
+
+  @override
+  String get editWordNoteTitle => 'Edit Saved Word';
+
+  @override
+  String get addCustomWordTitle => 'Add New Word';
+
+  @override
+  String get editCustomWordTitle => 'Edit Word';
+
+  @override
+  String get wordDeletedToast => 'Deleted';
+
+  @override
+  String get wordUpdatedToast => 'Updated';
+
+  @override
+  String get phoneticOptionalHint => 'Phonetic (optional)';
+
+  @override
+  String get arabicPronOptionalHint => 'Arabic pronunciation (optional)';
+
+  @override
+  String get whatsappSectionTitle => 'Contact & Designer Info';
+
+  @override
+  String get whatsappContactTitle => 'Message Iba via WhatsApp';
+
+  @override
+  String get whatsappMessageHint => 'Type your message to send on WhatsApp...';
+
+  @override
+  String get sendWhatsappBtn => 'Send via WhatsApp';
+
+  @override
+  String get designerLabel => 'Designed & Developed by';
+
+  @override
+  String get designerName => 'Ibrahim Osama Ibrahim';
+
+  @override
+  String get vowelsLikeHarakatTitle =>
+      'Why English Vowels Work Like Arabic Harakat';
+
+  @override
+  String get vowelsLikeHarakatDesc =>
+      'Just like Fatha, Kasra, and Damma in Arabic, the vowels (a e i o u) give sound and shape to consonants:';
+
+  @override
+  String get harakatTapToHear => 'Tap any vowel or syllable to listen';
+
+  @override
+  String get letterSoundsSectionTitle => 'Letter Sounds (Not Names)';
+
+  @override
+  String get letterSoundsSectionSubtitle => '26 reading sounds · Sound vs Name';
+
+  @override
+  String get letterSoundsRuleBanner =>
+      'When reading words, we use the letter\'s SOUND, not its name! For example, C sounds like /k/ (Cat), not \'See\', and W sounds like /w/ (Water), not \'Double-U\'.';
+
+  @override
+  String get notLetterNamePrefix => 'Not its name';
+
+  @override
+  String get soundFocusLabel => 'Reading Sound';
+
+  @override
+  String get quickSoundGridTitle => 'Tap any letter to hear its SOUND';
+
+  @override
+  String get soundTestPrompt =>
+      'Listen to the sound and pick the matching letter:';
+
+  @override
   String get errorNetwork => 'No internet connection';
 
   @override

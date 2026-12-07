@@ -50,6 +50,111 @@ class _DictionaryScreenState extends ConsumerState<DictionaryScreen> {
     ref.read(audioCacheStatsProvider.notifier).state = svc.getStats();
   }
 
+  Future<void> _showWordDialog({Vocab? existing}) async {
+    final wordCtrl = TextEditingController(text: existing?.wordEn ?? '');
+    final meaningCtrl =
+        TextEditingController(text: existing?.translationAr ?? '');
+    final phoneticCtrl = TextEditingController(text: existing?.phonetic ?? '');
+    final pronCtrl =
+        TextEditingController(text: existing?.pronunciationAr ?? '');
+
+    final saved = await showDialog<bool>(
+      context: context,
+      builder: (dialogCtx) => AlertDialog(
+        title: Text(
+          existing == null
+              ? context.l10n.addCustomWordTitle
+              : context.l10n.editCustomWordTitle,
+        ),
+        content: SingleChildScrollView(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              TextField(
+                controller: wordCtrl,
+                textDirection: TextDirection.ltr,
+                decoration: InputDecoration(
+                  labelText: context.l10n.videoWordEnHint,
+                ),
+              ),
+              const SizedBox(height: 10),
+              TextField(
+                controller: meaningCtrl,
+                decoration: InputDecoration(
+                  labelText: context.l10n.videoMeaningArHint,
+                ),
+              ),
+              const SizedBox(height: 10),
+              TextField(
+                controller: phoneticCtrl,
+                textDirection: TextDirection.ltr,
+                decoration: InputDecoration(
+                  labelText: context.l10n.phoneticOptionalHint,
+                ),
+              ),
+              const SizedBox(height: 10),
+              TextField(
+                controller: pronCtrl,
+                decoration: InputDecoration(
+                  labelText: context.l10n.arabicPronOptionalHint,
+                ),
+              ),
+            ],
+          ),
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(dialogCtx).pop(false),
+            child: Text(context.l10n.cancelBtn),
+          ),
+          FilledButton(
+            onPressed: () {
+              if (wordCtrl.text.trim().isEmpty ||
+                  meaningCtrl.text.trim().isEmpty) {
+                return;
+              }
+              Navigator.of(dialogCtx).pop(true);
+            },
+            child: Text(
+              existing == null
+                  ? context.l10n.saveVideoWordBtn
+                  : context.l10n.saveChangesBtn,
+            ),
+          ),
+        ],
+      ),
+    );
+
+    if (saved == true) {
+      await ref.read(dictionaryRepositoryProvider).saveCustomWord(
+            id: existing?.id,
+            wordEn: wordCtrl.text,
+            translationAr: meaningCtrl.text,
+            phonetic: phoneticCtrl.text,
+            pronunciationAr: pronCtrl.text,
+          );
+      if (mounted) {
+        setState(() {});
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text(context.l10n.wordUpdatedToast)),
+        );
+      }
+    }
+    wordCtrl.dispose();
+    meaningCtrl.dispose();
+    phoneticCtrl.dispose();
+    pronCtrl.dispose();
+  }
+
+  Future<void> _deleteWord(Vocab item) async {
+    await ref.read(dictionaryRepositoryProvider).deleteWord(item.id);
+    if (!mounted) return;
+    setState(() {});
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(content: Text(context.l10n.wordDeletedToast)),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final dictRepo = ref.read(dictionaryRepositoryProvider);
@@ -60,6 +165,13 @@ class _DictionaryScreenState extends ConsumerState<DictionaryScreen> {
     return Scaffold(
       appBar: AppBar(
         title: Text(context.l10n.dictionaryTitle),
+        actions: [
+          IconButton(
+            icon: const Icon(Icons.add),
+            tooltip: context.l10n.addCustomWordTitle,
+            onPressed: () => _showWordDialog(),
+          ),
+        ],
       ),
       body: Column(
         children: [
@@ -177,6 +289,8 @@ class _DictionaryScreenState extends ConsumerState<DictionaryScreen> {
                           text: item.wordEn,
                         ),
                         onSpeak: () => _speak(item),
+                        onEdit: () => _showWordDialog(existing: item),
+                        onDelete: () => _deleteWord(item),
                       );
                     },
                   ),

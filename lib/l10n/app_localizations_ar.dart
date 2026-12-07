@@ -1107,6 +1107,90 @@ class AppLocalizationsAr extends AppLocalizations {
   String get unableToOpenLink => 'تعذّر فتح الرابط';
 
   @override
+  String get editBtn => 'تعديل';
+
+  @override
+  String get deleteBtn => 'حذف';
+
+  @override
+  String get saveChangesBtn => 'حفظ التعديلات';
+
+  @override
+  String get cancelBtn => 'إلغاء';
+
+  @override
+  String get editWordNoteTitle => 'تعديل الكلمة المحفوظة';
+
+  @override
+  String get addCustomWordTitle => 'إضافة كلمة جديدة';
+
+  @override
+  String get editCustomWordTitle => 'تعديل الكلمة';
+
+  @override
+  String get wordDeletedToast => 'تم الحذف';
+
+  @override
+  String get wordUpdatedToast => 'تم التعديل';
+
+  @override
+  String get phoneticOptionalHint => 'الرمز الصوتي (اختياري)';
+
+  @override
+  String get arabicPronOptionalHint => 'تقريب النطق بالعربية (اختياري)';
+
+  @override
+  String get whatsappSectionTitle => 'التواصل ومعلومات المصمم';
+
+  @override
+  String get whatsappContactTitle => 'مراسلة Iba عبر واتساب';
+
+  @override
+  String get whatsappMessageHint => 'اكتب رسالتك لإرسالها عبر واتساب...';
+
+  @override
+  String get sendWhatsappBtn => 'إرسال عبر واتساب';
+
+  @override
+  String get designerLabel => 'تصميم وتطوير المصمم';
+
+  @override
+  String get designerName => 'إبراهيم أسامة إبراهيم';
+
+  @override
+  String get vowelsLikeHarakatTitle =>
+      'لماذا نشبّه الحروف المتحركة بحركات اللغة العربية؟';
+
+  @override
+  String get vowelsLikeHarakatDesc =>
+      'مثل الفتحة والكسرة والضمة في العربية، الحروف (a e i o u) تشكّل صوت الحرف الساكن عند دمجها معه:';
+
+  @override
+  String get harakatTapToHear => 'اضغط على أي حرف أو مقطع لسماع النطق';
+
+  @override
+  String get letterSoundsSectionTitle => 'أصوات الحروف (وليس اسم الحرف)';
+
+  @override
+  String get letterSoundsSectionSubtitle => '26 صوتاً للقراءة · الصوت لا الاسم';
+
+  @override
+  String get letterSoundsRuleBanner =>
+      'عند القراءة ننطق صوت الحرف داخل الكلمة وليس اسمه! مثلاً حرف C اسمه (سي) لكن صوته عند القراءة (كْ) مثل Cat، وحرف W اسمه (دبليو) لكن صوته (وْ) مثل Water.';
+
+  @override
+  String get notLetterNamePrefix => 'وليس اسمه';
+
+  @override
+  String get soundFocusLabel => 'الصوت عند القراءة';
+
+  @override
+  String get quickSoundGridTitle => 'اضغط على أي حرف لسماع صوته الحقيقي';
+
+  @override
+  String get soundTestPrompt => 'استمع إلى الصوت واختر الحرف المطابق:';
+
+  @override
   String get errorNetwork => 'لا يوجد اتصال بالإنترنت';
 
   @override

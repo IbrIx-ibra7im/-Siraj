@@ -1,5 +1,15 @@
 [
   {
+    "id": "notif-release-v140",
+    "type": "update",
+    "title_ar": "تحديث سراج v1.4.0 — قسم أصوات الحروف والمخطط التفاعلي",
+    "title_en": "Siraj v1.4.0 — Letter Sounds, Vowel Harakat & Editing",
+    "body_ar": "يتضمن قسماً مستقلاً لأصوات الحروف (وليس أسماءها)، ومخطط تشبيه الحروف المتحركة بحركات العربية، والتعديل والحذف في القاموس وكلمات الفيديو، ومراسلة واتساب في الإعدادات!",
+    "body_en": "Includes dedicated Letter Sounds (not names), Vowel-to-Arabic-Harakat guide, Edit & Delete for words and notes, plus WhatsApp support in Settings!",
+    "date": "2026-12-07",
+    "action_url": "https://github.com/IbrIx-ibra7im/-Siraj/releases/latest"
+  },
+  {
     "id": "notif-release-v130",
     "type": "update",
     "title_ar": "إصدار سراج v1.3.0 — نظام الصوتيات والقراءة Phonics",

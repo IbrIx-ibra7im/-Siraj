@@ -703,6 +703,29 @@ class VideoNotesController extends StateNotifier<List<VideoWordNote>> {
     await _box.put(note.id, note.toMap());
   }
 
+  Future<void> updateNote({
+    required String id,
+    required String wordEn,
+    required String meaningAr,
+  }) async {
+    VideoWordNote? updatedNote;
+    state = state.map((n) {
+      if (n.id != id) return n;
+      updatedNote = VideoWordNote(
+        id: n.id,
+        videoId: n.videoId,
+        videoTitle: n.videoTitle,
+        wordEn: wordEn.trim(),
+        meaningAr: meaningAr.trim(),
+        createdAtIso: n.createdAtIso,
+      );
+      return updatedNote!;
+    }).toList();
+    if (updatedNote != null) {
+      await _box.put(updatedNote!.id, updatedNote!.toMap());
+    }
+  }
+
   Future<void> deleteNote(String id) async {
     state = state.where((n) => n.id != id).toList();
     await _box.delete(id);

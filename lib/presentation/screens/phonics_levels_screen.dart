@@ -8,6 +8,7 @@ import 'package:my_app/presentation/providers/app_providers.dart';
 import 'package:my_app/presentation/screens/lesson_alphabet_screen.dart';
 import 'package:my_app/presentation/screens/phonics_blending_screen.dart';
 import 'package:my_app/presentation/screens/phonics_consonants_screen.dart';
+import 'package:my_app/presentation/screens/phonics_letter_sounds_screen.dart';
 import 'package:my_app/presentation/screens/phonics_quiz_screen.dart';
 import 'package:my_app/presentation/screens/phonics_vowels_screen.dart';
 import 'package:my_app/presentation/screens/word_building_screen.dart';
@@ -62,10 +63,7 @@ class _PhonicsLevelsScreenState extends ConsumerState<PhonicsLevelsScreen> {
           initialTab: 0,
         );
       case 'sounds':
-        target = LessonAlphabetScreen(
-          phonicsLevelNumber: level.levelNumber,
-          initialTab: 1,
-        );
+        target = PhonicsLetterSoundsScreen(levelNumber: level.levelNumber);
       case 'vowels':
         target = PhonicsVowelsScreen(
           levelNumber: level.levelNumber,
@@ -172,6 +170,15 @@ class _PhonicsLevelsScreenState extends ConsumerState<PhonicsLevelsScreen> {
                         onSelected: (v) => ref
                             .read(learningSettingsProvider.notifier)
                             .setSlowAudioMode(v),
+                      ),
+                      ActionChip(
+                        avatar: const Icon(Icons.graphic_eq, size: 18),
+                        label: Text(context.l10n.letterSoundsSectionTitle),
+                        onPressed: () => Navigator.of(context).push(
+                          MaterialPageRoute<void>(
+                            builder: (_) => const PhonicsLetterSoundsScreen(),
+                          ),
+                        ),
                       ),
                       ActionChip(
                         avatar: const Icon(Icons.grid_view, size: 18),

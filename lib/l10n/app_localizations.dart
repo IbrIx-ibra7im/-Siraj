@@ -2120,6 +2120,168 @@ abstract class AppLocalizations {
   /// **'Unable to open link'**
   String get unableToOpenLink;
 
+  /// No description provided for @editBtn.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit'**
+  String get editBtn;
+
+  /// No description provided for @deleteBtn.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get deleteBtn;
+
+  /// No description provided for @saveChangesBtn.
+  ///
+  /// In en, this message translates to:
+  /// **'Save Changes'**
+  String get saveChangesBtn;
+
+  /// No description provided for @cancelBtn.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get cancelBtn;
+
+  /// No description provided for @editWordNoteTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit Saved Word'**
+  String get editWordNoteTitle;
+
+  /// No description provided for @addCustomWordTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Add New Word'**
+  String get addCustomWordTitle;
+
+  /// No description provided for @editCustomWordTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit Word'**
+  String get editCustomWordTitle;
+
+  /// No description provided for @wordDeletedToast.
+  ///
+  /// In en, this message translates to:
+  /// **'Deleted'**
+  String get wordDeletedToast;
+
+  /// No description provided for @wordUpdatedToast.
+  ///
+  /// In en, this message translates to:
+  /// **'Updated'**
+  String get wordUpdatedToast;
+
+  /// No description provided for @phoneticOptionalHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Phonetic (optional)'**
+  String get phoneticOptionalHint;
+
+  /// No description provided for @arabicPronOptionalHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Arabic pronunciation (optional)'**
+  String get arabicPronOptionalHint;
+
+  /// No description provided for @whatsappSectionTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Contact & Designer Info'**
+  String get whatsappSectionTitle;
+
+  /// No description provided for @whatsappContactTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Message Iba via WhatsApp'**
+  String get whatsappContactTitle;
+
+  /// No description provided for @whatsappMessageHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Type your message to send on WhatsApp...'**
+  String get whatsappMessageHint;
+
+  /// No description provided for @sendWhatsappBtn.
+  ///
+  /// In en, this message translates to:
+  /// **'Send via WhatsApp'**
+  String get sendWhatsappBtn;
+
+  /// No description provided for @designerLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Designed & Developed by'**
+  String get designerLabel;
+
+  /// No description provided for @designerName.
+  ///
+  /// In en, this message translates to:
+  /// **'Ibrahim Osama Ibrahim'**
+  String get designerName;
+
+  /// No description provided for @vowelsLikeHarakatTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Why English Vowels Work Like Arabic Harakat'**
+  String get vowelsLikeHarakatTitle;
+
+  /// No description provided for @vowelsLikeHarakatDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Just like Fatha, Kasra, and Damma in Arabic, the vowels (a e i o u) give sound and shape to consonants:'**
+  String get vowelsLikeHarakatDesc;
+
+  /// No description provided for @harakatTapToHear.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap any vowel or syllable to listen'**
+  String get harakatTapToHear;
+
+  /// No description provided for @letterSoundsSectionTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Letter Sounds (Not Names)'**
+  String get letterSoundsSectionTitle;
+
+  /// No description provided for @letterSoundsSectionSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'26 reading sounds · Sound vs Name'**
+  String get letterSoundsSectionSubtitle;
+
+  /// No description provided for @letterSoundsRuleBanner.
+  ///
+  /// In en, this message translates to:
+  /// **'When reading words, we use the letter\'s SOUND, not its name! For example, C sounds like /k/ (Cat), not \'See\', and W sounds like /w/ (Water), not \'Double-U\'.'**
+  String get letterSoundsRuleBanner;
+
+  /// No description provided for @notLetterNamePrefix.
+  ///
+  /// In en, this message translates to:
+  /// **'Not its name'**
+  String get notLetterNamePrefix;
+
+  /// No description provided for @soundFocusLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Reading Sound'**
+  String get soundFocusLabel;
+
+  /// No description provided for @quickSoundGridTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap any letter to hear its SOUND'**
+  String get quickSoundGridTitle;
+
+  /// No description provided for @soundTestPrompt.
+  ///
+  /// In en, this message translates to:
+  /// **'Listen to the sound and pick the matching letter:'**
+  String get soundTestPrompt;
+
   /// No description provided for @errorNetwork.
   ///
   /// In en, this message translates to:

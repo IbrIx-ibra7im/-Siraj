@@ -109,4 +109,36 @@ class DictionaryRepository {
         )
         .toList();
   }
+
+  /// Adds a new custom dictionary entry or updates an existing word in Hive.
+  Future<Vocab> saveCustomWord({
+    String? id,
+    required String wordEn,
+    required String translationAr,
+    String phonetic = '',
+    String pronunciationAr = '',
+  }) async {
+    final existing = id != null ? _vocabularyBox.get(id) : null;
+    final base = existing is Map ? Vocab.fromMap(existing) : null;
+    final vocab = Vocab(
+      id: base?.id ?? 'custom_${DateTime.now().microsecondsSinceEpoch}',
+      lessonId: base?.lessonId ?? 'lesson-custom-dict',
+      wordEn: wordEn.trim(),
+      translationAr: translationAr.trim(),
+      phonetic: phonetic.trim(),
+      pronunciationAr: pronunciationAr.trim(),
+      audioUsUrl: base?.audioUsUrl,
+      audioUkUrl: base?.audioUkUrl,
+      silentIdx: base?.silentIdx ?? const [],
+      ruleId: base?.ruleId,
+      examples: base?.examples ?? const [],
+    );
+    await _vocabularyBox.put(vocab.id, vocab.toMap());
+    return vocab;
+  }
+
+  /// Removes a word from the local Hive dictionary box.
+  Future<void> deleteWord(String id) async {
+    await _vocabularyBox.delete(id);
+  }
 }

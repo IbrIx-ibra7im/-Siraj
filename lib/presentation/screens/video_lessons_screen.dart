@@ -640,6 +640,11 @@ class _VideoDetailScreenState extends ConsumerState<VideoDetailScreen> {
                             ref.read(audioCacheStatsProvider.notifier).state =
                                 audioSvc.getStats();
                           },
+                          onEdit: () => _showEditVideoNoteDialog(
+                            context,
+                            ref,
+                            note,
+                          ),
                           onDelete: () => ref
                               .read(videoNotesProvider.notifier)
                               .deleteNote(note.id),
@@ -700,16 +705,79 @@ class _VideoDetailScreenState extends ConsumerState<VideoDetailScreen> {
   }
 }
 
+Future<void> _showEditVideoNoteDialog(
+  BuildContext context,
+  WidgetRef ref,
+  VideoWordNote note,
+) async {
+  final wordCtrl = TextEditingController(text: note.wordEn);
+  final meaningCtrl = TextEditingController(text: note.meaningAr);
+  final confirmed = await showDialog<bool>(
+    context: context,
+    builder: (dialogCtx) => AlertDialog(
+      title: Text(context.l10n.editWordNoteTitle),
+      content: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          TextField(
+            controller: wordCtrl,
+            textDirection: TextDirection.ltr,
+            decoration: InputDecoration(
+              labelText: context.l10n.videoWordEnHint,
+            ),
+          ),
+          const SizedBox(height: 10),
+          TextField(
+            controller: meaningCtrl,
+            decoration: InputDecoration(
+              labelText: context.l10n.videoMeaningArHint,
+            ),
+          ),
+        ],
+      ),
+      actions: [
+        TextButton(
+          onPressed: () => Navigator.of(dialogCtx).pop(false),
+          child: Text(context.l10n.cancelBtn),
+        ),
+        FilledButton(
+          onPressed: () {
+            if (wordCtrl.text.trim().isEmpty) return;
+            Navigator.of(dialogCtx).pop(true);
+          },
+          child: Text(context.l10n.saveChangesBtn),
+        ),
+      ],
+    ),
+  );
+  if (confirmed == true) {
+    await ref.read(videoNotesProvider.notifier).updateNote(
+          id: note.id,
+          wordEn: wordCtrl.text,
+          meaningAr: meaningCtrl.text,
+        );
+    if (context.mounted) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text(context.l10n.wordUpdatedToast)),
+      );
+    }
+  }
+  wordCtrl.dispose();
+  meaningCtrl.dispose();
+}
+
 class _VideoWordNoteTile extends StatelessWidget {
   const _VideoWordNoteTile({
     required this.note,
     required this.onSpeak,
+    required this.onEdit,
     required this.onDelete,
     this.showVideoTitle = false,
   });
 
   final VideoWordNote note;
   final VoidCallback onSpeak;
+  final VoidCallback onEdit;
   final VoidCallback onDelete;
   final bool showVideoTitle;
 
@@ -762,10 +830,17 @@ class _VideoWordNoteTile extends StatelessWidget {
           ),
           IconButton(
             icon: const Icon(Icons.volume_up, color: AppTheme.primaryIndigo),
+            tooltip: context.l10n.listenBtn,
             onPressed: onSpeak,
           ),
           IconButton(
+            icon: Icon(Icons.edit_outlined, color: Colors.grey.shade700),
+            tooltip: context.l10n.editBtn,
+            onPressed: onEdit,
+          ),
+          IconButton(
             icon: Icon(Icons.delete_outline, color: Colors.grey.shade600),
+            tooltip: context.l10n.deleteBtn,
             onPressed: onDelete,
           ),
         ],
@@ -877,6 +952,11 @@ class _VideoStudyReferenceScreenState
                           ref.read(audioCacheStatsProvider.notifier).state =
                               audioSvc.getStats();
                         },
+                        onEdit: () => _showEditVideoNoteDialog(
+                          context,
+                          ref,
+                          note,
+                        ),
                         onDelete: () => ref
                             .read(videoNotesProvider.notifier)
                             .deleteNote(note.id),

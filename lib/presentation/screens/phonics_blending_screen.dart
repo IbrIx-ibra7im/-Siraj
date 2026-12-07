@@ -5,6 +5,7 @@ import 'package:my_app/core/utils/bidi_utils.dart';
 import 'package:my_app/data/models/phonics_models.dart';
 import 'package:my_app/l10n/l10n_extension.dart';
 import 'package:my_app/presentation/providers/app_providers.dart';
+import 'package:my_app/presentation/widgets/vowel_harakat_guide_card.dart';
 
 /// Phonics Level 5: Interactive Consonant × Vowel Blending Board
 /// (B/F/M/S/T/C/D/H/L/N/P/R × A/E/I/O/U).
@@ -159,6 +160,12 @@ class _PhonicsBlendingScreenState extends ConsumerState<PhonicsBlendingScreen> {
                 ),
               ),
             ],
+          ),
+          const SizedBox(height: 12),
+
+          VowelHarakatGuideCard(
+            activeSyllable: active.syllable,
+            onSpeak: _speak,
           ),
           const SizedBox(height: 12),
 

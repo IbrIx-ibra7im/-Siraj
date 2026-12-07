@@ -28,10 +28,12 @@ import 'package:my_app/presentation/screens/lesson_alphabet_screen.dart';
 import 'package:my_app/presentation/screens/notifications_screen.dart';
 import 'package:my_app/presentation/screens/phonics_blending_screen.dart';
 import 'package:my_app/presentation/screens/phonics_consonants_screen.dart';
+import 'package:my_app/presentation/screens/phonics_letter_sounds_screen.dart';
 import 'package:my_app/presentation/screens/phonics_levels_screen.dart';
 import 'package:my_app/presentation/screens/phonics_quiz_screen.dart';
 import 'package:my_app/presentation/screens/phonics_vowels_screen.dart';
 import 'package:my_app/presentation/screens/pronunciation_studio_screen.dart';
+import 'package:my_app/presentation/screens/settings_screen.dart';
 import 'package:my_app/presentation/screens/video_lessons_screen.dart';
 import 'package:my_app/presentation/screens/word_building_screen.dart';
 import 'package:my_app/presentation/widgets/in_app_youtube_player.dart';
@@ -735,12 +737,30 @@ void main() {
     expect(find.textContaining('Ball'), findsWidgets);
     expect(fakeTts.spoken, isNotEmpty);
 
-    // 2. Vowels screen & Short/Long toggle
+    // 2. Vowels screen & Short/Long toggle + Harakat visual guide card
     await tester.pumpWidget(wrapWithApp(const PhonicsVowelsScreen()));
     await tester.pumpAndSettle();
-    expect(find.textContaining('/æ/'), findsOneWidget);
+    expect(
+      find.text('لماذا نشبّه الحروف المتحركة بحركات اللغة العربية؟'),
+      findsOneWidget,
+    );
+    expect(find.text('ba'), findsOneWidget);
+    expect(find.text('fu'), findsOneWidget);
+    await tester.tap(find.text('fu'));
+    await tester.pumpAndSettle();
+    expect(fakeTts.spoken, contains('fuh'));
+    await tester.scrollUntilVisible(
+      find.text('E'),
+      200,
+      scrollable: find.byType(Scrollable).first,
+    );
     await tester.tap(find.text('E').first);
     await tester.pumpAndSettle();
+    await tester.scrollUntilVisible(
+      find.textContaining('/e/'),
+      150,
+      scrollable: find.byType(Scrollable).first,
+    );
     expect(find.textContaining('/e/'), findsOneWidget);
 
     // 3. Consonants screen & vowel linking
@@ -755,11 +775,16 @@ void main() {
     await tester.pumpWidget(wrapWithApp(const PhonicsBlendingScreen()));
     await tester.pumpAndSettle();
     expect(find.byType(RichText), findsWidgets);
-    await tester.drag(find.byType(ListView), const Offset(0, -350));
+    await tester.scrollUntilVisible(
+      find.text('MU', findRichText: true),
+      300,
+      scrollable: find.byType(Scrollable).first,
+    );
+    await tester.drag(find.byType(ListView), const Offset(0, -120));
     await tester.pumpAndSettle();
     await tester.tap(find.text('MU', findRichText: true).first);
     await tester.pumpAndSettle();
-    await tester.drag(find.byType(ListView), const Offset(0, 350));
+    await tester.drag(find.byType(ListView), const Offset(0, 700));
     await tester.pumpAndSettle();
     expect(find.textContaining('mud'), findsOneWidget);
 
@@ -833,6 +858,179 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('🔊'), findsOneWidget);
     expect(find.textContaining('M'), findsWidgets);
+
+    await tester.pumpWidget(const SizedBox.shrink());
+    await tester.pump();
+  });
+
+  test('Video notes & dictionary repository add, edit, and delete in Hive',
+      () async {
+    // 1. VideoNotesController add -> edit -> delete
+    final notesCtrl = VideoNotesController(HiveBoxes.videoNotes);
+    await notesCtrl.addNote(
+      videoId: 'v1',
+      videoTitle: 'Clip 1',
+      wordEn: 'snow',
+      meaningAr: 'ثلج',
+    );
+    expect(notesCtrl.state.length, 1);
+    final noteId = notesCtrl.state.first.id;
+    await notesCtrl.updateNote(
+      id: noteId,
+      wordEn: 'snowflake',
+      meaningAr: 'ندفة ثلج',
+    );
+    expect(notesCtrl.state.first.wordEn, 'snowflake');
+    expect(notesCtrl.state.first.meaningAr, 'ندفة ثلج');
+    await notesCtrl.deleteNote(noteId);
+    expect(notesCtrl.state, isEmpty);
+
+    // 2. DictionaryRepository add -> edit -> delete custom word
+    final dictRepo = DictionaryRepository(vocabularyBox: HiveBoxes.vocabulary);
+    final added = await dictRepo.saveCustomWord(
+      wordEn: 'glacier',
+      translationAr: 'نهر جليدي',
+    );
+    expect(
+      dictRepo.searchLocal('glacier').any((v) => v.id == added.id),
+      isTrue,
+    );
+    await dictRepo.saveCustomWord(
+      id: added.id,
+      wordEn: 'glacier',
+      translationAr: 'جبل جليدي',
+    );
+    expect(
+      dictRepo
+          .searchLocal('glacier')
+          .firstWhere((v) => v.id == added.id)
+          .translationAr,
+      'جبل جليدي',
+    );
+    await dictRepo.deleteWord(added.id);
+    expect(
+      dictRepo.searchLocal('glacier').any((v) => v.id == added.id),
+      isFalse,
+    );
+  });
+
+  testWidgets('Settings WhatsApp send clears field & shows designer info',
+      (tester) async {
+    Uri? launchedUri;
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          isOnlineProvider.overrideWith(
+            (ref) => ConnectivityController(
+              ref.read(settingsBoxProvider),
+              listenPlatform: false,
+            ),
+          ),
+          hiveAudioServiceProvider.overrideWithValue(
+            HiveAudioService(
+              audioFilesBox: HiveBoxes.audioFiles,
+              audioMetaBox: HiveBoxes.audioMeta,
+              ttsEngine: _FakeTtsEngine(),
+              binaryPlayer: _FakeBinaryPlayer(),
+            ),
+          ),
+          updateServiceProvider.overrideWithValue(
+            UpdateService(
+              httpClient: MockClient(
+                (_) async => http.Response('{"tag_name":"v1.3.0"}', 200),
+              ),
+              currentVersionLoader: () async => '1.3.0',
+            ),
+          ),
+        ],
+        child: MaterialApp(
+          locale: const Locale('ar'),
+          supportedLocales: AppLocalizations.supportedLocales,
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          home: SettingsScreen(
+            onLaunchExternalUrl: (uri) async {
+              launchedUri = uri;
+              return true;
+            },
+          ),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    await tester.scrollUntilVisible(
+      find.text('إرسال عبر واتساب'),
+      300,
+      scrollable: find.byType(Scrollable).first,
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.text('إبراهيم أسامة إبراهيم'), findsOneWidget);
+    expect(find.text('مراسلة Iba عبر واتساب'), findsOneWidget);
+
+    await tester.enterText(find.byType(TextField).last, 'مرحباً إبراهيم');
+    await tester.pumpAndSettle();
+    await tester.ensureVisible(find.text('إرسال عبر واتساب'));
+    await tester.tap(find.text('إرسال عبر واتساب'));
+    await tester.pumpAndSettle();
+
+    expect(
+      launchedUri.toString(),
+      startsWith('https://wa.me/249906840981?text='),
+    );
+    expect(find.text('مرحباً إبراهيم'), findsNothing);
+
+    await tester.pumpWidget(const SizedBox.shrink());
+    await tester.pump();
+  });
+
+  testWidgets('PhonicsLetterSoundsScreen plays letter sound rather than name',
+      (tester) async {
+    final fakeTts = _FakeTtsEngine();
+    final audioSvc = HiveAudioService(
+      audioFilesBox: HiveBoxes.audioFiles,
+      audioMetaBox: HiveBoxes.audioMeta,
+      ttsEngine: fakeTts,
+      binaryPlayer: _FakeBinaryPlayer(),
+    );
+
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          isOnlineProvider.overrideWith(
+            (ref) => ConnectivityController(
+              ref.read(settingsBoxProvider),
+              listenPlatform: false,
+            ),
+          ),
+          hiveAudioServiceProvider.overrideWithValue(audioSvc),
+        ],
+        child: MaterialApp(
+          locale: const Locale('ar'),
+          supportedLocales: AppLocalizations.supportedLocales,
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          home: const PhonicsLetterSoundsScreen(),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.text('أصوات الحروف (وليس اسم الحرف)'), findsOneWidget);
+    expect(find.textContaining('/k/'), findsWidgets);
+    expect(find.text('سي'), findsOneWidget);
+
+    await tester.scrollUntilVisible(
+      find.text('Hh'),
+      200,
+      scrollable: find.byType(Scrollable).first,
+    );
+    await tester.ensureVisible(find.text('Hh'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Hh'));
+    await tester.pumpAndSettle();
+
+    expect(fakeTts.spoken, contains('huh'));
+    expect(fakeTts.spoken, isNot(contains('H')));
 
     await tester.pumpWidget(const SizedBox.shrink());
     await tester.pump();
