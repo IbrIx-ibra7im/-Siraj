@@ -6,12 +6,7 @@
   <img src="assets/icon/siraj_icon.png" alt="سراج | Siraj" width="110" />
 </p>
 
-<p align="center">
-  <img src="https://img.shields.io/badge/Flutter-3.41.0-02569B?style=for-the-badge&logo=flutter&logoColor=white" alt="Flutter" />
-  <img src="https://img.shields.io/badge/Hive-Offline%20First-FF9800?style=for-the-badge" alt="Hive Offline" />
-  <img src="https://img.shields.io/badge/Languages-العربية%20RTL%20%7C%20English%20LTR-283593?style=for-the-badge" alt="Bilingual" />
-  <img src="https://img.shields.io/badge/No%20Login-دون%20تسجيل-2E7D32?style=for-the-badge" alt="No Login" />
-</p>
+
 
 **سراج | Siraj** هو تطبيق تعليم اللغة الإنجليزية ثنائي اللغة (**العربية RTL / الإنجليزية LTR**)، يعمل **دون اتصال بالإنترنت** و**دون الحاجة إلى تسجيل الدخول** اعتماداً على قاعدة بيانات **Hive** المحلية لحفظ الدروس، المفردات، القاموس، مقاطع الفيديو، والملفات الصوتية.
 
@@ -31,24 +26,3 @@
 | 🔓 **دون تسجيل دخول** | تجربة استخدام مباشرة وفورية من اللحظة الأولى دون إنشاء حساب أو قيود. |
 
 ---
-
-## 📚 المحتوى التعليمي والدروس
-
-1. **الحروف الإنجليزية (`Aa - Zz`)**: الشكل الكبير والصغير، النطق العربي والأمريكي/البريطاني، ومقارنة `B - P` وقواعد الحرف الكبير.
-2. **الضمائر والأفعال وحروف الجر والعبارات**: قوالب تفاعلية للمضارع والماضي، الأسئلة الشائعة، ومفاتيح إظهار/إخفاء النطق والترجمة.
-3. **الفواكه والتلقين عبر الجمل**: أمثلة حية مع الضغط على أي كلمة لترجمتها ونطقها.
-4. **الحروف التي لا تُنطق (`Silent Letters`)**: 15 قاعدة مع الاستثناءات وشطب الحرف الصامت بصرياً (`SilentWord`).
-5. **الحروف المركبة (`Digraphs`)**: نطق وكتابة `SH, CH, TH, PH, WH, CK, NG` مع الأمثلة والاختبارات.
-6. **النفي في الإنجليزية (`Negation`)**: نفي الجمل باستخدام `not, don't, doesn't, didn't` مع المقارنة المباشرة.
-7. **التعلم من مقاطع الفيديو**: 51 حلقة متكاملة مع إرشادات التلقين السمعي ومراجعة الكلمات دون إنترنت.
-
----
-
-## 🛠️ التقنيات المستخدمة
-
-- **Flutter & Dart** (`flutter_localizations` + `intl` + `ARB`)
-- **State Management:** `flutter_riverpod`
-- **Local Database & Audio Cache:** `hive` & `hive_flutter` + `audioplayers` + `flutter_tts`
-- **Updates & Connectivity:** `http`, `package_info_plus`, `url_launcher`, `connectivity_plus`
-
-</div>
